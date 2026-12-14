@@ -5,12 +5,12 @@
    ========================================================================== */
 
 const CATEGORIES = [
-  { id: "all", label: "Semua", desc: "Seluruh 29 proyek terverifikasi dari lima sub-opsi dengan galeri tangkapan layar runtime, in-game gameplay, dan hasil eksperimen asli." },
-  { id: "Game", label: "Game", desc: "Tangkapan in-game langsung dari Godot 4 dan Java Swing: investigasi Benedict, barter Project: Echoes, Angry Capibara, OVERLOAD, dan RPG Pokemanan." },
-  { id: "AI", label: "AI", desc: "Pengolahan Citra Digital (PCD), Deep Learning Grad-CAM, MLOps Continual Learning, kompetisi botani SOTA, dan perkakas AI lokal." },
-  { id: "Web", label: "Web", desc: "Tangkapan penuh pasca-hidrasi untuk KompasKuliah, Geazy 1000 HPK, Ekosistem PMK Daniel, Desa Kembangarum, Chord Stage, dan Siklus." },
-  { id: "Mobile", label: "Mobile", desc: "Tangkapan perangkat Android nyata dan antarmuka langsung untuk Tobitube, Submarine Music Player, YAP Jetpack Compose, serta arsitektur Aurora." },
-  { id: "Otomasi", label: "Otomasi", desc: "Heatmap propagasi Wi-Fi 5 GHz FILKOM, studio web Clipper AI, dan generator otomatis Instagram Story bulanan." }
+  { id: "all", label: "Semua", desc: "29 proyek dari lima kategori: Game, AI, Web, Mobile, dan Otomasi." },
+  { id: "Game", label: "Game", desc: "5 game yang dibangun di Godot 4 dan Java Swing, lengkap dengan tangkapan gameplay." },
+  { id: "AI", label: "AI", desc: "Proyek pengolahan citra (PCD), Deep Learning, MLOps, dan kompetisi data." },
+  { id: "Web", label: "Web", desc: "Aplikasi web Next.js, Go, Hono, dan Laravel." },
+  { id: "Mobile", label: "Mobile", desc: "Aplikasi Android Flutter dan Kotlin Jetpack Compose." },
+  { id: "Otomasi", label: "Otomasi", desc: "Pemetaan Wi-Fi 5 GHz, pemotong video lokal Clipper AI, dan generator IG Story." }
 ];
 
 const SCHEMATICS = {

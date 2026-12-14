@@ -23,9 +23,9 @@
   --gold: #d98218;
   --gold-soft: #f2b441;
 
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body: "Golos Text", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-mono: "Poppins", system-ui, -apple-system, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --container: 1220px;
 }
@@ -2493,6 +2493,139 @@ input {
 
   .hero-kepler-art img {
     max-width: 320px;
+  }
+}
+
+/* ==========================================================================
+   CLEAR PROJECT CARDS — TITLE & EXPLANATION ABOVE PHOTO
+   Unmistakable card boundaries, clean Poppins hierarchy, zero visual clutter
+   ========================================================================== */
+
+.exhibition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 24px;
+}
+
+.exhibit-row.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 22, 51, 0.14);
+  border-radius: 14px;
+  padding: clamp(20px, 3vw, 34px);
+  box-shadow: 0 8px 26px rgba(7, 19, 48, 0.05);
+  border-bottom: 1px solid rgba(10, 22, 51, 0.14);
+}
+
+.project-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(10, 22, 51, 0.09);
+}
+
+.project-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.project-cat-tag {
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.project-year {
+  color: var(--ink-tertiary);
+  font-weight: 500;
+}
+
+.project-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.project-card-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 78ch;
+}
+
+.project-card-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.project-card-stack {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+}
+
+.project-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.project-card .exhibit-media {
+  width: 100%;
+  min-width: 0;
+}
+
+.project-card .exhibit-stage-landscape {
+  max-width: 920px;
+}
+
+.project-card .visual-caption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--ink-tertiary);
+}
+
+/* Itch.io Game Cards: ensure featured & standard cards stay crisp with text above/beside */
+.itch-card.is-featured {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+
+.itch-card:not(.is-featured) .itch-body {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #242832;
+}
+
+@media (max-width: 640px) {
+  .exhibition-list {
+    gap: 24px;
+  }
+
+  .exhibit-row.project-card {
+    padding: 18px 16px;
+    border-radius: 12px;
+  }
+
+  .project-card-bar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

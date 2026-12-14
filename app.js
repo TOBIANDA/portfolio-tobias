@@ -335,9 +335,6 @@
               };
               return `
                 <article class="itch-card ${index === 0 ? "is-featured" : ""}" data-row-id="${escapeAttr(p.id)}">
-                  <div class="itch-media">
-                    ${renderItchMedia(p)}
-                  </div>
                   <div class="itch-body">
                     <div class="itch-topline">
                       <span class="itch-genre">${escapeHtml(meta.genre)}</span>
@@ -363,20 +360,23 @@
 
                     <div class="itch-actions">
                       <button type="button" class="itch-btn-primary" data-open-id="${escapeAttr(p.id)}">
-                        Lihat Detail &amp; ${p.media.length} Gameplay
+                        Lihat Detail (${p.media.length} Gameplay)
                       </button>
                       ${
                         p.repo
                           ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="itch-btn-secondary">
-                              Source GitHub
+                              GitHub
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                                 <path d="M7 17L17 7"></path>
                                 <path d="M8 7h9v9"></path>
                               </svg>
                             </a>`
-                          : `<span class="itch-local-note">Build lokal (${escapeHtml(p.localOrigin)})</span>`
+                          : `<span class="itch-local-note">Build lokal</span>`
                       }
                     </div>
+                  </div>
+                  <div class="itch-media">
+                    ${renderItchMedia(p)}
                   </div>
                 </article>
               `;
@@ -391,14 +391,14 @@
     const catMeta = CATEGORIES.find((c) => c.id === state.activeCategory) || CATEGORIES[0];
     dom.catalogHeading.textContent =
       state.activeCategory === "all"
-        ? "Katalog Karya Visual"
+        ? "Semua Proyek"
         : state.activeCategory === "Game"
-          ? "Etalase Gim Orisinal"
+          ? "Etalase Game"
           : `Proyek ${catMeta.label}`;
     dom.catalogDesc.textContent = catMeta.desc;
 
     const list = getFilteredProjects();
-    dom.catalogCount.textContent = `${list.length} dari ${PROJECTS.length} proyek`;
+    dom.catalogCount.textContent = `${list.length} proyek`;
 
     if (list.length === 0) {
       dom.catalogGrid.innerHTML = "";
@@ -415,39 +415,37 @@
     dom.catalogGrid.innerHTML = list
       .map(
         (p) => `
-          <article class="exhibit-row" data-row-id="${escapeAttr(p.id)}">
-            <div class="exhibit-media">
-              ${renderProjectMedia(p)}
+          <article class="exhibit-row project-card" data-row-id="${escapeAttr(p.id)}">
+            <div class="project-card-head">
+              <div class="project-card-meta">
+                <span class="project-cat-tag">${escapeHtml(p.category)}</span>
+                <span class="project-year">${escapeHtml(p.year)}</span>
+              </div>
+              <h3 class="project-card-title">${escapeHtml(p.name)}</h3>
+              <p class="project-card-desc">${escapeHtml(p.short)}</p>
+              <div class="project-card-bar">
+                <p class="project-card-stack">${escapeHtml(p.stack.slice(0, 5).join(" · "))}</p>
+                <div class="project-card-actions">
+                  <button type="button" class="text-action" data-open-id="${escapeAttr(p.id)}">
+                    Detail (${p.media.length} gambar)
+                  </button>
+                  ${
+                    p.repo
+                      ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="repo-link">
+                          GitHub
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                            <path d="M7 17L17 7"></path>
+                            <path d="M8 7h9v9"></path>
+                          </svg>
+                        </a>`
+                      : ""
+                  }
+                </div>
+              </div>
             </div>
 
-            <div class="exhibit-body">
-              <div class="exhibit-meta-line">
-                <span class="exhibit-cat">${escapeHtml(p.category)} · ${escapeHtml(p.code)}</span>
-                <span>${escapeHtml(p.year)}</span>
-              </div>
-              <h3 class="exhibit-title">${escapeHtml(p.name)}</h3>
-              <p class="exhibit-short">${escapeHtml(p.short)}</p>
-              <div class="exhibit-notes">
-                <p class="note-item"><strong>Masalah:</strong> ${escapeHtml(p.problem)}</p>
-                <p class="note-item"><strong>Arsitektur:</strong> ${escapeHtml(p.architecture)}</p>
-              </div>
-              <p class="exhibit-stack">${escapeHtml(p.stack.join(" · "))}</p>
-              <div class="exhibit-actions">
-                <button type="button" class="text-action" data-open-id="${escapeAttr(p.id)}">
-                  Buka studi kasus (${p.media.length} visual)
-                </button>
-                ${
-                  p.repo
-                    ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="repo-link">
-                        GitHub
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                          <path d="M7 17L17 7"></path>
-                          <path d="M8 7h9v9"></path>
-                        </svg>
-                      </a>`
-                    : `<span class="repo-link">Repositori lokal (${escapeHtml(p.localOrigin)})</span>`
-                }
-              </div>
+            <div class="exhibit-media">
+              ${renderProjectMedia(p)}
             </div>
           </article>
         `
@@ -469,11 +467,21 @@
     if (mediaEl) mediaEl.innerHTML = renderProjectMedia(project);
   }
 
-  function selectCategory(catId, updateHash = true) {
+  function scrollToCatalogTop() {
+    const section = document.getElementById("katalog-proyek");
+    if (!section) return;
+    const top = section.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+  }
+
+  function selectCategory(catId, updateHash = true, shouldScroll = true) {
     state.activeCategory = catId;
     renderCategoryBar();
     renderCatalog();
     if (updateHash) syncUrlHash();
+    if (shouldScroll) {
+      requestAnimationFrame(() => scrollToCatalogTop());
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -728,7 +736,8 @@
   document.addEventListener("click", (e) => {
     const jump = e.target.closest("[data-jump-cat]");
     if (jump) {
-      selectCategory(jump.dataset.jumpCat, true);
+      e.preventDefault();
+      selectCategory(jump.dataset.jumpCat, true, true);
       return;
     }
 
