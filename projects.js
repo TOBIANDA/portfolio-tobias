@@ -1,15 +1,15 @@
 /* ==========================================================================
-   Verified 28-Project Multi-Image Catalog: Tobias Andra Valentino (TOBIANDA)
-   5 Sub-Options: Game (5), AI (11), Web (6), Mobile (3), Otomasi (3)
+   Verified 29-Project Multi-Image Catalog: Tobias Andra Valentino (TOBIANDA)
+   5 Sub-Options: Game (5), AI (11), Web (6), Mobile (4), Otomasi (3)
    Audited live runtime captures, in-game gameplay frames, and ML/PCD outputs.
    ========================================================================== */
 
 const CATEGORIES = [
-  { id: "all", label: "Semua", desc: "Seluruh 28 proyek terverifikasi dari lima sub-opsi dengan galeri tangkapan layar runtime, in-game gameplay, dan hasil eksperimen asli." },
+  { id: "all", label: "Semua", desc: "Seluruh 29 proyek terverifikasi dari lima sub-opsi dengan galeri tangkapan layar runtime, in-game gameplay, dan hasil eksperimen asli." },
   { id: "Game", label: "Game", desc: "Tangkapan in-game langsung dari Godot 4 dan Java Swing: investigasi Benedict, barter Project: Echoes, Angry Capibara, OVERLOAD, dan RPG Pokemanan." },
   { id: "AI", label: "AI", desc: "Pengolahan Citra Digital (PCD), Deep Learning Grad-CAM, MLOps Continual Learning, kompetisi botani SOTA, dan perkakas AI lokal." },
   { id: "Web", label: "Web", desc: "Tangkapan penuh pasca-hidrasi untuk KompasKuliah, Geazy 1000 HPK, Ekosistem PMK Daniel, Desa Kembangarum, Chord Stage, dan Siklus." },
-  { id: "Mobile", label: "Mobile", desc: "Tangkapan perangkat Android nyata untuk Submarine, YAP Jetpack Compose, serta arsitektur aplikasi asisten AI Aurora." },
+  { id: "Mobile", label: "Mobile", desc: "Tangkapan perangkat Android nyata dan antarmuka langsung untuk Tobitube, Submarine Music Player, YAP Jetpack Compose, serta arsitektur Aurora." },
   { id: "Otomasi", label: "Otomasi", desc: "Heatmap propagasi Wi-Fi 5 GHz FILKOM, studio web Clipper AI, dan generator otomatis Instagram Story bulanan." }
 ];
 
@@ -47,30 +47,50 @@ const SCHEMATICS = {
 };
 
 const PROJECTS = [
-  /* ===================== MOBILE (3) ===================== */
+  /* ===================== MOBILE (4) ===================== */
   {
-    id: "submarine",
+    id: "tobitube",
     code: "SPEC-01",
     year: "2026",
-    name: "Submarine (Tobitube Streaming)",
-    short: "Aplikasi mobile streaming audio dan video berbasis Flutter, pemutar latar belakang, rekomendasi AI, unduhan luring, dan web app Hono.",
+    name: "Tobitube: Ad-Free Video & Audio Player",
+    short: "Aplikasi Android Flutter pemutar video YouTube bebas iklan dengan audio latar belakang saat layar mati, mode landscape penuh, docked mini-player, dan dukungan multi-bahasa.",
     category: "Mobile",
     stage: true,
-    stack: ["Flutter", "Dart", "Kotlin", "Hono", "Audio Handler", "AI Recommendation"],
-    problem: "Pemutar media mobile sering menghentikan audio saat layar terkunci dan tidak menyatukan pencarian, rekomendasi cerdas, serta mode luring secara ringan.",
-    architecture: "Dibangun dengan Flutter/Dart bersama stream proxy server lokal, background YouTube player engine, pengelola unduhan luring, rekomendasi AI, serta antarmuka web companion berbasis Hono.",
-    repo: "https://github.com/TOBIANDA/submarine",
-    localOrigin: "Documents/Submarine & Tobitube",
+    stack: ["Flutter", "Dart", "Riverpod", "GoRouter", "Background Audio", "Android APK"],
+    problem: "Menonton video dan mendengarkan audio di ponsel sering terganggu iklan, pemutaran berhenti saat layar terkunci, serta elemen web yang bocor menindih navigasi native.",
+    architecture: "Dibangun dengan Flutter, Riverpod, dan mesin pemutar latar belakang khusus yang membersihkan elemen web lewat MutationObserver, menjaga state orientasi via GlobalKey, dan dikompilasi ke APK Android release.",
+    repo: null,
+    localOrigin: "Documents/Tobitube",
     media: [
-      { type: "phone", src: "assets/web/submarine-home.webp", caption: "Tampilan Beranda Submarine pada perangkat Android" },
-      { type: "phone", src: "assets/web/submarine-player.webp", caption: "Layar pemutar media dan antrean lagu aktif" },
-      { type: "phone", src: "assets/web/submarine-expanded.webp", caption: "Mode pemutar layar penuh dengan kontrol latar belakang" },
-      { type: "phone", src: "assets/web/submarine-current.webp", caption: "Tampilan sesi pemutaran aktif dengan mini-player" }
+      { type: "phone", src: "assets/web/tobitube-home.webp", caption: "Beranda Tobitube pada Android: feed video, chip kategori, dan navigasi bawah native" },
+      { type: "phone", src: "assets/web/tobitube-player.webp", caption: "Layar pemutar video Tobitube lengkap dengan kontrol audio dan daftar terkait" },
+      { type: "phone", src: "assets/web/tobitube-expanded.webp", caption: "Mode pemutar layar penuh bebas gangguan dengan kontrol latar belakang" },
+      { type: "phone", src: "assets/web/tobitube-current.webp", caption: "Sesi pemutaran aktif dengan docked mini-player di bagian bawah" }
+    ]
+  },
+  {
+    id: "submarine",
+    code: "SPEC-02",
+    year: "2026",
+    name: "Submarine: Music Player & AI Playlist",
+    short: "Pemutar musik ringan lintas platform (Web App + Android APK) bergaya Spotify dengan kurasi playlist AI otomatis, Radio Untukmu, filter mood, dan backend Cloudflare Workers Hono.",
+    category: "Mobile",
+    stage: true,
+    stack: ["Flutter", "JavaScript", "Hono", "Cloudflare Workers", "AI Playlist", "Offline Audio"],
+    problem: "Pengguna membutuhkan pemutar musik ringan yang bisa memutar lagu di latar belakang, menyimpan lagu luring di Android, serta menyusun playlist otomatis dari deskripsi suasana hati.",
+    architecture: "Memadukan aplikasi Android Flutter (Submarine-VIP.apk), web player responsif dengan modal pembuat playlist AI dan radio adaptif, serta layanan API edge berbasis Hono di Cloudflare Workers (subsky).",
+    repo: "https://github.com/TOBIANDA/submarine",
+    localOrigin: "Documents/Submarine",
+    media: [
+      { type: "image", src: "assets/web/submarine-web-1.webp", caption: "Beranda Submarine Music Player: Pilihan Hari Ini, filter mood, panel Sedang Diputar, dan tautan Unduh APK" },
+      { type: "image", src: "assets/web/submarine-web-3.webp", caption: "Modal Buat Playlist Otomatis berbasis AI dari deskripsi suasana atau daftar judul lagu" },
+      { type: "image", src: "assets/web/submarine-web-2.webp", caption: "Halaman Jelajah Sedang Populer dengan kontrol pemutar audio persisten di bagian bawah" },
+      { type: "phone", src: "assets/web/submarine-mobile-1.webp", caption: "Tampilan mobile responsif Submarine Music Player pada layar ponsel" }
     ]
   },
   {
     id: "yap",
-    code: "SPEC-02",
+    code: "SPEC-03",
     year: "2026",
     name: "YAP: Android AI App Builder",
     short: "Aplikasi Android Kotlin dan Jetpack Compose untuk mengirim ide aplikasi ke Muse AI Secure VM dan mengunduh APK siap pasang.",
@@ -90,7 +110,7 @@ const PROJECTS = [
   },
   {
     id: "aurora-flutter",
-    code: "SPEC-03",
+    code: "SPEC-29",
     year: "2026",
     name: "Aurora: AI Personal Assistant",
     short: "Aplikasi asisten pribadi Flutter dengan input suara Whisper STT, mesin aturan lokal + LLM, kalender jadwal, pencatat keuangan, catatan, dan filter notifikasi prioritas.",
