@@ -1,0 +1,691 @@
+/* ==========================================================================
+   Editorial Monograph Controller — Strictly Following WAN.md
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const HERO_CURATED_IDS = ["capibara", "kompaskuliah", "otomasi-ig", "parking-pcd"];
+
+  const dom = {
+    heroStrip: document.getElementById("heroStrip"),
+    categoryBar: document.getElementById("categoryBar"),
+    catalogHeading: document.getElementById("catalogHeading"),
+    catalogDesc: document.getElementById("catalogDesc"),
+    catalogCount: document.getElementById("catalogCount"),
+    catalogGrid: document.getElementById("catalogGrid"),
+    catalogEmpty: document.getElementById("catalogEmpty"),
+    catalogSearch: document.getElementById("catalogSearch"),
+    resetFilterBtn: document.getElementById("resetFilterBtn"),
+    drawerBackdrop: document.getElementById("drawerBackdrop"),
+    specimenDrawer: document.getElementById("specimenDrawer"),
+    drawerCode: document.getElementById("drawerCode"),
+    drawerContent: document.getElementById("drawerContent"),
+    drawerClose: document.getElementById("drawerClose"),
+    drawerShare: document.getElementById("drawerShare"),
+    drawerPrev: document.getElementById("drawerPrev"),
+    drawerNext: document.getElementById("drawerNext"),
+    drawerPos: document.getElementById("drawerPos"),
+    cmdTrigger: document.getElementById("cmdTrigger"),
+    cmdTriggerMobile: document.getElementById("cmdTriggerMobile"),
+    cmdBackdrop: document.getElementById("cmdBackdrop"),
+    cmdInput: document.getElementById("cmdInput"),
+    cmdResults: document.getElementById("cmdResults"),
+    lightbox: document.getElementById("lightbox"),
+    lightboxImg: document.getElementById("lightboxImg"),
+    lightboxCaption: document.getElementById("lightboxCaption"),
+    lightboxCounter: document.getElementById("lightboxCounter"),
+    lightboxPrev: document.getElementById("lightboxPrev"),
+    lightboxNext: document.getElementById("lightboxNext"),
+    lightboxClose: document.getElementById("lightboxClose"),
+    navToggle: document.getElementById("navToggle"),
+    navLinks: document.getElementById("navLinks"),
+    copyEmailBtn: document.getElementById("copyEmailBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  const state = {
+    activeCategory: "all",
+    searchQuery: "",
+    slideIndex: Object.create(null),
+    drawerProjectId: null,
+    cmdActiveIdx: 0,
+    cmdItems: [],
+    lightboxItems: [],
+    lightboxIndex: 0,
+    lastFocusedEl: null,
+    toastTimer: null
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, "&#39;");
+  }
+
+  function getSlideIdx(project) {
+    const n = project.media.length;
+    const cur = state.slideIndex[project.id] || 0;
+    return ((cur % n) + n) % n;
+  }
+
+  function syncUrlHash() {
+    if (state.drawerProjectId) {
+      history.replaceState(null, "", `#project=${encodeURIComponent(state.drawerProjectId)}`);
+    } else if (state.activeCategory !== "all") {
+      history.replaceState(null, "", `#cat=${encodeURIComponent(state.activeCategory)}`);
+    } else if (window.location.hash.startsWith("#cat=") || window.location.hash.startsWith("#project=")) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  function restoreFromUrlHash() {
+    const h = window.location.hash;
+    if (h.startsWith("#cat=")) {
+      const cat = decodeURIComponent(h.slice(5));
+      if (CATEGORIES.some((c) => c.id === cat)) state.activeCategory = cat;
+    } else if (h.startsWith("#project=")) {
+      const pid = decodeURIComponent(h.slice(9));
+      if (PROJECTS.some((p) => p.id === pid)) setTimeout(() => openDrawer(pid, false), 60);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     1. First-Viewport 4-Tile Live Proof Strip
+     ------------------------------------------------------------------------ */
+  function renderHeroStrip() {
+    const curated = HERO_CURATED_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+    dom.heroStrip.innerHTML = curated
+      .map((p) => {
+        const firstImg = p.media.find((m) => m.type !== "svg") || p.media[0];
+        return `
+          <button type="button" class="hero-tile" data-open-id="${escapeAttr(p.id)}">
+            <div class="hero-tile-img">
+              <img src="${escapeAttr(firstImg.src)}" alt="${escapeAttr(firstImg.caption)}" loading="eager" decoding="async" />
+            </div>
+            <div class="hero-tile-meta">
+              <span class="hero-tile-title">${escapeHtml(p.name.split(":")[0].split("(")[0].trim())}</span>
+              <span class="hero-tile-cat">${escapeHtml(p.category)}</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Smart Project Media Renderer (Multi-Phone Strip vs Landscape Gallery)
+     ------------------------------------------------------------------------ */
+  function isAllPhoneProject(project) {
+    return project.media.length >= 2 && project.media.every((m) => m.type === "phone");
+  }
+
+  function renderProjectMedia(project) {
+    // WAN.md Rule #7 & #13: Never put a lonely vertical phone in a huge gray box!
+    if (isAllPhoneProject(project)) {
+      const shown = project.media.slice(0, 3);
+      return `
+        <div class="exhibit-phone-strip ${shown.length === 2 ? "is-two" : ""}">
+          ${shown
+            .map(
+              (item, i) => `
+                <button
+                  type="button"
+                  class="phone-card zoom-trigger"
+                  data-zoom-project="${escapeAttr(project.id)}"
+                  data-zoom-index="${i}"
+                  aria-label="Perbesar ${escapeAttr(item.caption)}"
+                >
+                  <div class="phone-bezel">
+                    <img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.caption)}" loading="lazy" decoding="async" />
+                  </div>
+                  <span class="phone-cap">${escapeHtml(item.caption)}</span>
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    const idx = getSlideIdx(project);
+    const active = project.media[idx];
+    const total = project.media.length;
+
+    let stageHtml = "";
+    if (active.type === "svg") {
+      stageHtml = `<div class="media-svg-plate">${active.svg}</div>`;
+    } else {
+      stageHtml = `
+        <div class="exhibit-stage-landscape">
+          <button
+            type="button"
+            class="media-plate zoom-trigger"
+            data-zoom-project="${escapeAttr(project.id)}"
+            data-zoom-index="${idx}"
+            aria-label="Perbesar ${escapeAttr(active.caption)}"
+          >
+            <img src="${escapeAttr(active.src)}" alt="${escapeAttr(active.caption)}" loading="lazy" decoding="async" />
+            <span class="zoom-badge">Perbesar</span>
+          </button>
+        </div>
+      `;
+    }
+
+    const barHtml =
+      total > 1
+        ? `
+          <div class="gallery-bar">
+            <div class="gallery-thumbs" role="group" aria-label="Pilih tangkapan ${escapeAttr(project.name)}">
+              ${project.media
+                .map((m, i) => {
+                  const inner =
+                    m.type === "svg"
+                      ? `<span class="thumb-svg-badge">SVG</span>`
+                      : `<img src="${escapeAttr(m.src)}" alt="" loading="lazy" decoding="async" />`;
+                  return `
+                    <button
+                      type="button"
+                      class="gallery-thumb ${i === idx ? "is-active" : ""}"
+                      data-slide-project="${escapeAttr(project.id)}"
+                      data-slide-index="${i}"
+                      aria-label="Gambar ${i + 1} dari ${total}: ${escapeAttr(m.caption)}"
+                      aria-pressed="${i === idx}"
+                    >${inner}</button>
+                  `;
+                })
+                .join("")}
+            </div>
+            <div class="gallery-controls">
+              <span class="gallery-counter">${idx + 1} / ${total}</span>
+              <button type="button" class="gallery-step-btn" data-slide-project="${escapeAttr(project.id)}" data-slide-step="-1" aria-label="Gambar sebelumnya">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+              </button>
+              <button type="button" class="gallery-step-btn" data-slide-project="${escapeAttr(project.id)}" data-slide-step="1" aria-label="Gambar berikutnya">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+              </button>
+            </div>
+          </div>
+        `
+        : "";
+
+    return `
+      ${stageHtml}
+      ${barHtml}
+      <p class="visual-caption">${escapeHtml(active.caption)}</p>
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. 5-Sub-Option Category Bar & Borderless Exhibition Rows
+     ------------------------------------------------------------------------ */
+  function countByCategory(catId) {
+    return catId === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === catId).length;
+  }
+
+  function renderCategoryBar() {
+    dom.categoryBar.innerHTML = CATEGORIES.map((c) => {
+      const active = c.id === state.activeCategory;
+      return `
+        <button
+          type="button"
+          class="suboption-btn ${active ? "is-active" : ""}"
+          role="tab"
+          aria-selected="${active}"
+          data-category="${escapeAttr(c.id)}"
+        >
+          <span>${escapeHtml(c.label)}</span>
+          <span class="suboption-count">${countByCategory(c.id)}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function getFilteredProjects() {
+    const q = state.searchQuery.trim().toLowerCase();
+    return PROJECTS.filter((p) => {
+      if (state.activeCategory !== "all" && p.category !== state.activeCategory) return false;
+      if (!q) return true;
+      return [p.name, p.short, p.category, p.stack.join(" "), p.problem, p.architecture, p.code, p.localOrigin]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+  }
+
+  function renderCatalog() {
+    const catMeta = CATEGORIES.find((c) => c.id === state.activeCategory) || CATEGORIES[0];
+    dom.catalogHeading.textContent = state.activeCategory === "all" ? "Katalog Karya Visual" : `Proyek ${catMeta.label}`;
+    dom.catalogDesc.textContent = catMeta.desc;
+
+    const list = getFilteredProjects();
+    dom.catalogCount.textContent = `${list.length} dari ${PROJECTS.length} proyek`;
+
+    if (list.length === 0) {
+      dom.catalogGrid.innerHTML = "";
+      dom.catalogEmpty.hidden = false;
+      return;
+    }
+
+    dom.catalogEmpty.hidden = true;
+    dom.catalogGrid.innerHTML = list
+      .map(
+        (p) => `
+          <article class="exhibit-row" data-row-id="${escapeAttr(p.id)}">
+            <div class="exhibit-media">
+              ${renderProjectMedia(p)}
+            </div>
+
+            <div class="exhibit-body">
+              <div class="exhibit-meta-line">
+                <span class="exhibit-cat">${escapeHtml(p.category)} · ${escapeHtml(p.code)}</span>
+                <span>${escapeHtml(p.year)}</span>
+              </div>
+              <h3 class="exhibit-title">${escapeHtml(p.name)}</h3>
+              <p class="exhibit-short">${escapeHtml(p.short)}</p>
+              <div class="exhibit-notes">
+                <p class="note-item"><strong>Masalah:</strong> ${escapeHtml(p.problem)}</p>
+                <p class="note-item"><strong>Arsitektur:</strong> ${escapeHtml(p.architecture)}</p>
+              </div>
+              <p class="exhibit-stack">${escapeHtml(p.stack.join(" · "))}</p>
+              <div class="exhibit-actions">
+                <button type="button" class="text-action" data-open-id="${escapeAttr(p.id)}">
+                  Buka studi kasus (${p.media.length} visual)
+                </button>
+                ${
+                  p.repo
+                    ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="repo-link">
+                        GitHub
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                          <path d="M7 17L17 7"></path>
+                          <path d="M8 7h9v9"></path>
+                        </svg>
+                      </a>`
+                    : `<span class="repo-link">Repositori lokal (${escapeHtml(p.localOrigin)})</span>`
+                }
+              </div>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  function updateRowMedia(projectId) {
+    const project = PROJECTS.find((p) => p.id === projectId);
+    if (!project) return;
+    const row = dom.catalogGrid.querySelector(`[data-row-id="${CSS.escape(projectId)}"]`);
+    if (!row) return;
+    const mediaEl = row.querySelector(".exhibit-media");
+    if (mediaEl) mediaEl.innerHTML = renderProjectMedia(project);
+  }
+
+  function selectCategory(catId, updateHash = true) {
+    state.activeCategory = catId;
+    renderCategoryBar();
+    renderCatalog();
+    if (updateHash) syncUrlHash();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Monograph Drawer (Prev/Next + Share)
+     ------------------------------------------------------------------------ */
+  function openDrawer(projectId, updateHash = true) {
+    const idx = PROJECTS.findIndex((p) => p.id === projectId);
+    if (idx === -1) return;
+    const project = PROJECTS[idx];
+
+    if (dom.specimenDrawer.hidden) state.lastFocusedEl = document.activeElement;
+    state.drawerProjectId = project.id;
+    dom.drawerCode.textContent = `${project.code} · ${project.category} · ${project.year}`;
+    dom.drawerPos.textContent = `${idx + 1} / ${PROJECTS.length}`;
+
+    dom.drawerContent.innerHTML = `
+      <h2 class="drawer-title" id="drawerTitle">${escapeHtml(project.name)}</h2>
+      <div class="drawer-meta">
+        <span>Sub-Opsi: ${escapeHtml(project.category)}</span>
+        <span>Tahun: ${escapeHtml(project.year)}</span>
+        <span>Sumber: ${escapeHtml(project.localOrigin)}</span>
+      </div>
+
+      <div>
+        <p class="drawer-section-label">Galeri Tampilan (${project.media.length} visual)</p>
+        <div class="drawer-gallery">
+          ${project.media
+            .map((item, i) =>
+              item.type === "svg"
+                ? `<div class="drawer-gallery-item">${item.svg}<span>${escapeHtml(item.caption)}</span></div>`
+                : `<button type="button" class="drawer-gallery-item zoom-trigger" data-zoom-project="${escapeAttr(project.id)}" data-zoom-index="${i}">
+                    <img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.caption)}" loading="lazy" decoding="async" />
+                    <span>${escapeHtml(item.caption)}</span>
+                  </button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div>
+        <p class="drawer-section-label">Masalah yang Diselesaikan</p>
+        <p class="drawer-text">${escapeHtml(project.problem)}</p>
+      </div>
+
+      <div>
+        <p class="drawer-section-label">Arsitektur &amp; Implementasi</p>
+        <p class="drawer-text">${escapeHtml(project.architecture)}</p>
+      </div>
+
+      <div>
+        <p class="drawer-section-label">Stack &amp; Perkakas</p>
+        <p class="stack-inline">${escapeHtml(project.stack.join(" · "))}</p>
+      </div>
+
+      ${
+        project.repo
+          ? `<a href="${escapeAttr(project.repo)}" target="_blank" rel="noopener noreferrer" class="drawer-repo-btn">
+              Buka repositori di GitHub
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
+            </a>`
+          : `<div class="drawer-local-note">Proyek berjalan di repositori lokal (${escapeHtml(project.localOrigin)}). Tersedia untuk demo langsung saat diskusi teknis.</div>`
+      }
+    `;
+
+    dom.drawerContent.scrollTop = 0;
+    dom.drawerBackdrop.hidden = false;
+    dom.specimenDrawer.hidden = false;
+    document.body.style.overflow = "hidden";
+    dom.drawerClose.focus();
+    if (updateHash) syncUrlHash();
+  }
+
+  function stepDrawer(delta) {
+    if (!state.drawerProjectId) return;
+    const idx = PROJECTS.findIndex((p) => p.id === state.drawerProjectId);
+    if (idx === -1) return;
+    openDrawer(PROJECTS[(idx + delta + PROJECTS.length) % PROJECTS.length].id, true);
+  }
+
+  function closeDrawer() {
+    if (dom.specimenDrawer.hidden) return;
+    state.drawerProjectId = null;
+    dom.drawerBackdrop.hidden = true;
+    dom.specimenDrawer.hidden = true;
+    if (dom.lightbox.hidden && dom.cmdBackdrop.hidden) document.body.style.overflow = "";
+    syncUrlHash();
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") state.lastFocusedEl.focus();
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Command Palette (Ctrl+K / /)
+     ------------------------------------------------------------------------ */
+  function buildCommandItems(query) {
+    const q = query.trim().toLowerCase();
+    const cats = CATEGORIES.filter((c) => c.id !== "all")
+      .filter((c) => !q || c.label.toLowerCase().includes(q))
+      .map((c) => ({ kind: "category", id: c.id, title: `Sub-Opsi: ${c.label}`, meta: `${countByCategory(c.id)} proyek` }));
+    const projs = PROJECTS.filter(
+      (p) => !q || [p.name, p.category, p.stack.join(" "), p.code, p.short].join(" ").toLowerCase().includes(q)
+    )
+      .slice(0, 12)
+      .map((p) => ({ kind: "project", id: p.id, title: p.name, meta: `${p.code} · ${p.category}` }));
+    return [...cats, ...projs];
+  }
+
+  function renderCmdResults() {
+    state.cmdItems = buildCommandItems(dom.cmdInput.value);
+    if (state.cmdActiveIdx >= state.cmdItems.length) state.cmdActiveIdx = 0;
+    if (state.cmdItems.length === 0) {
+      dom.cmdResults.innerHTML = `<div class="cmd-empty">Tidak ada proyek atau sub-opsi yang cocok.</div>`;
+      return;
+    }
+    dom.cmdResults.innerHTML = state.cmdItems
+      .map(
+        (item, i) => `
+          <button type="button" class="cmd-item ${i === state.cmdActiveIdx ? "is-selected" : ""}" role="option" aria-selected="${i === state.cmdActiveIdx}" data-cmd-idx="${i}">
+            <span class="cmd-item-title">${escapeHtml(item.title)}</span>
+            <span class="cmd-item-meta">${escapeHtml(item.meta)}</span>
+          </button>
+        `
+      )
+      .join("");
+  }
+
+  function openCmdPalette() {
+    state.lastFocusedEl = document.activeElement;
+    dom.cmdInput.value = "";
+    state.cmdActiveIdx = 0;
+    renderCmdResults();
+    dom.cmdBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    dom.cmdInput.focus();
+  }
+
+  function closeCmdPalette() {
+    if (dom.cmdBackdrop.hidden) return;
+    dom.cmdBackdrop.hidden = true;
+    if (dom.specimenDrawer.hidden && dom.lightbox.hidden) document.body.style.overflow = "";
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") state.lastFocusedEl.focus();
+  }
+
+  function executeCmdItem(idx) {
+    const item = state.cmdItems[idx];
+    if (!item) return;
+    closeCmdPalette();
+    if (item.kind === "category") {
+      selectCategory(item.id, true);
+      document.getElementById("katalog-proyek")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      openDrawer(item.id, true);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Fullscreen Multi-Image Lightbox
+     ------------------------------------------------------------------------ */
+  function renderLightboxFrame() {
+    const item = state.lightboxItems[state.lightboxIndex];
+    if (!item) return;
+    dom.lightboxImg.src = item.src;
+    dom.lightboxImg.alt = item.caption || "Pratinjau visual proyek";
+    dom.lightboxCaption.textContent = item.caption || "";
+    dom.lightboxCounter.textContent = `${state.lightboxIndex + 1} / ${state.lightboxItems.length}`;
+    const multi = state.lightboxItems.length > 1;
+    dom.lightboxPrev.hidden = !multi;
+    dom.lightboxNext.hidden = !multi;
+  }
+
+  function openLightbox(projectId, mediaIndex) {
+    const project = PROJECTS.find((p) => p.id === projectId);
+    if (!project) return;
+    const rasters = project.media.filter((m) => m.type !== "svg");
+    if (!rasters.length) return;
+    const startIdx = Math.max(0, rasters.indexOf(project.media[mediaIndex]));
+    state.lightboxItems = rasters;
+    state.lightboxIndex = startIdx;
+    renderLightboxFrame();
+    dom.lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    dom.lightboxClose.focus();
+  }
+
+  function stepLightbox(delta) {
+    if (state.lightboxItems.length <= 1) return;
+    state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxItems.length) % state.lightboxItems.length;
+    renderLightboxFrame();
+  }
+
+  function closeLightbox() {
+    if (dom.lightbox.hidden) return;
+    dom.lightbox.hidden = true;
+    dom.lightboxImg.src = "";
+    if (dom.specimenDrawer.hidden && dom.cmdBackdrop.hidden) document.body.style.overflow = "";
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Delegated Events
+     ------------------------------------------------------------------------ */
+  dom.categoryBar.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-category]");
+    if (btn) selectCategory(btn.dataset.category, true);
+  });
+
+  dom.catalogSearch.addEventListener("input", (e) => {
+    state.searchQuery = e.target.value;
+    renderCatalog();
+  });
+
+  dom.resetFilterBtn.addEventListener("click", () => {
+    state.activeCategory = "all";
+    state.searchQuery = "";
+    dom.catalogSearch.value = "";
+    renderCategoryBar();
+    renderCatalog();
+    syncUrlHash();
+  });
+
+  dom.cmdTrigger?.addEventListener("click", openCmdPalette);
+  dom.cmdTriggerMobile?.addEventListener("click", openCmdPalette);
+  dom.cmdBackdrop.addEventListener("click", (e) => {
+    if (e.target === dom.cmdBackdrop) closeCmdPalette();
+  });
+  dom.cmdInput.addEventListener("input", () => {
+    state.cmdActiveIdx = 0;
+    renderCmdResults();
+  });
+  dom.cmdResults.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-cmd-idx]");
+    if (item) executeCmdItem(Number(item.dataset.cmdIdx));
+  });
+
+  dom.drawerClose.addEventListener("click", closeDrawer);
+  dom.drawerBackdrop.addEventListener("click", closeDrawer);
+  dom.drawerPrev.addEventListener("click", () => stepDrawer(-1));
+  dom.drawerNext.addEventListener("click", () => stepDrawer(1));
+  dom.drawerShare.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast("Tautan proyek berhasil disalin.");
+    } catch {
+      showToast(window.location.href);
+    }
+  });
+
+  dom.lightboxClose.addEventListener("click", closeLightbox);
+  dom.lightboxPrev.addEventListener("click", () => stepLightbox(-1));
+  dom.lightboxNext.addEventListener("click", () => stepLightbox(1));
+  dom.lightbox.addEventListener("click", (e) => {
+    if (e.target === dom.lightbox) closeLightbox();
+  });
+
+  document.addEventListener("click", (e) => {
+    const jump = e.target.closest("[data-jump-cat]");
+    if (jump) {
+      selectCategory(jump.dataset.jumpCat, true);
+      return;
+    }
+
+    const slideBtn = e.target.closest("[data-slide-project]");
+    if (slideBtn) {
+      e.stopPropagation();
+      const pid = slideBtn.dataset.slideProject;
+      const proj = PROJECTS.find((p) => p.id === pid);
+      if (!proj) return;
+      if (slideBtn.dataset.slideIndex !== undefined) {
+        state.slideIndex[pid] = Number(slideBtn.dataset.slideIndex);
+      } else if (slideBtn.dataset.slideStep !== undefined) {
+        const cur = getSlideIdx(proj);
+        state.slideIndex[pid] = (cur + Number(slideBtn.dataset.slideStep) + proj.media.length) % proj.media.length;
+      }
+      updateRowMedia(pid);
+      return;
+    }
+
+    const zoomEl = e.target.closest(".zoom-trigger");
+    if (zoomEl) {
+      e.stopPropagation();
+      openLightbox(zoomEl.dataset.zoomProject, Number(zoomEl.dataset.zoomIndex || 0));
+      return;
+    }
+
+    const openEl = e.target.closest("[data-open-id]");
+    if (openEl) openDrawer(openEl.dataset.openId, true);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (dom.cmdBackdrop.hidden) openCmdPalette();
+      else closeCmdPalette();
+      return;
+    }
+    if (e.key === "/" && dom.cmdBackdrop.hidden && dom.lightbox.hidden && dom.specimenDrawer.hidden && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+      e.preventDefault();
+      openCmdPalette();
+      return;
+    }
+    if (!dom.cmdBackdrop.hidden) {
+      if (e.key === "Escape") closeCmdPalette();
+      else if (e.key === "ArrowDown" && state.cmdItems.length) {
+        e.preventDefault();
+        state.cmdActiveIdx = (state.cmdActiveIdx + 1) % state.cmdItems.length;
+        renderCmdResults();
+      } else if (e.key === "ArrowUp" && state.cmdItems.length) {
+        e.preventDefault();
+        state.cmdActiveIdx = (state.cmdActiveIdx - 1 + state.cmdItems.length) % state.cmdItems.length;
+        renderCmdResults();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        executeCmdItem(state.cmdActiveIdx);
+      }
+      return;
+    }
+    if (!dom.lightbox.hidden) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+      return;
+    }
+    if (!dom.specimenDrawer.hidden && e.key === "Escape") closeDrawer();
+  });
+
+  dom.navToggle.addEventListener("click", () => {
+    const isOpen = dom.navLinks.classList.toggle("is-open");
+    dom.navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  dom.navLinks.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") {
+      dom.navLinks.classList.remove("is-open");
+      dom.navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  function showToast(msg) {
+    dom.toast.textContent = msg;
+    dom.toast.hidden = false;
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => {
+      dom.toast.hidden = true;
+    }, 2600);
+  }
+
+  dom.copyEmailBtn.addEventListener("click", async () => {
+    const email = dom.copyEmailBtn.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      showToast("Alamat surel berhasil disalin.");
+    } catch {
+      showToast(`Surel: ${email}`);
+    }
+  });
+
+  restoreFromUrlHash();
+  renderHeroStrip();
+  renderCategoryBar();
+  renderCatalog();
+})();
