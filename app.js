@@ -685,7 +685,6 @@
   });
 
   restoreFromUrlHash();
-  renderHeroStrip();
   renderCategoryBar();
   renderCatalog();
 })();
