@@ -430,17 +430,20 @@ const PROJECTS = [
     id: "siklus",
     code: "SPEC-20",
     year: "2026",
-    name: "Siklus Real-Time Platform",
-    short: "Aplikasi web Laravel terintegrasi dengan layanan komunikasi real-time Express dan Socket.IO.",
+    name: "Siklus: Platform Tukar & Pinjam Buku Real-Time",
+    short: "Aplikasi web perpustakaan komunitas berbasis Laravel, MySQL, dan Socket.IO untuk katalog buku populer, permintaan peminjaman, profil pembaca, dan pesan real-time.",
     category: "Web",
     stage: false,
-    stack: ["Laravel", "PHP", "Express", "Socket.IO"],
-    problem: "Menghubungkan sistem manajemen data web klasik dengan pembaruan status dua arah secara langsung tanpa muat ulang halaman.",
-    architecture: "Kombinasi kerangka kerja Laravel untuk logika aplikasi inti dan server Node.js/Socket.IO untuk distribusi event real-time.",
+    stack: ["Laravel", "PHP", "MySQL", "Vite", "Express", "Socket.IO"],
+    problem: "Sirkulasi peminjaman buku antar pembaca sering terhambat karena tidak ada katalog terpusat, status ketersediaan yang jelas, dan komunikasi langsung antara peminjam dan pemilik buku.",
+    architecture: "Backend Laravel dan basis data MySQL mengelola autentikasi, katalog buku populer dan rekomendasi, profil koleksi, serta sistem permintaan peminjaman yang dipadukan dengan server Express/Socket.IO untuk pesan real-time.",
     repo: "https://github.com/TOBIANDA/siklus-",
     localOrigin: "Documents/siklus",
     media: [
-      { type: "image", src: "assets/web/siklus-ui.webp", caption: "Visual antarmuka proyek web Siklus" }
+      { type: "image", src: "assets/web/siklus-live-1.webp", caption: "Beranda Siklus: Sorotan Bumi Manusia, rak Buku Populer, dan rekomendasi personal" },
+      { type: "image", src: "assets/web/siklus-live-4.webp", caption: "Halaman Profil: Status Verified, statistik buku, koleksi terkurasi, dan lencana" },
+      { type: "image", src: "assets/web/siklus-live-3.webp", caption: "Kotak Masuk Pesan: Daftar permintaan peminjaman buku aktif antar anggota" },
+      { type: "image", src: "assets/web/siklus-live-login.webp", caption: "Halaman autentikasi Log In aplikasi web Siklus" }
     ]
   },
 
@@ -450,20 +453,103 @@ const PROJECTS = [
     code: "SPEC-21",
     year: "2026",
     name: "Angry Capibara & Lab OpenGL/GLM",
-    short: "Gim aksi fisika 2.5D/3D di Godot 4 dengan 3 sudut kamera (2.5D, Serong, 3D) disertai implementasi praktikum grafika C++/OpenGL/GLM.",
+    short: "Gim aksi fisika 2.5D/3D di Godot 4 dengan 7 karakter kapibara berjurus unik, 3 sudut kamera dinamis (2.5D, Serong, 3D), serta praktikum grafika C++/OpenGL/GLM.",
     category: "Game",
     stage: true,
+    gameMeta: {
+      genre: "Physics Action · 2.5D / 3D",
+      engine: "Godot 4.7",
+      platform: "Windows Desktop",
+      controls: "Mouse Drag · Spasi (Zen Bump) · 1/2/3 Kamera"
+    },
     stack: ["Godot 4", "GDScript", "C++", "OpenGL", "GLM", "FreeGLUT"],
     problem: "Membangun permainan berbasis lintasan fisika dengan pergantian perspektif kamera mulus serta memahami dasar rendering tekstur OpenGL.",
-    architecture: "Proyek Godot 4 multi-dunia (home_screen, world select, hero gallery, level_runner) dilengkapi proyek C++/OpenGL berbasis FreeGLUT dan GLM.",
+    architecture: "Proyek Godot 4 multi-dunia (level_runner, mode_tester sandbox 7 kapibara, world select, hero gallery) dilengkapi proyek C++/OpenGL berbasis FreeGLUT dan GLM.",
     repo: "https://github.com/TOBIANDA/angry-capibara",
     localOrigin: "Documents/kompgraf",
     media: [
-      { type: "image", src: "assets/web/capibara-in-2.webp", caption: "In-Game Gameplay: W1 1-1 Gerbang Lembah Bambu (Zen Bump + 3 Mode Kamera)" },
-      { type: "image", src: "assets/web/capibara-in-1.webp", caption: "Layar utama Angry Capibara saat dijalankan di Godot 4" },
-      { type: "image", src: "assets/web/capibara-in-3.webp", caption: "Layar pemilihan stage World 1 (world1_select.tscn)" },
-      { type: "image", src: "assets/web/capibara-in-4.webp", caption: "Layar pemilihan stage World 2 (world2_select.tscn)" },
-      { type: "image", src: "assets/web/capibara-in-5.webp", caption: "Galeri karakter dan kemampuan (hero_gallery.tscn)" }
+      { type: "image", src: "assets/games/capibara-play-sandbox.webp", caption: "In-Game Gameplay: Mode Sandbox 3D Serong dengan 7 pion Kapibara dan struktur bambu" },
+      { type: "image", src: "assets/games/capibara-play-action.webp", caption: "In-Game Gameplay: W1 1-1 Gerbang Lembah Bambu dengan busur lintasan dan jurus Zen Bump" },
+      { type: "image", src: "assets/web/capibara-in-2.webp", caption: "In-Game Gameplay: Perspektif 2.5D stage Gerbang Lembah Bambu melawan buaya" },
+      { type: "image", src: "assets/web/capibara-in-5.webp", caption: "Galeri 7 karakter Kapibara beserta massa dan jurus khususnya" }
+    ]
+  },
+  {
+    id: "project-echoes",
+    code: "SPEC-23",
+    year: "2026",
+    name: "Project: Echoes (Gamevidia)",
+    short: "Gim ritme tawar-menawar pasca-apokaliptik di Godot 4 dengan mekanik vocal beat-track A/S/D/F, deal bar dinamis, dan pertarungan negosiasi melawan Tribal Leader.",
+    category: "Game",
+    stage: false,
+    gameMeta: {
+      genre: "Rhythm Barter · Post-Apocalyptic",
+      engine: "Godot 4.7",
+      platform: "Windows Desktop",
+      controls: "Tombol A / S / D / F (Beat Track)"
+    },
+    stack: ["Godot 4", "GDScript", "Remotion", "React", "Zod"],
+    problem: "Merancang mekanik negosiasi tanpa bahasa verbal pasca-bencana sekaligus menyelaraskan produksi trailer promosi secara terprogram.",
+    architecture: "Repositori gim Godot 4 dengan jam ritme, reseptor vokal A/S/D/F, bar tawar-menawar dinamis, serta pipeline trailer video terprogram berbasis Remotion.",
+    repo: "https://github.com/TOBIANDA/project-echoes",
+    localOrigin: "Documents/gamevidia",
+    media: [
+      { type: "image", src: "assets/games/echoes-gameplay-2.webp", caption: "In-Game Boss Gameplay: Duel ritme 4-tombol A/S/D/F melawan Tribal Leader untuk The First Voice" },
+      { type: "image", src: "assets/games/echoes-gameplay-1.webp", caption: "In-Game Gameplay: Sesi barter aktif Elder Trader dengan Deal Bar dan Beat Track" },
+      { type: "image", src: "assets/web/echoes-play-1.webp", caption: "In-Game Negotiation: Pemilihan tawaran Easy Haggle atau Bold Haggle" },
+      { type: "image", src: "assets/web/echoes-ig-3.webp", caption: "In-Game Cutscene: Narasi pembuka dunia pasca-bencana YEAR-3XXX" }
+    ]
+  },
+  {
+    id: "overload",
+    code: "SPEC-25",
+    year: "2026",
+    name: "OVERLOAD",
+    short: "Gim puzzle-aksi sirkuit listrik di Godot 4 dengan batas beban elektron mengorbit, spotlight gelap dinamis, emitter tembak, dan unit testing skrip otomatis.",
+    category: "Game",
+    stage: false,
+    gameMeta: {
+      genre: "Circuit Puzzle · Action",
+      engine: "Godot 4.7",
+      platform: "Windows Desktop",
+      controls: "WASD / Panah · Klik Tembak Elektron"
+    },
+    stack: ["Godot 4", "GDScript", "Automated Tests"],
+    problem: "Menjaga kestabilan mekanik kelistrikan, batas orbit elektron, dan desain level saat iterasi fitur berlangsung cepat.",
+    architecture: "Struktur proyek Godot modular berbasis circuit_lab.gd dengan progresi 5 level, spotlight visibilitas berbasis muatan, HUD timer, serta suite pengujian skrip terpisah.",
+    repo: "https://github.com/TOBIANDA/OVERLOAD",
+    localOrigin: "Documents/OVERLOAD-Git",
+    media: [
+      { type: "image", src: "assets/games/overload-play-lv5.webp", caption: "In-Game Gameplay: Level 5 Final Circuit dengan emitter SHOOT dan elektron mengorbit" },
+      { type: "image", src: "assets/games/overload-play-lv2.webp", caption: "In-Game Gameplay: Level 2 More is Worse dengan 3 elektron aktif dan batas beban 2e" },
+      { type: "image", src: "assets/web/overload-ig-2.webp", caption: "In-Game Gameplay: Level 4 Forced Compression dengan spotlight sirkuit dan HUD timer" },
+      { type: "image", src: "assets/games/overload-play-lv1.webp", caption: "In-Game Gameplay: Level 1 Ignition pengenalan lintasan kabel dan indikator panas" }
+    ]
+  },
+  {
+    id: "pokemanan",
+    code: "SPEC-24",
+    year: "2025",
+    name: "Pokemanan (Retro 2D Battle RPG)",
+    short: "Gim pertarungan monster 2D bergaya retro di Java Swing lengkap dengan arena duel turn-based, peta eksplorasi overworld, sistem elemen, 5 save slot, dan OST orisinal.",
+    category: "Game",
+    stage: false,
+    gameMeta: {
+      genre: "Turn-Based RPG · Retro 2D",
+      engine: "Java Swing / 2D",
+      platform: "Desktop JVM",
+      controls: "WASD Eksplorasi · Klik Fight / Skill"
+    },
+    stack: ["Java", "Java Swing / 2D", "OOP Battle Engine", "Save System", "Original OST"],
+    problem: "Merancang arsitektur gim turn-based RPG berorientasi objek secara murni di Java lengkap dengan peta 2D, arena pertarungan, AI lawan, dan persistensi data.",
+    architecture: "Memisahkan GamePanel overworld, Choose starter screen, arena pertarungan HPG dengan bar HP dan energi elemen, serta layar Victory/Defeat dengan soundtrack buatan sendiri.",
+    repo: null,
+    localOrigin: "IdeaProjects/proyekpemlan & Downloads/game pokemon",
+    media: [
+      { type: "image", src: "assets/games/pokemanan-battle-1.webp", caption: "In-Game Battle Gameplay: Duel turn-based Arcanine vs Blastoise dengan bar HP, energi, dan tombol Fight" },
+      { type: "image", src: "assets/web/pokemanan-in-overworld.webp", caption: "In-Game Overworld Gameplay: Eksplorasi peta 2D Pokemanan dengan NPC lawan" },
+      { type: "image", src: "assets/web/pokemanan-in-choose.webp", caption: "In-Game Roster: Layar pemilihan monster starter sebelum memasuki arena" },
+      { type: "image", src: "assets/web/pokemanan-in-victory.webp", caption: "In-Game Result: Layar kemenangan pasca-pertarungan (VictoryScreen)" }
     ]
   },
   {
@@ -474,6 +560,12 @@ const PROJECTS = [
     short: "Gim naratif investigasi misteri supranatural di Godot 4 tentang kota berkabut yang jamnya membeku pada pukul 16:04.",
     category: "Game",
     stage: false,
+    gameMeta: {
+      genre: "Mystery Investigation · Top-Down",
+      engine: "Godot 4.7",
+      platform: "Windows Desktop",
+      controls: "WASD Gerak · E Interaksi Petunjuk"
+    },
     stack: ["Godot 4", "GDScript", "Narrative State Graph"],
     problem: "Merancang atmosfer investigasi detektif yang tegang dengan percabangan dialog, petunjuk visual, dan transisi lokasi rumah korban serta rumah sakit.",
     architecture: "Dibangun di Godot 4 dengan graf status investigasi bercabang, sistem misi HUD aktif, eksplorasi 2D top-down, dan papan bukti detektif.",
@@ -482,65 +574,7 @@ const PROJECTS = [
     media: [
       { type: "image", src: "assets/web/benedict-ig-1.webp", caption: "In-Game Gameplay: Detektif Benedict menyusuri jalanan kota berkabut (Godot 4)" },
       { type: "image", src: "assets/web/benedict-ig-2.webp", caption: "In-Game Gameplay: Penyelidikan lorong rumah sakit dengan misi HUD aktif" },
-      { type: "image", src: "assets/web/benedict-live-1.webp", caption: "Layar menu utama papan investigasi detektif (Godot 4)" }
-    ]
-  },
-  {
-    id: "project-echoes",
-    code: "SPEC-23",
-    year: "2026",
-    name: "Project: Echoes (Gamevidia)",
-    short: "Gim barter dan tawar-menawar pasca-apokaliptik di Godot 4 lengkap dengan pipeline pembuatan trailer video terprogram menggunakan Remotion dan React.",
-    category: "Game",
-    stage: false,
-    stack: ["Godot 4", "GDScript", "Remotion", "React", "Zod"],
-    problem: "Merancang mekanik negosiasi tanpa bahasa verbal pasca-bencana sekaligus menyelaraskan produksi trailer promosi secara terprogram.",
-    architecture: "Repositori gim Godot 4 (layar judul, narasi intro YEAR-3XXX, dan antarmuka tawar-menawar Elder Trader) yang dipasangkan dengan trailer Remotion.",
-    repo: "https://github.com/TOBIANDA/project-echoes",
-    localOrigin: "Documents/gamevidia",
-    media: [
-      { type: "image", src: "assets/web/echoes-play-1.webp", caption: "In-Game Gameplay: Sesi tawar-menawar Elder Trader (Easy Haggle / Bold Haggle)" },
-      { type: "image", src: "assets/web/echoes-ig-3.webp", caption: "In-Game Cutscene: Narasi pembuka dunia YEAR-3XXX" },
-      { type: "image", src: "assets/web/echoes-live-1.webp", caption: "Layar judul utama Project: Echoes saat dijalankan di Godot 4" }
-    ]
-  },
-  {
-    id: "pokemanan",
-    code: "SPEC-24",
-    year: "2025",
-    name: "Pokemanan (Retro 2D Battle RPG)",
-    short: "Gim pertarungan monster 2D bergaya retro yang dibangun dari nol di Java lengkap dengan eksplorasi peta overworld, pemilih starter, sistem elemen, 5 save slot, dan OST orisinal.",
-    category: "Game",
-    stage: false,
-    stack: ["Java", "Java Swing / 2D", "OOP Battle Engine", "Save System", "Original OST"],
-    problem: "Merancang arsitektur gim turn-based RPG berorientasi objek secara murni di Java lengkap dengan peta 2D, UI pertarungan, AI lawan, dan persistensi data.",
-    architecture: "Memisahkan GamePanel overworld, Choose starter screen, mesin pertarungan turn-based, serta layar Victory dan Defeat dengan soundtrack buatan sendiri.",
-    repo: null,
-    localOrigin: "IdeaProjects/proyekpemlan & Downloads/game pokemon",
-    media: [
-      { type: "image", src: "assets/web/pokemanan-in-overworld.webp", caption: "In-Game Gameplay: Eksplorasi peta 2D overworld Pokemanan (GamePanel)" },
-      { type: "image", src: "assets/web/pokemanan-in-choose.webp", caption: "In-Game UI: Layar pemilihan monster starter (Choose.java)" },
-      { type: "image", src: "assets/web/pokemanan-live-1.webp", caption: "Layar judul utama Pokemanan (MainMenu.java)" },
-      { type: "image", src: "assets/web/pokemanan-in-victory.webp", caption: "In-Game Result: Layar kemenangan (VictoryScreen.java)" },
-      { type: "image", src: "assets/web/pokemanan-in-defeat.webp", caption: "In-Game Result: Layar kekalahan (Defeat.java)" }
-    ]
-  },
-  {
-    id: "overload",
-    code: "SPEC-25",
-    year: "2026",
-    name: "OVERLOAD",
-    short: "Gim puzzle-aksi sirkuit listrik di Godot 4 dengan mekanik batas beban elektron, spotlight gelap, Game Design Document, dan unit testing skrip.",
-    category: "Game",
-    stage: false,
-    stack: ["Godot 4", "GDScript", "Automated Tests"],
-    problem: "Menjaga kestabilan mekanik kelistrikan, batas elektron, dan desain level saat iterasi fitur berlangsung cepat.",
-    architecture: "Struktur proyek Godot modular berbasis circuit_lab.gd dengan progresi multi-level, HUD timer, serta folder pengujian skrip terpisah.",
-    repo: "https://github.com/TOBIANDA/OVERLOAD",
-    localOrigin: "Documents/OVERLOAD-Git",
-    media: [
-      { type: "image", src: "assets/web/overload-ig-2.webp", caption: "In-Game Gameplay: Level 4 Forced Compression dengan spotlight sirkuit dan HUD aktif" },
-      { type: "image", src: "assets/web/overload-live-1.webp", caption: "In-Game Level 1: Tampilan awal papan sirkuit OVERLOAD di Godot 4" }
+      { type: "image", src: "assets/web/benedict-live-1.webp", caption: "Papan investigasi detektif dengan benang merah dan petunjuk kasus" }
     ]
   },
 
@@ -569,17 +603,18 @@ const PROJECTS = [
     code: "SPEC-27",
     year: "2026",
     name: "Clipper AI (Local Shorts Generator)",
-    short: "Pemotong video panjang menjadi klip vertikal pendek (Reels/Shorts/TikTok) otomatis yang berjalan 100% lokal di komputer dengan yt-dlp.",
+    short: "Studio web lokal pemotong video panjang menjadi klip vertikal 9:16 otomatis dengan pelacakan wajah, takarir karaoke, dan generator AI Story & Gameplay.",
     category: "Otomasi",
     stage: false,
-    stack: ["Python", "yt-dlp", "Local Video Processing", "Web UI"],
-    problem: "Layanan pemotong video otomatis berbasis cloud membatasi durasi gratis, memberi watermark, dan membutuhkan unggah berkas besar.",
-    architecture: "Pipeline Python lokal dengan input tautan YouTube melalui yt-dlp maupun berkas MP4/MOV/MKV lokal untuk memotong dan memformat video vertikal tanpa biaya API cloud.",
+    stack: ["Python", "yt-dlp", "Face Tracking 9:16", "Whisper STT", "Web UI"],
+    problem: "Layanan pemotong video otomatis berbasis cloud membatasi durasi gratis, memberi watermark, dan membutuhkan unggah berkas video berukuran besar.",
+    architecture: "Pipeline Python lokal dengan input tautan YouTube melalui yt-dlp maupun berkas lokal, pelacakan wajah vertikal 9:16, takarir karaoke animasi, serta modul AI Story & Gameplay Shorts.",
     repo: null,
     localOrigin: "Documents/clipper",
     media: [
-      { type: "image", src: "assets/web/clipper-live-v1.webp", caption: "Antarmuka desktop studio web lokal Clipper AI" },
-      { type: "phone", src: "assets/web/clipper-live-v4.webp", caption: "Tampilan responsif mobile Clipper AI" }
+      { type: "image", src: "assets/web/clipper-styled-1.webp", caption: "Studio Video Clipper: Input tautan YouTube/lokal, Auto-Reframe 9:16, dan gaya takarir karaoke" },
+      { type: "image", src: "assets/web/clipper-styled-3.webp", caption: "Modul AI Story & Gameplay: Generator naskah horor/fakta dengan suara AI dan latar gameplay" },
+      { type: "image", src: "assets/web/clipper-styled-2.webp", caption: "Preset AI Clipping Prompt dan tombol Generate Viral Clips pada antarmuka lokal" }
     ]
   },
   {

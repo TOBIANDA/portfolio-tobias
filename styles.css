@@ -1531,6 +1531,378 @@ input {
   }
 }
 
+/* ==========================================================================
+   ITCH.IO-STYLE INDIE GAME SHOWCASE (Game Sub-Option)
+   Clean dark-ink storefront bar + 16:9 widescreen gameplay covers + live strips
+   ========================================================================== */
+
+.itch-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 8px;
+}
+
+.itch-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  background: #14161b;
+  color: #f4f5f2;
+  border: 1px solid #262a33;
+}
+
+.itch-creator {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.itch-creator-mark {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fa5c5c;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.itch-creator-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.itch-creator-sub {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: #b5bcc8;
+  line-height: 1.45;
+}
+
+.itch-header-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #d6dbe3;
+}
+
+.itch-header-stats span + span {
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.itch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.itch-card {
+  display: flex;
+  flex-direction: column;
+  background: #16181d;
+  color: #f4f5f2;
+  border: 1px solid #272b34;
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color 160ms ease;
+}
+
+.itch-card:hover {
+  border-color: #fa5c5c;
+}
+
+.itch-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.itch-media {
+  display: flex;
+  flex-direction: column;
+  background: #0d0f13;
+  min-width: 0;
+}
+
+.itch-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #090a0d;
+  overflow: hidden;
+}
+
+.itch-cover-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.itch-cover-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms ease;
+}
+
+.itch-cover-btn:hover img {
+  transform: scale(1.02);
+}
+
+.itch-engine-tag,
+.itch-shot-count {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  background: rgba(13, 15, 19, 0.86);
+  color: #f4f5f2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.itch-engine-tag {
+  top: 12px;
+  left: 12px;
+}
+
+.itch-shot-count {
+  bottom: 12px;
+  right: 12px;
+}
+
+.itch-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  background: #101217;
+  border-top: 1px solid #242832;
+}
+
+.itch-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  background: #090a0d;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+
+.itch-thumb:hover,
+.itch-thumb.is-active {
+  opacity: 1;
+  border-color: #fa5c5c;
+}
+
+.itch-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.itch-caption {
+  margin: 0;
+  padding: 8px 12px 10px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #a7b0be;
+  background: #101217;
+  border-top: 1px solid #1e222b;
+}
+
+.itch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px 22px;
+  min-width: 0;
+}
+
+.itch-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #fa5c5c;
+}
+
+.itch-year {
+  color: #9ba4b4;
+}
+
+.itch-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+}
+
+.itch-card.is-featured .itch-title {
+  font-size: 1.56rem;
+}
+
+.itch-short {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #cfd5df;
+}
+
+.itch-specs {
+  margin: 4px 0 0;
+  padding: 12px 0;
+  border-top: 1px solid #262a34;
+  border-bottom: 1px solid #262a34;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.itch-specs > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.itch-specs dt {
+  font-family: var(--font-mono);
+  color: #8f99aa;
+}
+
+.itch-specs dd {
+  margin: 0;
+  color: #eceff4;
+}
+
+.itch-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.itch-btn-primary {
+  min-height: 44px;
+  padding: 10px 16px;
+  background: #fa5c5c;
+  color: #ffffff;
+  border: 1px solid #fa5c5c;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.itch-btn-primary:hover {
+  background: #e14949;
+  border-color: #e14949;
+}
+
+.itch-btn-secondary {
+  min-height: 44px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f4f5f2;
+  text-decoration: none;
+  border: 1px solid #383e4c;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.itch-btn-secondary:hover {
+  border-color: #f4f5f2;
+  color: #ffffff;
+}
+
+.itch-local-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #9ba4b4;
+}
+
+@media (max-width: 960px) {
+  .itch-card.is-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .itch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .itch-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .itch-header-bar {
+    padding: 16px;
+  }
+
+  .itch-body {
+    padding: 16px;
+  }
+
+  .itch-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .itch-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .itch-btn-primary,
+  .itch-btn-secondary {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 @media (hover: none) {
   .zoom-badge {
     opacity: 0.9;

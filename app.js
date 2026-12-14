@@ -259,9 +259,142 @@
     });
   }
 
+  function renderItchMedia(project) {
+    const idx = getSlideIdx(project);
+    const active = project.media[idx];
+    const total = project.media.length;
+    const engine = (project.gameMeta && project.gameMeta.engine) || project.stack[0] || "Game";
+
+    return `
+      <div class="itch-cover-wrap">
+        <button
+          type="button"
+          class="itch-cover-btn zoom-trigger"
+          data-zoom-project="${escapeAttr(project.id)}"
+          data-zoom-index="${idx}"
+          aria-label="Perbesar tangkapan gameplay ${escapeAttr(project.name)}: ${escapeAttr(active.caption)}"
+        >
+          <img src="${escapeAttr(active.src)}" alt="${escapeAttr(active.caption)}" loading="lazy" decoding="async" />
+          <span class="itch-engine-tag">${escapeHtml(engine)}</span>
+          <span class="itch-shot-count">${idx + 1} / ${total} gameplay</span>
+        </button>
+      </div>
+      ${
+        total > 1
+          ? `
+            <div class="itch-strip" role="group" aria-label="Pilih cuplikan gameplay ${escapeAttr(project.name)}">
+              ${project.media
+                .map(
+                  (m, i) => `
+                    <button
+                      type="button"
+                      class="itch-thumb ${i === idx ? "is-active" : ""}"
+                      data-slide-project="${escapeAttr(project.id)}"
+                      data-slide-index="${i}"
+                      aria-label="Cuplikan ${i + 1}: ${escapeAttr(m.caption)}"
+                      aria-pressed="${i === idx}"
+                    >
+                      <img src="${escapeAttr(m.src)}" alt="" loading="lazy" decoding="async" />
+                    </button>
+                  `
+                )
+                .join("")}
+            </div>
+          `
+          : ""
+      }
+      <p class="itch-caption">${escapeHtml(active.caption)}</p>
+    `;
+  }
+
+  function renderItchShowcase(list) {
+    return `
+      <div class="itch-showcase">
+        <div class="itch-header-bar">
+          <div class="itch-creator">
+            <span class="itch-creator-mark" aria-hidden="true">T</span>
+            <div>
+              <strong class="itch-creator-name">TOBIANDA · Indie Game Shelf</strong>
+              <p class="itch-creator-sub">5 gim orisinal dibangun di Godot 4 dan Java 2D · Seluruh visual diambil langsung saat permainan berjalan</p>
+            </div>
+          </div>
+          <div class="itch-header-stats">
+            <span>${list.length} Judul</span>
+            <span>Godot 4 &amp; Java</span>
+          </div>
+        </div>
+
+        <div class="itch-grid">
+          ${list
+            .map((p, index) => {
+              const meta = p.gameMeta || {
+                genre: p.stack[0] || "Indie Game",
+                engine: p.stack[0] || "Godot 4",
+                platform: "Windows Desktop",
+                controls: "Keyboard & Mouse"
+              };
+              return `
+                <article class="itch-card ${index === 0 ? "is-featured" : ""}" data-row-id="${escapeAttr(p.id)}">
+                  <div class="itch-media">
+                    ${renderItchMedia(p)}
+                  </div>
+                  <div class="itch-body">
+                    <div class="itch-topline">
+                      <span class="itch-genre">${escapeHtml(meta.genre)}</span>
+                      <span class="itch-year">${escapeHtml(p.year)}</span>
+                    </div>
+                    <h3 class="itch-title">${escapeHtml(p.name)}</h3>
+                    <p class="itch-short">${escapeHtml(p.short)}</p>
+
+                    <dl class="itch-specs">
+                      <div>
+                        <dt>Engine</dt>
+                        <dd>${escapeHtml(meta.engine)}</dd>
+                      </div>
+                      <div>
+                        <dt>Platform</dt>
+                        <dd>${escapeHtml(meta.platform)}</dd>
+                      </div>
+                      <div>
+                        <dt>Kontrol</dt>
+                        <dd>${escapeHtml(meta.controls)}</dd>
+                      </div>
+                    </dl>
+
+                    <div class="itch-actions">
+                      <button type="button" class="itch-btn-primary" data-open-id="${escapeAttr(p.id)}">
+                        Lihat Detail &amp; ${p.media.length} Gameplay
+                      </button>
+                      ${
+                        p.repo
+                          ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="itch-btn-secondary">
+                              Source GitHub
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                                <path d="M7 17L17 7"></path>
+                                <path d="M8 7h9v9"></path>
+                              </svg>
+                            </a>`
+                          : `<span class="itch-local-note">Build lokal (${escapeHtml(p.localOrigin)})</span>`
+                      }
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderCatalog() {
     const catMeta = CATEGORIES.find((c) => c.id === state.activeCategory) || CATEGORIES[0];
-    dom.catalogHeading.textContent = state.activeCategory === "all" ? "Katalog Karya Visual" : `Proyek ${catMeta.label}`;
+    dom.catalogHeading.textContent =
+      state.activeCategory === "all"
+        ? "Katalog Karya Visual"
+        : state.activeCategory === "Game"
+          ? "Etalase Gim Orisinal"
+          : `Proyek ${catMeta.label}`;
     dom.catalogDesc.textContent = catMeta.desc;
 
     const list = getFilteredProjects();
@@ -274,6 +407,11 @@
     }
 
     dom.catalogEmpty.hidden = true;
+    if (state.activeCategory === "Game") {
+      dom.catalogGrid.innerHTML = renderItchShowcase(list);
+      return;
+    }
+
     dom.catalogGrid.innerHTML = list
       .map(
         (p) => `
@@ -322,6 +460,11 @@
     if (!project) return;
     const row = dom.catalogGrid.querySelector(`[data-row-id="${CSS.escape(projectId)}"]`);
     if (!row) return;
+    const itchMediaEl = row.querySelector(".itch-media");
+    if (itchMediaEl) {
+      itchMediaEl.innerHTML = renderItchMedia(project);
+      return;
+    }
     const mediaEl = row.querySelector(".exhibit-media");
     if (mediaEl) mediaEl.innerHTML = renderProjectMedia(project);
   }
