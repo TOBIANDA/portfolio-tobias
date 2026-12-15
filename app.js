@@ -230,21 +230,40 @@
   }
 
   function renderCategoryBar() {
-    dom.categoryBar.innerHTML = CATEGORIES.map((c) => {
-      const active = c.id === state.activeCategory;
-      return `
-        <button
-          type="button"
-          class="suboption-btn ${active ? "is-active" : ""}"
-          role="tab"
-          aria-selected="${active}"
-          data-category="${escapeAttr(c.id)}"
-        >
-          <span>${escapeHtml(c.label)}</span>
-          <span class="suboption-count">${countByCategory(c.id)}</span>
-        </button>
-      `;
-    }).join("");
+    dom.categoryBar.innerHTML =
+      `<span class="tab-glide-pill" id="tabGlidePill" aria-hidden="true"></span>` +
+      CATEGORIES.map((c) => {
+        const active = c.id === state.activeCategory;
+        return `
+          <button
+            type="button"
+            class="suboption-btn ${active ? "is-active" : ""}"
+            role="tab"
+            aria-selected="${active}"
+            data-category="${escapeAttr(c.id)}"
+          >
+            <span>${escapeHtml(c.label)}</span>
+            <span class="suboption-count">${countByCategory(c.id)}</span>
+          </button>
+        `;
+      }).join("");
+    requestAnimationFrame(() => updateTabGlidePill(false));
+  }
+
+  function updateTabGlidePill(animate = true) {
+    const pill = document.getElementById("tabGlidePill");
+    const activeBtn = dom.categoryBar.querySelector(".suboption-btn.is-active");
+    if (!pill || !activeBtn) return;
+    if (!animate) pill.style.transition = "none";
+    const x = activeBtn.offsetLeft;
+    const w = activeBtn.offsetWidth;
+    pill.style.width = `${w}px`;
+    pill.style.transform = `translate3d(${x}px, 0, 0)`;
+    dom.categoryBar.classList.add("has-glide");
+    if (!animate) {
+      pill.getBoundingClientRect();
+      pill.style.transition = "";
+    }
   }
 
   function getFilteredProjects() {
@@ -334,7 +353,7 @@
                 controls: "Keyboard & Mouse"
               };
               return `
-                <article class="itch-card ${index === 0 ? "is-featured" : ""}" data-row-id="${escapeAttr(p.id)}">
+                <article class="itch-card reveal-card ${index === 0 ? "is-featured" : ""}" style="--stagger: ${Math.min(index, 4) * 75}ms" data-row-id="${escapeAttr(p.id)}">
                   <div class="itch-body">
                     <div class="itch-topline">
                       <span class="itch-genre">${escapeHtml(meta.genre)}</span>
@@ -409,13 +428,16 @@
     dom.catalogEmpty.hidden = true;
     if (state.activeCategory === "Game") {
       dom.catalogGrid.innerHTML = renderItchShowcase(list);
+      observeRevealElements(dom.catalogGrid);
       return;
     }
 
     dom.catalogGrid.innerHTML = list
-      .map((p) => {
+      .map((p, index) => {
         const idx = getSlideIdx(p);
         const active = p.media[idx] || p.media[0];
+        const colDir = index % 2 === 0 ? "-14px" : "14px";
+        const staggerMs = (index % 4) * 65;
         const thumbHtml =
           active.type === "svg"
             ? `<div class="farhan-thumb-svg">${active.svg}</div>`
@@ -425,7 +447,7 @@
               </button>`;
 
         return `
-          <article class="farhan-project-card" data-row-id="${escapeAttr(p.id)}">
+          <article class="farhan-project-card reveal-card" style="--reveal-x: ${colDir}; --stagger: ${staggerMs}ms" data-row-id="${escapeAttr(p.id)}">
             <div class="farhan-card-media">
               ${thumbHtml}
             </div>
@@ -455,6 +477,7 @@
         `;
       })
       .join("");
+    observeRevealElements(dom.catalogGrid);
   }
 
   function updateRowMedia(projectId) {
@@ -480,7 +503,17 @@
 
   function selectCategory(catId, updateHash = true, shouldScroll = true) {
     state.activeCategory = catId;
-    renderCategoryBar();
+    const buttons = dom.categoryBar.querySelectorAll(".suboption-btn");
+    if (buttons.length) {
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.category === catId;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+      updateTabGlidePill(true);
+    } else {
+      renderCategoryBar();
+    }
     renderCatalog();
     if (updateHash) syncUrlHash();
     if (shouldScroll) {
@@ -645,8 +678,11 @@
   function renderLightboxFrame() {
     const item = state.lightboxItems[state.lightboxIndex];
     if (!item) return;
+    dom.lightboxImg.classList.remove("is-swapping");
+    void dom.lightboxImg.offsetWidth;
     dom.lightboxImg.src = item.src;
     dom.lightboxImg.alt = item.caption || "Pratinjau visual proyek";
+    dom.lightboxImg.classList.add("is-swapping");
     dom.lightboxCaption.textContent = item.caption || "";
     dom.lightboxCounter.textContent = `${state.lightboxIndex + 1} / ${state.lightboxItems.length}`;
     const multi = state.lightboxItems.length > 1;
@@ -841,7 +877,208 @@
     }
   });
 
+  /* ------------------------------------------------------------------------
+     8. Motion Engine: Scroll Progress, Dual-Mode Lighting, Reveals, 3D Tilt,
+        Magnetic Buttons & Click Ripple
+     ------------------------------------------------------------------------ */
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let revealObserver = null;
+
+  function setupRevealObserver() {
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") return;
+    document.documentElement.classList.add("motion-ready");
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+    );
+  }
+
+  function observeRevealElements(root = document) {
+    const targets = root.querySelectorAll(".reveal-up, .reveal-card");
+    if (!targets.length) return;
+    if (prefersReducedMotion || !revealObserver) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const vh = window.innerHeight || 900;
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.92 && rect.bottom > 0) {
+        requestAnimationFrame(() => el.classList.add("is-visible"));
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  function initScrollAndLighting() {
+    const topbar = document.querySelector(".topbar");
+    const heroSection = document.getElementById("heroSection");
+    const heroStack = document.getElementById("heroCenterStack");
+    const navAnchors = Array.from(document.querySelectorAll(".nav-links a[href^='#']:not(.nav-cta-btn)"));
+    const sectionMap = [
+      { id: "atas", el: heroSection },
+      { id: "katalog-proyek", el: document.getElementById("katalog-proyek") },
+      { id: "kontak", el: document.getElementById("kontak") }
+    ];
+
+    let ticking = false;
+    function updateOnScroll() {
+      ticking = false;
+      const scrollY = window.scrollY || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, scrollY / docHeight));
+      document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
+
+      if (topbar) {
+        topbar.classList.toggle("is-scrolled", scrollY > 36);
+      }
+
+      // Dual-mode lighting crossfade:
+      // At top (Hero): orbiting hero light active (--non-hero-mix = 0)
+      // Scrolled past Hero (Non-Hero): top-left & bottom-right corner lights active (--non-hero-mix = 1)
+      const heroHeight = heroSection ? heroSection.offsetHeight : 540;
+      const startMix = heroHeight * 0.25;
+      const endMix = heroHeight * 0.88;
+      const nonHeroMix = Math.min(1, Math.max(0, (scrollY - startMix) / Math.max(1, endMix - startMix)));
+      document.documentElement.style.setProperty("--non-hero-mix", nonHeroMix.toFixed(3));
+
+      // Subtle hero scroll parallax
+      if (!prefersReducedMotion && heroStack && scrollY < heroHeight * 1.2) {
+        const shiftY = Math.min(48, scrollY * 0.14);
+        const fadeOut = Math.max(0.25, 1 - (scrollY / (heroHeight * 1.15)) * 0.72);
+        heroStack.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
+        heroStack.style.opacity = fadeOut.toFixed(3);
+      }
+
+      // Active nav link scrollspy
+      let activeId = "atas";
+      const probe = scrollY + window.innerHeight * 0.35;
+      for (const s of sectionMap) {
+        if (!s.el) continue;
+        const top = s.el.getBoundingClientRect().top + scrollY;
+        if (probe >= top) activeId = s.id;
+      }
+      navAnchors.forEach((a) => {
+        a.classList.toggle("is-current", a.getAttribute("href") === `#${activeId}`);
+      });
+    }
+
+    function requestTick() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }
+
+    window.addEventListener("scroll", requestTick, { passive: true });
+    window.addEventListener("resize", () => {
+      requestTick();
+      updateTabGlidePill(false);
+    });
+    updateOnScroll();
+  }
+
+  function initInteractiveEffects() {
+    if (prefersReducedMotion) return;
+
+    // 1. Hero geometric motion-graphic mouse parallax
+    const heroSection = document.getElementById("heroSection");
+    const heroGraphic = document.getElementById("heroMotionGraphic");
+    if (heroSection && heroGraphic) {
+      heroSection.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = heroSection.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        heroGraphic.style.setProperty("--hero-mx", `${(nx * -22).toFixed(1)}px`);
+        heroGraphic.style.setProperty("--hero-my", `${(ny * -16).toFixed(1)}px`);
+      });
+      heroSection.addEventListener("pointerleave", () => {
+        heroGraphic.style.setProperty("--hero-mx", "0px");
+        heroGraphic.style.setProperty("--hero-my", "0px");
+      });
+    }
+
+    // 2. Card pointer spotlight + 3D micro-tilt (delegated for all dynamic cards)
+    let activeCard = null;
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const card = e.target.closest(".cap-card, .farhan-project-card, .itch-card");
+      if (activeCard && activeCard !== card) {
+        activeCard.classList.remove("is-tilting");
+        activeCard.style.setProperty("--rx", "0deg");
+        activeCard.style.setProperty("--ry", "0deg");
+        activeCard = null;
+      }
+      if (!card) return;
+      activeCard = card;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = x / Math.max(1, rect.width) - 0.5;
+      const py = y / Math.max(1, rect.height) - 0.5;
+      card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+      card.style.setProperty("--my", `${y.toFixed(1)}px`);
+      card.style.setProperty("--rx", `${(-py * 4.2).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${(px * 4.2).toFixed(2)}deg`);
+      card.classList.add("is-tilting");
+    });
+
+    document.addEventListener("pointerleave", () => {
+      if (activeCard) {
+        activeCard.classList.remove("is-tilting");
+        activeCard.style.setProperty("--rx", "0deg");
+        activeCard.style.setProperty("--ry", "0deg");
+        activeCard = null;
+      }
+    });
+
+    // 3. Magnetic hover pull on key CTA & social buttons
+    document.querySelectorAll(".magnetic-btn, .nav-cta-btn, .social-circle").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 7;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+
+    // 4. Tactile click ripple on every interactive button/tab
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest(
+        ".btn-emerald, .nav-cta-btn, .suboption-btn, .social-circle, .copy-btn-emerald, .itch-btn-primary, .drawer-icon-btn, .lightbox-btn"
+      );
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left}px`;
+      ripple.style.top = `${e.clientY - rect.top}px`;
+      target.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 540);
+    });
+  }
+
+  setupRevealObserver();
   restoreFromUrlHash();
   renderCategoryBar();
   renderCatalog();
+  observeRevealElements(document);
+  initScrollAndLighting();
+  initInteractiveEffects();
 })();
