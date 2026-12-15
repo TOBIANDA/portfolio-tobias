@@ -3,46 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tobias Andra Valentino | Rekayasa Perangkat Lunak, AI &amp; Gim</title>
-  <meta name="description" content="Portofolio visual 29 proyek terverifikasi Tobias Andra Valentino (TOBIANDA), mahasiswa Teknik Informatika FILKOM Universitas Brawijaya, dalam lima sub-opsi: Game, AI, Web, Mobile, dan Otomasi." />
-  <meta property="og:title" content="Tobias Andra Valentino | Portofolio Rekayasa Perangkat Lunak, AI &amp; Gim" />
-  <meta property="og:description" content="29 proyek terverifikasi dengan tangkapan layar runtime, in-game gameplay, dan hasil eksperimen ML/PCD." />
+  <title>Tobias Andra Valentino | Web, AI, Mobile &amp; Game Portfolio</title>
+  <meta name="description" content="Portofolio 29 proyek Tobias Andra Valentino (TOBIANDA), mahasiswa Teknik Informatika FILKOM Universitas Brawijaya: Game, AI, Web, Mobile, dan Otomasi." />
+  <meta property="og:title" content="Tobias Andra Valentino | Portofolio Web, AI, Mobile &amp; Game" />
+  <meta property="og:description" content="29 proyek dengan tangkapan layar asli saat aplikasi, model AI, dan game dijalankan." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23071330'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%230F52BA' stroke='%23F2B441' stroke-width='1.5'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(-22 16 16)' fill='none' stroke='%23F4F7FC' stroke-width='1.2'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050806'/%3E%3Cpath d='M7 9h18v4h-7v12h-4V13H7V9z' fill='%23F4FAF6'/%3E%3Crect x='21' y='21' width='5' height='5' rx='1' fill='%2310D66C'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
-  <a class="skip-link" href="#katalog-proyek">Langsung ke katalog proyek</a>
+  <a class="skip-link" href="#katalog-proyek">Langsung ke proyek</a>
 
-  <!-- KEPLER-452B TOPBAR WITH CURVED DEEP-ORBIT CORNER ANCHOR -->
+  <!-- FLOATING CENTERED PILL NAVBAR (FARHAN STRUCTURE + OBSIDIAN EMERALD PALETTE) -->
   <nav class="topbar" id="atas" aria-label="Navigasi utama">
-    <div class="topbar-shell">
-      <a href="#atas" class="kepler-brand-anchor" aria-label="Beranda Tobias Andra Valentino">
-        <svg class="kepler-mark" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="8.5" fill="#0F52BA" stroke="#90C2FF" stroke-width="1.2"/>
-          <path d="M12.5 16.5C15 14 19 15.5 22 14C23.5 16.5 22.5 21 19 22.5C15.5 24 12 20.5 12.5 16.5Z" fill="#E8A848" opacity="0.9"/>
-          <ellipse cx="18" cy="18" rx="15.5" ry="6" transform="rotate(-24 18 18)" stroke="#F2B441" stroke-width="1.25"/>
-          <circle cx="30" cy="12" r="2" fill="#F4F7FC"/>
-        </svg>
-        <span class="kepler-brand-text">
-          <span class="wordmark-name">TOBIANDA</span>
-          <span class="wordmark-handle">KEPLER · 452B</span>
-        </span>
+    <div class="nav-pill-shell">
+      <a href="#atas" class="brand-wordmark" aria-label="Beranda Tobias Andra Valentino">
+        <span>TOBI</span><span class="brand-accent">ANDA</span>
       </a>
 
       <div class="topbar-mobile-actions">
-        <button type="button" class="cmd-trigger-mobile" id="cmdTriggerMobile" aria-label="Buka pencarian cepat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="square" aria-hidden="true">
+        <button type="button" class="cmd-trigger-mobile" id="cmdTriggerMobile" aria-label="Cari proyek">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
           <span>Cari</span>
         </button>
-        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -52,125 +43,136 @@
       </div>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#katalog-proyek" data-jump-cat="Game">Game</a></li>
-        <li><a href="#katalog-proyek" data-jump-cat="AI">AI</a></li>
-        <li><a href="#katalog-proyek" data-jump-cat="Web">Web</a></li>
-        <li><a href="#katalog-proyek" data-jump-cat="Mobile">Mobile</a></li>
-        <li><a href="#katalog-proyek" data-jump-cat="Otomasi">Otomasi</a></li>
+        <li><a href="#atas">Home</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#katalog-proyek">Proyek</a></li>
         <li><a href="#kontak">Kontak</a></li>
         <li>
-          <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Buka palet lompat cepat (Ctrl+K)">
+          <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Cari cepat (Ctrl+K)">
             <span>Cari</span>
             <kbd>Ctrl K</kbd>
           </button>
         </li>
-        <li>
-          <a class="nav-cta-pill" href="https://github.com/TOBIANDA" target="_blank" rel="noopener noreferrer">
-            GitHub
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-              <path d="M7 17L17 7"></path>
-              <path d="M8 7h9v9"></path>
-            </svg>
-          </a>
+        <li class="nav-cta-item">
+          <a class="nav-cta-btn" href="#kontak">Hubungi Saya</a>
         </li>
       </ul>
     </div>
   </nav>
 
-  <!-- BAND 1: CLEAN SPLIT HERO -->
-  <header class="hero-kepler">
-    <div class="container hero-kepler-grid">
-      <div class="hero-kepler-copy">
-        <p class="hero-lead-in">Tobias Andra Valentino · Informatika UB</p>
-        <h1 class="hero-title">
-          Membangun web, AI, aplikasi, dan game.
-        </h1>
-        <p class="hero-lead">
-          Kumpulan 29 proyek yang saya kerjakan, lengkap dengan tangkapan layar asli saat aplikasi dan game dijalankan.
-        </p>
-        <div class="hero-actions">
-          <a href="#katalog-proyek" class="btn-kepler-primary">Lihat 29 Proyek</a>
-          <a href="#kontak" class="btn-kepler-ghost">Kontak</a>
-        </div>
-        <div class="hero-coords" aria-label="Ringkasan portofolio">
-          <span>29 Proyek</span>
-          <span>5 Kategori</span>
-          <span>FILKOM UB · Malang</span>
-        </div>
+  <!-- HERO SECTION: CENTERED TYPOGRAPHIC STACK + SUBTLE EMERALD PIXEL ATMOSPHERE -->
+  <header class="hero-obsidian">
+    <div class="hero-pixel-grid" aria-hidden="true"></div>
+    <div class="container hero-center-stack">
+      <p class="hero-greeting">Halo, saya Tobias</p>
+      <h1 class="hero-headline">
+        Saya membangun web, AI, aplikasi,<br />
+        dan game yang siap dipakai.
+      </h1>
+      <p class="hero-subline">
+        Mahasiswa Teknik Informatika FILKOM Universitas Brawijaya · 29 proyek dengan tangkapan layar asli.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#katalog-proyek" class="btn-emerald">Lihat Proyek Saya</a>
+        <a href="https://github.com/TOBIANDA" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">GitHub ↗</a>
       </div>
 
-      <div class="hero-kepler-art" id="keplerMotionStage" aria-label="Visualisasi 3D orbit eksoplanet Kepler-452b">
-        <div class="kepler-canvas-frame">
-          <canvas id="keplerCanvas" width="600" height="480" aria-label="Model 3D rotasi eksoplanet Kepler-452b dengan lintasan orbit"></canvas>
+      <div class="hero-social-row" aria-label="Tautan cepat">
+        <a href="https://github.com/TOBIANDA" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub TOBIANDA" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+        <a href="mailto:galeribelajartobi@gmail.com" class="social-circle" aria-label="Email Tobias" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+        </a>
+        <a href="#katalog-proyek" data-jump-cat="Game" class="social-circle" aria-label="Lihat Etalase Game" title="Etalase Game">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+            <line x1="6" y1="12" x2="10" y2="12"></line>
+            <line x1="8" y1="10" x2="8" y2="14"></line>
+            <circle cx="15.5" cy="11" r="1"></circle>
+            <circle cx="17.5" cy="13" r="1"></circle>
+          </svg>
+        </a>
+        <button type="button" class="social-circle" id="heroSearchBtn" aria-label="Pencarian cepat proyek" title="Cari Proyek (Ctrl+K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- COMPACT METRICS STRIP (INSPIRED BY PIXEL EMERALD REFERENCE) -->
+      <div class="hero-stats-pill" aria-label="Ringkasan jumlah proyek">
+        <div class="hero-stat-item">
+          <strong>29</strong>
+          <span>Proyek Selesai</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong>5</strong>
+          <span>Bidang Karya</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong>100%</strong>
+          <span>Capture Asli</span>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- BAND 2: CURATED 4-TILE LIVE PROOF STRIP (SOLID DEEP NAVY, ZERO STARFIELD CLICHE) -->
-    <section class="orbit-showcase-band" id="sorotan-orbit">
+    <!-- 3-COLUMN CAPABILITIES / KEAHLIAN BAND (FARHAN 3-COL STRUCTURE + EMERALD CARDS) -->
+    <section class="section-capabilities" id="keahlian">
       <div class="container">
-        <div class="orbit-band-head">
-          <div>
-            <h2 class="orbit-heading">Karya Pilihan</h2>
-            <p class="orbit-sub">
-              Cuplikan langsung dari game Godot 4, web Next.js, otomasi Python, dan proyek pengolahan citra.
+        <div class="cap-grid">
+          <article class="cap-card">
+            <h3>AI &amp; Pengolahan Citra</h3>
+            <p>
+              Membangun pipeline pengolahan citra digital (PCD), klasifikasi Deep Learning dengan Grad-CAM, sistem MLOps continual learning, dan model kompetisi data.
             </p>
-          </div>
-          <a href="#katalog-proyek" class="orbit-all-link">Semua 29 proyek ↓</a>
-        </div>
+            <span class="cap-stack">Python · PyTorch · OpenCV · FastAPI · MLflow · Docker</span>
+          </article>
 
-        <div class="hero-strip orbit-strip" id="heroStrip" aria-label="Cuplikan karya nyata">
-          <button type="button" class="hero-tile orbit-tile" data-open-id="capibara">
-            <div class="hero-tile-img">
-              <img src="assets/games/capibara-play-sandbox.webp" width="1280" height="720" decoding="async" alt="In-Game Gameplay Mode Sandbox 3D Angry Capibara di Godot 4" />
-            </div>
-            <div class="hero-tile-meta">
-              <span class="hero-tile-title">Angry Capibara</span>
-              <span class="hero-tile-cat">Game</span>
-            </div>
-          </button>
-          <button type="button" class="hero-tile orbit-tile" data-open-id="kompaskuliah">
-            <div class="hero-tile-img">
-              <img src="assets/web/kompaskuliah-home.webp" width="1200" height="780" decoding="async" alt="Beranda portal kurikulum KompasKuliah" />
-            </div>
-            <div class="hero-tile-meta">
-              <span class="hero-tile-title">KompasKuliah</span>
-              <span class="hero-tile-cat">Web</span>
-            </div>
-          </button>
-          <button type="button" class="hero-tile orbit-tile" data-open-id="otomasi-ig">
-            <div class="hero-tile-img">
-              <img src="assets/web/otomasi-clean-2.webp" width="1200" height="737" decoding="async" alt="Studio Pratinjau Otomasi Instagram Story" />
-            </div>
-            <div class="hero-tile-meta">
-              <span class="hero-tile-title">Otomasi Story IG</span>
-              <span class="hero-tile-cat">Otomasi</span>
-            </div>
-          </button>
-          <button type="button" class="hero-tile orbit-tile" data-open-id="parking-pcd">
-            <div class="hero-tile-img">
-              <img src="assets/web/pcd-parking.webp" width="1200" height="773" decoding="async" alt="Deteksi Area Parkir Motor PCD dan Optuna" />
-            </div>
-            <div class="hero-tile-meta">
-              <span class="hero-tile-title">Deteksi Parkir PCD</span>
-              <span class="hero-tile-cat">AI</span>
-            </div>
-          </button>
+          <article class="cap-card is-accent">
+            <h3>Web &amp; Aplikasi Android</h3>
+            <p>
+              Mengembangkan portal web modern dengan Next.js, API Go dan Hono di Cloudflare Workers, Laravel real-time, serta aplikasi Android Flutter dan Kotlin Compose.
+            </p>
+            <span class="cap-stack">Next.js · Go · Hono · Laravel · Flutter · Kotlin</span>
+          </article>
+
+          <article class="cap-card">
+            <h3>Game &amp; Otomasi</h3>
+            <p>
+              Membuat game 2D/2.5D/3D di Godot 4 dan RPG Java Swing dengan gameplay penuh, serta skrip otomasi video lokal, pemetaan sinyal Wi-Fi, dan generator grafis.
+            </p>
+            <span class="cap-stack">Godot 4 · GDScript · Java 2D · OpenGL · Python</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- BAND 3: 5-CATEGORY PROJECT CATALOG -->
+    <!-- PROJECT CATALOG SECTION (CENTERED HEADING + 5 SUB-OPTIONS + TITLE-ABOVE-PHOTO CARDS) -->
     <section class="section-catalog" id="katalog-proyek">
+      <div class="container catalog-intro-center">
+        <h2 class="catalog-main-heading" id="catalogHeading">Ini beberapa proyek yang saya buat.</h2>
+        <p class="catalog-main-desc" id="catalogDesc">
+          29 proyek dari lima kategori: Game, AI, Web, Mobile, dan Otomasi.
+        </p>
+      </div>
+
       <div class="suboption-dock" id="suboptionDock">
         <div class="container suboption-bar">
           <div class="suboption-tabs" role="tablist" aria-label="Sub-opsi kategori proyek" id="categoryBar"></div>
 
           <label class="search-wrap" for="catalogSearch">
             <span class="sr-only">Cari proyek berdasarkan nama atau teknologi</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="square" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
               <circle cx="11" cy="11" r="7"></circle>
               <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             </svg>
@@ -180,13 +182,7 @@
       </div>
 
       <div class="container">
-        <div class="catalog-head">
-          <div>
-            <h2 id="catalogHeading">Semua Proyek</h2>
-            <p class="section-intro" id="catalogDesc">
-              29 proyek dari lima kategori: Game, AI, Web, Mobile, dan Otomasi.
-            </p>
-          </div>
+        <div class="catalog-count-row">
           <span class="catalog-count" id="catalogCount" aria-live="polite">29 proyek</span>
         </div>
 
@@ -194,100 +190,44 @@
 
         <div class="ledger-empty" id="catalogEmpty" hidden>
           <p>Tidak ada proyek yang cocok dengan pencarian tersebut.</p>
-          <button type="button" class="btn-kepler-primary" id="resetFilterBtn">Tampilkan semua proyek</button>
+          <button type="button" class="btn-emerald" id="resetFilterBtn">Tampilkan semua proyek</button>
         </div>
       </div>
     </section>
 
-    <!-- BAND 4: CLEAN EDITORIAL TECH STACK TABLE (ZERO STRIPE-ON-CARD / ZERO CARD SOUP) -->
-    <section class="section-band section-disciplines-clean" id="disiplin-teknis">
+    <!-- CONTACT & FOOTER (FARHAN TWO-ZONE ASYMMETRIC CONTACT + EMERALD ACCENT) -->
+    <section class="section-contact-obsidian" id="kontak">
       <div class="container">
-        <div class="section-head">
-          <h2>Teknologi yang Dipakai</h2>
-          <p class="section-intro">
-            Ringkasan bahasa dan framework yang digunakan di seluruh proyek di atas.
-          </p>
-        </div>
-
-        <div class="discipline-matrix">
-          <div class="discipline-row">
-            <h3>Machine Learning &amp; Citra</h3>
-            <p class="section-desc">
-              Pengolahan citra (PCD), Grad-CAM, MLOps kurs USD/IDR, dan model klasifikasi kompetisi.
-            </p>
-            <p class="stack-inline">Python · PyTorch · OpenCV · YOLO · FastAPI · MLflow · Optuna · Docker</p>
-          </div>
-
-          <div class="discipline-row">
-            <h3>Web &amp; Backend</h3>
-            <p class="section-desc">
-              Portal Next.js, API Go, layanan Hono di Cloudflare Workers, dan aplikasi Laravel.
-            </p>
-            <p class="stack-inline">Go · Next.js · React · TypeScript · Hono · Supabase · Laravel · Socket.IO</p>
-          </div>
-
-          <div class="discipline-row">
-            <h3>Aplikasi Android</h3>
-            <p class="section-desc">
-              Tobitube, Submarine, asisten suara Aurora di Flutter, dan YAP dengan Kotlin Compose.
-            </p>
-            <p class="stack-inline">Flutter · Dart · Riverpod · Kotlin · Jetpack Compose · Android SDK</p>
-          </div>
-
-          <div class="discipline-row">
-            <h3>Game &amp; Grafika</h3>
-            <p class="section-desc">
-              Game 2D/2.5D/3D di Godot 4, RPG 2D Java Swing, serta praktikum C++/OpenGL.
-            </p>
-            <p class="stack-inline">Godot 4 · GDScript · Java Swing · C++ · OpenGL · GLM · Remotion</p>
-          </div>
-
-          <div class="discipline-row">
-            <h3>Jaringan &amp; Otomasi</h3>
-            <p class="section-desc">
-              Heatmap Wi-Fi 5 GHz, pemotong klip video lokal Clipper AI, dan generator IG Story.
-            </p>
-            <p class="stack-inline">Python · yt-dlp · FFmpeg · Pillow · Wall Attenuation Modeling</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BAND 5: CLEAN SOLID NAVY CONTACT -->
-    <section class="orbit-dark-section section-contact" id="kontak">
-      <div class="container">
-        <div class="contact-grid orbit-contact-grid">
-          <div class="contact-bio">
-            <h2>Tentang &amp; Kontak</h2>
-            <p>
-              Saya Tobias Andra Valentino, mahasiswa Teknik Informatika FILKOM Universitas Brawijaya. Saya biasa mengerjakan backend, AI/ML, aplikasi Android, game Godot, dan skrip otomasi.
-            </p>
-            <p>
-              Terbuka untuk magang, kerja sama proyek, atau kolaborasi lomba data dan game.
+        <div class="contact-split">
+          <div class="contact-headline-col">
+            <h2 class="contact-big-title">
+              Mari diskusi<br />
+              tentang<br />
+              <span class="text-emerald">proyek Anda.</span>
+            </h2>
+            <p class="contact-short-bio">
+              Terbuka untuk kesempatan magang, kerja sama pengembangan web, AI, mobile, maupun game.
             </p>
           </div>
 
-          <div class="contact-channels orbit-channels">
-            <div class="channel-item">
-              <span class="channel-label">Surel</span>
-              <div class="channel-action-row">
-                <a href="mailto:galeribelajartobi@gmail.com" class="channel-value">galeribelajartobi@gmail.com</a>
-                <button type="button" class="copy-btn orbit-copy-btn" id="copyEmailBtn" data-email="galeribelajartobi@gmail.com">
+          <div class="contact-info-cols">
+            <div class="contact-info-block">
+              <span class="contact-pill-label">Hubungi Saya</span>
+              <div class="contact-row">
+                <a href="mailto:galeribelajartobi@gmail.com" class="contact-val">galeribelajartobi@gmail.com</a>
+                <button type="button" class="copy-btn-emerald" id="copyEmailBtn" data-email="galeribelajartobi@gmail.com">
                   Salin
                 </button>
               </div>
+              <div class="contact-row">
+                <a href="https://github.com/TOBIANDA" target="_blank" rel="noopener noreferrer" class="contact-val">github.com/TOBIANDA ↗</a>
+              </div>
             </div>
 
-            <div class="channel-item">
-              <span class="channel-label">GitHub</span>
-              <a href="https://github.com/TOBIANDA" target="_blank" rel="noopener noreferrer" class="channel-value">
-                github.com/TOBIANDA
-              </a>
-            </div>
-
-            <div class="channel-item">
-              <span class="channel-label">Afiliasi</span>
-              <span class="channel-value-static">Teknik Informatika, FILKOM Universitas Brawijaya · Malang</span>
+            <div class="contact-info-block">
+              <span class="contact-pill-label">Lokasi</span>
+              <p class="contact-val-static">Malang, Jawa Timur, Indonesia</p>
+              <p class="contact-val-muted">Teknik Informatika · FILKOM Universitas Brawijaya</p>
             </div>
           </div>
         </div>
@@ -295,25 +235,38 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer-obsidian">
     <div class="container footer-inner">
-      <span>Tobias Andra Valentino</span>
-      <span class="footer-meta">28 proyek terverifikasi · Game · AI · Web · Mobile · Otomasi</span>
+      <a href="#atas" class="brand-wordmark">
+        <span>TOBI</span><span class="brand-accent">ANDA</span>
+      </a>
+      <p class="footer-note">Tobias Andra Valentino · 29 proyek · 2026</p>
     </div>
   </footer>
 
-  <!-- SLIDE-OVER SPECIMEN MONOGRAPH DRAWER -->
+  <!-- MONOGRAPH CASE-STUDY DRAWER -->
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="specimen-drawer" id="specimenDrawer" aria-modal="true" role="dialog" aria-labelledby="drawerTitle" hidden>
-    <div class="drawer-top">
-      <span class="drawer-code" id="drawerCode">SPEC-01</span>
-      <div class="drawer-top-actions">
-        <button type="button" class="drawer-share" id="drawerShare" aria-label="Salin tautan langsung proyek">
-          Salin tautan
+  <aside class="specimen-drawer" id="specimenDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <div class="drawer-head-left">
+        <span class="drawer-code" id="drawerCode">SPEC-01</span>
+        <span class="drawer-pos" id="drawerPos">1 / 29</span>
+      </div>
+      <div class="drawer-head-actions">
+        <button type="button" class="drawer-icon-btn" id="drawerPrev" aria-label="Proyek sebelumnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        </button>
+        <button type="button" class="drawer-icon-btn" id="drawerNext" aria-label="Proyek berikutnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+        <button type="button" class="drawer-icon-btn" id="drawerShare" aria-label="Salin tautan proyek">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
         </button>
         <button type="button" class="drawer-close" id="drawerClose" aria-label="Tutup detail proyek">
-          Tutup
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -321,52 +274,37 @@
       </div>
     </div>
     <div class="drawer-content" id="drawerContent"></div>
-    <div class="drawer-footer">
-      <button type="button" class="drawer-nav-btn" id="drawerPrev">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <path d="M15 6l-6 6 6 6"></path>
-        </svg>
-        <span>Sebelumnya</span>
-      </button>
-      <span class="drawer-pos" id="drawerPos">1 / 28</span>
-      <button type="button" class="drawer-nav-btn" id="drawerNext">
-        <span>Berikutnya</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <path d="M9 6l6 6-6 6"></path>
-        </svg>
-      </button>
-    </div>
   </aside>
 
-  <!-- COMMAND PALETTE (CTRL+K / /) -->
+  <!-- COMMAND PALETTE (Ctrl+K / /) -->
   <div class="cmd-backdrop" id="cmdBackdrop" hidden>
-    <div class="cmd-dialog" id="cmdDialog" role="dialog" aria-modal="true" aria-label="Palet lompat cepat proyek">
-      <div class="cmd-input-row">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="square" aria-hidden="true">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Pencarian cepat proyek">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
-        <input type="search" id="cmdInput" placeholder="Ketik nama proyek, sub-opsi (Game/AI/Web/Mobile/Otomasi), atau teknologi..." autocomplete="off" />
-        <kbd class="cmd-esc">ESC</kbd>
+        <input type="text" id="cmdInput" placeholder="Cari proyek, kategori, atau teknologi..." autocomplete="off" />
+        <kbd>Esc</kbd>
       </div>
-      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Hasil pencarian cepat"></div>
-      <div class="cmd-foot">
-        <span>Panah atas/bawah untuk memilih</span>
-        <span>Enter untuk membuka</span>
-      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox"></div>
     </div>
   </div>
 
-  <!-- FULLSCREEN MULTI-IMAGE LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar diperbesar" hidden>
-    <div class="lightbox-topbar">
-      <span class="lightbox-counter" id="lightboxCounter">1 / 2</span>
-      <div class="lightbox-nav-group">
-        <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Gambar sebelumnya">Sebelumnya</button>
-        <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Gambar berikutnya">Berikutnya</button>
-        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau gambar">
+  <!-- MULTI-IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar penuh" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Gambar sebelumnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        </button>
+        <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Gambar berikutnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">
           Tutup
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -381,7 +319,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="projects.js?v=17"></script>
-  <script src="app.js?v=17"></script>
+  <script src="projects.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
