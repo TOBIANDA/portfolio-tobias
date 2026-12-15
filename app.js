@@ -413,44 +413,47 @@
     }
 
     dom.catalogGrid.innerHTML = list
-      .map(
-        (p) => `
-          <article class="exhibit-row project-card" data-row-id="${escapeAttr(p.id)}">
-            <div class="project-card-head">
-              <div class="project-card-meta">
+      .map((p) => {
+        const idx = getSlideIdx(p);
+        const active = p.media[idx] || p.media[0];
+        const thumbHtml =
+          active.type === "svg"
+            ? `<div class="farhan-thumb-svg">${active.svg}</div>`
+            : `<button type="button" class="farhan-thumb-btn zoom-trigger" data-zoom-project="${escapeAttr(p.id)}" data-zoom-index="${idx}" aria-label="Perbesar ${escapeAttr(active.caption)}">
+                <img src="${escapeAttr(active.src)}" alt="${escapeAttr(active.caption)}" loading="lazy" decoding="async" />
+                ${p.media.length > 1 ? `<span class="farhan-shot-pill">${p.media.length} foto</span>` : ""}
+              </button>`;
+
+        return `
+          <article class="farhan-project-card" data-row-id="${escapeAttr(p.id)}">
+            <div class="farhan-card-media">
+              ${thumbHtml}
+            </div>
+
+            <div class="farhan-card-body">
+              <div class="farhan-card-top">
                 <span class="project-cat-tag">${escapeHtml(p.category)}</span>
                 <span class="project-year">${escapeHtml(p.year)}</span>
               </div>
-              <h3 class="project-card-title">${escapeHtml(p.name)}</h3>
-              <p class="project-card-desc">${escapeHtml(p.short)}</p>
-            </div>
-
-            <div class="exhibit-media">
-              ${renderProjectMedia(p)}
-            </div>
-
-            <div class="project-card-foot">
-              <p class="project-card-stack">${escapeHtml(p.stack.join(" · "))}</p>
-              <div class="project-card-actions">
+              <h3 class="farhan-card-title">${escapeHtml(p.name)}</h3>
+              <p class="farhan-card-desc">${escapeHtml(p.short)}</p>
+              <p class="farhan-card-stack">${escapeHtml(p.stack.slice(0, 4).join(" · "))}</p>
+              <div class="farhan-card-actions">
                 <button type="button" class="text-action" data-open-id="${escapeAttr(p.id)}">
-                  Detail (${p.media.length} gambar)
+                  Lihat semua (${p.media.length} foto)
                 </button>
                 ${
                   p.repo
                     ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="repo-link">
-                        GitHub
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                          <path d="M7 17L17 7"></path>
-                          <path d="M8 7h9v9"></path>
-                        </svg>
+                        GitHub ↗
                       </a>`
                     : ""
                 }
               </div>
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join("");
   }
 

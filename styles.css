@@ -6,20 +6,21 @@
    ========================================================================== */
 
 :root {
-  --bg: #050806;
-  --surface: #0b1510;
-  --surface-2: #102017;
-  --surface-hover: #14281d;
-  --border: rgba(16, 214, 108, 0.16);
-  --border-strong: rgba(16, 214, 108, 0.34);
-  --border-subtle: rgba(244, 250, 246, 0.1);
+  --bg: #060606;
+  --surface: #0b120f;
+  --surface-2: #101b16;
+  --surface-hover: #14241c;
+  --border: rgba(5, 79, 43, 0.42);
+  --border-strong: rgba(3, 133, 70, 0.58);
+  --border-subtle: rgba(244, 250, 246, 0.09);
   --ink: #f4faf6;
-  --ink-secondary: #a2b5aa;
-  --ink-muted: #708579;
-  --emerald: #10d66c;
-  --emerald-hover: #1ce87b;
-  --emerald-ink: #03150b;
-  --emerald-soft: rgba(16, 214, 108, 0.12);
+  --ink-secondary: #9fb0a6;
+  --ink-muted: #6e8076;
+  --emerald: #038546;
+  --emerald-hover: #059b52;
+  --emerald-text: #4db880;
+  --emerald-ink: #f4faf6;
+  --emerald-soft: rgba(5, 79, 43, 0.24);
   --font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --container: 1180px;
 }
@@ -129,7 +130,7 @@ body {
 }
 
 .brand-accent {
-  color: var(--emerald);
+  color: var(--emerald-text);
 }
 
 .nav-links {
@@ -178,8 +179,8 @@ body {
   font-size: 0.7rem;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(16, 214, 108, 0.14);
-  color: var(--emerald);
+  background: rgba(5, 79, 43, 0.35);
+  color: var(--emerald-text);
 }
 
 .nav-cta-btn {
@@ -232,8 +233,8 @@ body {
   padding-top: clamp(56px, 8vw, 104px);
   padding-bottom: clamp(64px, 8vw, 110px);
   background:
-    radial-gradient(ellipse 68% 54% at 50% 0%, rgba(16, 214, 108, 0.22) 0%, rgba(11, 36, 22, 0.35) 42%, transparent 75%),
-    radial-gradient(ellipse 50% 40% at 50% 96%, rgba(16, 214, 108, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 68% 54% at 22% 0%, rgba(5, 79, 43, 0.52) 0%, rgba(5, 45, 25, 0.22) 45%, transparent 74%),
+    radial-gradient(ellipse 50% 38% at 50% 98%, rgba(5, 79, 43, 0.22) 0%, transparent 70%),
     var(--bg);
   overflow: hidden;
 }
@@ -242,8 +243,8 @@ body {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(16, 214, 108, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 214, 108, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 75% 75% at 50% 40%, #000 30%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 40%, #000 30%, transparent 80%);
@@ -303,20 +304,20 @@ body {
   border-radius: 999px;
   background: var(--emerald);
   color: var(--emerald-ink);
-  border: 1px solid var(--emerald);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--font);
   font-size: 0.94rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 0 32px rgba(16, 214, 108, 0.28);
-  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  box-shadow: none;
+  transition: background 150ms ease, transform 150ms ease;
 }
 
 .btn-emerald:hover {
   background: var(--emerald-hover);
   transform: translateY(-1px);
-  box-shadow: 0 0 40px rgba(16, 214, 108, 0.4);
+  box-shadow: none;
 }
 
 .btn-outline-dark {
@@ -353,21 +354,21 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: rgba(11, 21, 16, 0.72);
-  color: var(--emerald);
+  border: 1px solid var(--border);
+  background: rgba(11, 18, 15, 0.84);
+  color: var(--emerald-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .social-circle:hover {
   background: var(--emerald);
+  border-color: var(--emerald);
   color: var(--emerald-ink);
-  transform: translateY(-2px);
 }
 
 .hero-stats-pill {
@@ -460,7 +461,7 @@ body {
   border-top: 1px solid var(--border-subtle);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--emerald);
+  color: var(--emerald-text);
 }
 
 /* ==========================================================================
@@ -599,9 +600,135 @@ body {
 }
 
 .exhibition-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* FARHAN 2xN HORIZONTAL-SPLIT PROJECT CARDS (THUMB LEFT + COPY RIGHT) */
+.farhan-project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: stretch;
+  background: linear-gradient(155deg, rgba(16, 29, 22, 0.72) 0%, rgba(10, 14, 12, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 16px;
+  min-width: 0;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.farhan-project-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.farhan-card-media {
+  min-width: 0;
+  display: flex;
+}
+
+.farhan-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 196px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #060908;
+  cursor: zoom-in;
+}
+
+.farhan-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.farhan-thumb-svg {
+  width: 100%;
+  border-radius: 12px;
+  background: #eef4f0;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.farhan-thumb-svg svg {
+  width: 100%;
+  height: auto;
+}
+
+.farhan-shot-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(6, 6, 6, 0.82);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.farhan-card-body {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 8px;
+  padding: 4px 4px 4px 0;
+  min-width: 0;
+}
+
+.farhan-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.farhan-card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.farhan-card-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.farhan-card-stack {
+  margin: auto 0 0;
+  padding-top: 8px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.farhan-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+/* When Game itch.io showcase renders inside #catalogGrid, span full width */
+.itch-showcase {
+  grid-column: 1 / -1;
 }
 
 /* UNMISTAKABLE PROJECT CARDS: TITLE ABOVE PHOTO, TECH BELOW PHOTO */
@@ -638,7 +765,7 @@ body {
 }
 
 .project-cat-tag {
-  color: var(--emerald);
+  color: var(--emerald-text);
   letter-spacing: 0.03em;
 }
 
@@ -692,18 +819,18 @@ body {
   border: 0;
   background: transparent;
   padding: 6px 0;
-  color: var(--emerald);
+  color: var(--emerald-text);
   font-family: var(--font);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  border-bottom: 1px solid rgba(16, 214, 108, 0.45);
+  border-bottom: 1px solid rgba(77, 184, 128, 0.42);
   transition: color 140ms ease, border-color 140ms ease;
 }
 
 .text-action:hover {
-  color: var(--emerald-hover);
-  border-color: var(--emerald-hover);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .repo-link {
@@ -1233,7 +1360,7 @@ body {
 .section-contact-obsidian {
   padding-block: clamp(72px, 9vw, 120px);
   background:
-    radial-gradient(ellipse 65% 75% at 50% 100%, rgba(16, 214, 108, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 65% 75% at 50% 100%, rgba(5, 79, 43, 0.32) 0%, transparent 72%),
     var(--bg);
   border-top: 1px solid var(--border-subtle);
 }
@@ -1255,7 +1382,7 @@ body {
 }
 
 .text-emerald {
-  color: var(--emerald);
+  color: var(--emerald-text);
 }
 
 .contact-short-bio {
@@ -1283,10 +1410,10 @@ body {
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(16, 214, 108, 0.08);
-  color: var(--emerald);
+  background: rgba(5, 79, 43, 0.25);
+  color: var(--emerald-text);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .contact-row {
@@ -1699,6 +1826,7 @@ body {
 
 @media (max-width: 960px) {
   .cap-grid,
+  .exhibition-list,
   .itch-grid,
   .itch-card.is-featured,
   .contact-split {
@@ -1708,6 +1836,17 @@ body {
   .itch-header-bar {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .farhan-project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .farhan-thumb-btn {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
   }
 }
 
