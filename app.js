@@ -836,30 +836,295 @@
     }
   });
 
-  /* Subtle interactive depth parallax for the Kepler-452b hero motion graphic */
-  const motionStage = document.getElementById("keplerMotionStage");
-  if (motionStage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const layers = motionStage.querySelectorAll("[data-depth]");
-    motionStage.addEventListener("pointermove", (e) => {
-      const rect = motionStage.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      layers.forEach((layer) => {
-        if (layer.classList.contains("kp-layer-orbit")) return;
-        const depth = Number(layer.dataset.depth || 1);
-        const tx = (nx * 14 * depth).toFixed(1);
-        const ty = (ny * 10 * depth).toFixed(1);
-        layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+  /* ========================================================================
+     KEPLER-452B 3D OBSERVATORY CANVAS ENGINE (60fps Orthographic Projection)
+     Precision dot-matrix super-Earth + 3D meridian grid + occluded orbit trails
+     ======================================================================== */
+  function initKeplerObservatory() {
+    const canvas = document.getElementById("keplerCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const POINTS = 720;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    // Procedural organic continental elevation mask on unit sphere
+    function isLandmass(lat, lon) {
+      const v =
+        Math.sin(lon * 2.1 + 0.4) * Math.cos(lat * 2.2) * 0.52 +
+        Math.cos(lon * 3.4 - lat * 1.9) * 0.34 +
+        Math.sin(lon * 5.2 + lat * 4.1) * 0.18;
+      return v > 0.21;
+    }
+
+    const spherePts = [];
+    for (let i = 0; i < POINTS; i++) {
+      const y = 1 - (i / (POINTS - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const x = Math.cos(theta) * r;
+      const z = Math.sin(theta) * r;
+      const lat = Math.asin(y);
+      const lon = Math.atan2(z, x);
+      spherePts.push({ x, y, z, land: isLandmass(lat, lon) });
+    }
+
+    let width = 600;
+    let height = 480;
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(300, rect.width);
+      height = Math.max(240, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let rotY = 0.6;
+    let tiltX = 0.28;
+    let targetTiltX = 0.28;
+    let extraSpeed = 0;
+    let targetExtraSpeed = 0;
+    let orbitPhase1 = 0.8;
+    let orbitPhase2 = 3.9;
+    let pulseT = 0;
+
+    const stage = document.getElementById("keplerMotionStage");
+    if (stage && !reducedMotion) {
+      stage.addEventListener("pointermove", (e) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetTiltX = 0.28 + ny * 0.34;
+        targetExtraSpeed = nx * 0.012;
       });
-    });
-    motionStage.addEventListener("pointerleave", () => {
-      layers.forEach((layer) => {
-        if (layer.classList.contains("kp-layer-orbit")) return;
-        layer.style.transform = "";
+      stage.addEventListener("pointerleave", () => {
+        targetTiltX = 0.28;
+        targetExtraSpeed = 0;
       });
-    });
+    }
+
+    function project3D(x, y, z, cosY, sinY, cosX, sinX, rollCos, rollSin) {
+      // Spin around Y
+      const x1 = x * cosY + z * sinY;
+      const z1 = -x * sinY + z * cosY;
+      // Tilt around X
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      // Axial roll Z
+      const xr = x1 * rollCos - y2 * rollSin;
+      const yr = x1 * rollSin + y2 * rollCos;
+      return { x: xr, y: yr, z: z2 };
+    }
+
+    function drawOrbitRing(cx, cy, R, scaleR, tiltAngle, inclX, phase, frontOnly, color, trailColor) {
+      const steps = 110;
+      const cosT = Math.cos(tiltAngle);
+      const sinT = Math.sin(tiltAngle);
+      const cosI = Math.cos(inclX);
+      const sinI = Math.sin(inclX);
+
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const ox = Math.cos(a) * R * scaleR;
+        const oz = Math.sin(a) * R * scaleR;
+        const oy = -oz * sinI;
+        const zDepth = oz * cosI;
+        const sx = cx + (ox * cosT - oy * sinT);
+        const sy = cy + (ox * sinT + oy * cosT);
+
+        const isFront = zDepth >= 0;
+        if (isFront === frontOnly) {
+          if (!started) {
+            ctx.moveTo(sx, sy);
+            started = true;
+          } else {
+            ctx.lineTo(sx, sy);
+          }
+        } else {
+          started = false;
+        }
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = frontOnly ? 1.25 : 0.9;
+      ctx.stroke();
+
+      // Orbiting telemetry node + fading vector trail
+      const trailLen = 22;
+      for (let k = trailLen; k >= 0; k--) {
+        const a = phase - k * 0.036;
+        const ox = Math.cos(a) * R * scaleR;
+        const oz = Math.sin(a) * R * scaleR;
+        const oy = -oz * sinI;
+        const zDepth = oz * cosI;
+        if ((zDepth >= 0) !== frontOnly) continue;
+        const sx = cx + (ox * cosT - oy * sinT);
+        const sy = cy + (ox * sinT + oy * cosT);
+        const alpha = (1 - k / trailLen) * (frontOnly ? 0.92 : 0.35);
+        ctx.beginPath();
+        ctx.arc(sx, sy, k === 0 ? (frontOnly ? 3.8 : 2.6) : 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = trailColor.replace("ALPHA", k === 0 ? (frontOnly ? "1" : "0.45") : alpha.toFixed(2));
+        ctx.fill();
+        if (k === 0 && frontOnly) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 8.5, 0, Math.PI * 2);
+          ctx.strokeStyle = trailColor.replace("ALPHA", "0.35");
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    function renderFrame() {
+      ctx.clearRect(0, 0, width, height);
+      const cx = width * 0.5;
+      const cy = height * 0.52;
+      const R = Math.min(width, height) * 0.31;
+
+      // Subtle architectural outer astrolabe rings
+      ctx.save();
+      ctx.strokeStyle = "rgba(10, 22, 51, 0.07)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 7]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.54, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 4 crisp cardinal hairlines
+      const tickIn = R * 1.48;
+      const tickOut = R * 1.62;
+      ctx.strokeStyle = "rgba(15, 82, 186, 0.22)";
+      [0, Math.PI / 2, Math.PI, Math.PI * 1.5].forEach((ang) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * tickIn, cy + Math.sin(ang) * tickIn);
+        ctx.lineTo(cx + Math.cos(ang) * tickOut, cy + Math.sin(ang) * tickOut);
+        ctx.stroke();
+      });
+
+      // Distant G2 Star reference reticle (minimal architectural crosshair, upper-right)
+      const starX = cx + R * 1.38;
+      const starY = cy - R * 1.12;
+      const ringR = 13 + Math.sin(pulseT * 1.8) * 2.5;
+      ctx.strokeStyle = "rgba(217, 130, 24, 0.32)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(starX, starY, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(starX - 18, starY);
+      ctx.lineTo(starX - 7, starY);
+      ctx.moveTo(starX + 7, starY);
+      ctx.lineTo(starX + 18, starY);
+      ctx.moveTo(starX, starY - 18);
+      ctx.lineTo(starX, starY - 7);
+      ctx.moveTo(starX, starY + 7);
+      ctx.lineTo(starX, starY + 18);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(starX, starY, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "#D98218";
+      ctx.fill();
+      ctx.restore();
+
+      // 1. BACK ORBITS (behind sphere)
+      drawOrbitRing(cx, cy, R, 1.46, -0.34, 1.18, orbitPhase1, false, "rgba(10, 22, 51, 0.14)", "rgba(15, 82, 186, ALPHA)");
+      drawOrbitRing(cx, cy, R, 1.24, 0.62, 1.24, orbitPhase2, false, "rgba(217, 130, 24, 0.16)", "rgba(217, 130, 24, ALPHA)");
+
+      // 2. SPHERE BASE (subtle atmospheric glass-like volume, zero cartoon outline)
+      const sphereGrad = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.32, R * 0.12, cx, cy, R);
+      sphereGrad.addColorStop(0, "rgba(244, 249, 255, 0.96)");
+      sphereGrad.addColorStop(0.58, "rgba(220, 234, 252, 0.88)");
+      sphereGrad.addColorStop(1, "rgba(182, 206, 242, 0.72)");
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = sphereGrad;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(15, 82, 186, 0.24)";
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // 3. 3D ROTATING LATITUDE / LONGITUDE WIREFRAME + FIBONACCI DOT MATRIX
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+      const roll = -0.24;
+      const rollCos = Math.cos(roll);
+      const rollSin = Math.sin(roll);
+
+      // Subtle latitude parallels
+      ctx.strokeStyle = "rgba(15, 82, 186, 0.11)";
+      ctx.lineWidth = 0.8;
+      [-0.5, 0, 0.5].forEach((latY) => {
+        const rad = Math.sqrt(1 - latY * latY);
+        ctx.beginPath();
+        let pen = false;
+        for (let s = 0; s <= 48; s++) {
+          const a = (s / 48) * Math.PI * 2;
+          const p = project3D(Math.cos(a) * rad, latY, Math.sin(a) * rad, cosY, sinY, cosX, sinX, rollCos, rollSin);
+          if (p.z > -0.05) {
+            const px = cx + p.x * R;
+            const py = cy + p.y * R;
+            if (!pen) {
+              ctx.moveTo(px, py);
+              pen = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          } else {
+            pen = false;
+          }
+        }
+        ctx.stroke();
+      });
+
+      // Project & render all 720 sphere points (back-to-front depth feel)
+      for (let i = 0; i < spherePts.length; i++) {
+        const pt = spherePts[i];
+        const p = project3D(pt.x, pt.y, pt.z, cosY, sinY, cosX, sinX, rollCos, rollSin);
+        const depth = (p.z + 1) * 0.5; // 0 (back) .. 1 (front)
+        if (depth < 0.22) continue;
+
+        const px = cx + p.x * R;
+        const py = cy + p.y * R;
+        const dotR = pt.land ? 1.15 + depth * 1.45 : 0.75 + depth * 0.9;
+        const alpha = pt.land ? 0.16 + depth * 0.78 : 0.08 + depth * 0.48;
+
+        ctx.beginPath();
+        ctx.arc(px, py, dotR, 0, Math.PI * 2);
+        ctx.fillStyle = pt.land
+          ? `rgba(217, 130, 24, ${alpha.toFixed(2)})`
+          : `rgba(15, 82, 186, ${alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+
+      // 4. FRONT ORBITS (sweeping in front of sphere)
+      drawOrbitRing(cx, cy, R, 1.46, -0.34, 1.18, orbitPhase1, true, "rgba(10, 22, 51, 0.34)", "rgba(15, 82, 186, ALPHA)");
+      drawOrbitRing(cx, cy, R, 1.24, 0.62, 1.24, orbitPhase2, true, "rgba(217, 130, 24, 0.42)", "rgba(217, 130, 24, ALPHA)");
+
+      if (!reducedMotion) {
+        tiltX += (targetTiltX - tiltX) * 0.06;
+        extraSpeed += (targetExtraSpeed - extraSpeed) * 0.06;
+        rotY += 0.0042 + extraSpeed;
+        orbitPhase1 += 0.011;
+        orbitPhase2 -= 0.015;
+        pulseT += 0.03;
+        requestAnimationFrame(renderFrame);
+      }
+    }
+
+    renderFrame();
   }
 
+  initKeplerObservatory();
   restoreFromUrlHash();
   renderCategoryBar();
   renderCatalog();
