@@ -2705,6 +2705,111 @@ input {
   }
 }
 
+/* ==========================================================================
+   WEB FATIH DE-SLOPIFYING OVERRIDES (v16)
+   Sharp editorial corners (0-6px), solid calm navy (no CSS starfield),
+   single-layer project blocks (zero borders-inside-borders), clean tech table
+   ========================================================================== */
+
+.nav-cta-pill {
+  border-radius: 4px;
+  padding: 8px 16px;
+}
+
+.btn-kepler-primary {
+  border-radius: 4px;
+}
+
+.orbit-showcase-band,
+.orbit-dark-section {
+  background-color: #0a1633;
+  background-image: none;
+}
+
+.orbit-showcase-band {
+  padding-block: clamp(44px, 5.5vw, 72px);
+}
+
+.orbit-all-link {
+  color: #d6e2f5;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(214, 226, 245, 0.35);
+  padding-bottom: 3px;
+  flex-shrink: 0;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.orbit-all-link:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.orbit-strip {
+  padding-bottom: 0;
+}
+
+/* Single-layer borderless proof tiles (no box-inside-box) */
+.orbit-tile {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.orbit-tile:hover {
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.orbit-tile .hero-tile-img {
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #102046;
+}
+
+.orbit-tile .hero-tile-meta {
+  padding-top: 10px;
+}
+
+/* Single-layer unmistakable project cards (zero nested inner borders) */
+.exhibit-row.project-card {
+  border-radius: 6px;
+  box-shadow: none;
+  border: 1px solid rgba(10, 22, 51, 0.14);
+}
+
+.project-card .media-plate,
+.project-card .exhibit-stage-landscape {
+  border: 0;
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+.project-card .gallery-thumb {
+  border-radius: 3px;
+}
+
+/* Calm editorial tech stack table band */
+.section-disciplines-clean {
+  background: #eaf0f8;
+  border-top: 1px solid rgba(10, 22, 51, 0.12);
+}
+
+.section-disciplines-clean h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.orbit-dark-section.section-contact {
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
 @media (hover: none) {
   .zoom-badge {
     opacity: 0.9;

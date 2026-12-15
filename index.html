@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <a class="skip-link" href="#katalog-proyek">Langsung ke katalog proyek</a>
@@ -77,16 +77,16 @@
     </div>
   </nav>
 
-  <!-- BAND 1 (LIGHT DAYLIGHT HORIZON): KEPLER-452B SPLIT HERO -->
+  <!-- BAND 1: CLEAN SPLIT HERO -->
   <header class="hero-kepler">
     <div class="container hero-kepler-grid">
       <div class="hero-kepler-copy">
         <p class="hero-lead-in">Tobias Andra Valentino · Informatika UB</p>
         <h1 class="hero-title">
-          Membangun <mark class="hl-sky">web, AI</mark>, aplikasi, dan <mark class="hl-gold">game</mark>.
+          Membangun web, AI, aplikasi, dan game.
         </h1>
         <p class="hero-lead">
-          Kumpulan 29 proyek yang saya kerjakan — lengkap dengan tangkapan layar asli saat aplikasi dan game dijalankan.
+          Kumpulan 29 proyek yang saya kerjakan, lengkap dengan tangkapan layar asli saat aplikasi dan game dijalankan.
         </p>
         <div class="hero-actions">
           <a href="#katalog-proyek" class="btn-kepler-primary">Lihat 29 Proyek</a>
@@ -102,50 +102,23 @@
       <div class="hero-kepler-art" id="keplerMotionStage" aria-label="Visualisasi 3D orbit eksoplanet Kepler-452b">
         <div class="kepler-canvas-frame">
           <canvas id="keplerCanvas" width="600" height="480" aria-label="Model 3D rotasi eksoplanet Kepler-452b dengan lintasan orbit"></canvas>
-          <div class="kp-readout kp-readout-tl" aria-hidden="true">
-            <span class="kp-dot"></span>
-            <span>KEPLER-452b</span>
-            <span class="kp-muted">CYGNUS</span>
-          </div>
-          <div class="kp-readout kp-readout-br" aria-hidden="true">
-            <span>384.8d ORBIT</span>
-            <span class="kp-sep">·</span>
-            <span>1.63 R⊕</span>
-          </div>
         </div>
       </div>
-    </div>
-
-    <!-- SWEEPING HORIZON WAVE: DAYLIGHT -> DEEP CYGNUS ORBIT -->
-    <div class="wave-bridge wave-to-dark">
-      <a href="#sorotan-orbit" class="wave-scroll-btn" aria-label="Gulir ke sorotan karya nyata">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <path d="M12 5v14"></path>
-          <path d="M6 13l6 6 6-6"></path>
-        </svg>
-      </a>
-      <svg class="wave-svg" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,78 C210,14 430,126 720,66 C1010,6 1230,96 1440,36 L1440,130 L0,130 Z" fill="#071330"/>
-      </svg>
     </div>
   </header>
 
   <main>
-    <!-- BAND 2 (DEEP CYGNUS ORBIT): CURATED 4-TILE LIVE PROOF STRIP -->
+    <!-- BAND 2: CURATED 4-TILE LIVE PROOF STRIP (SOLID DEEP NAVY, ZERO STARFIELD CLICHE) -->
     <section class="orbit-showcase-band" id="sorotan-orbit">
-      <span class="edge-watermark edge-watermark-dark" aria-hidden="true">KEPLER · 452B</span>
       <div class="container">
         <div class="orbit-band-head">
           <div>
-            <h2 class="orbit-heading">Karya <mark class="hl-orbit">Pilihan</mark></h2>
+            <h2 class="orbit-heading">Karya Pilihan</h2>
             <p class="orbit-sub">
               Cuplikan langsung dari game Godot 4, web Next.js, otomasi Python, dan proyek pengolahan citra.
             </p>
           </div>
-          <div class="orbit-meta-badge">
-            <span>KEPLER · 452B</span>
-            <strong>29 Proyek Aktif</strong>
-          </div>
+          <a href="#katalog-proyek" class="orbit-all-link">Semua 29 proyek ↓</a>
         </div>
 
         <div class="hero-strip orbit-strip" id="heroStrip" aria-label="Cuplikan karya nyata">
@@ -187,18 +160,10 @@
           </button>
         </div>
       </div>
-
-      <!-- SWEEPING HORIZON WAVE: DEEP CYGNUS ORBIT -> DAYLIGHT CATALOG -->
-      <div class="wave-bridge wave-to-light">
-        <svg class="wave-svg" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,30 C320,108 660,0 1020,76 C1220,112 1350,58 1440,26 L1440,110 L0,110 Z" fill="#F4F7FC"/>
-        </svg>
-      </div>
     </section>
 
-    <!-- BAND 3 (DAYLIGHT HORIZON): 5-SUB-OPTION EDITORIAL CATALOG + ITCH.IO GAME SHELF -->
+    <!-- BAND 3: 5-CATEGORY PROJECT CATALOG -->
     <section class="section-catalog" id="katalog-proyek">
-      <span class="edge-watermark edge-watermark-light" aria-hidden="true">KATALOG</span>
       <div class="suboption-dock" id="suboptionDock">
         <div class="container suboption-bar">
           <div class="suboption-tabs" role="tablist" aria-label="Sub-opsi kategori proyek" id="categoryBar"></div>
@@ -217,15 +182,14 @@
       <div class="container">
         <div class="catalog-head">
           <div>
-            <h2 id="catalogHeading">Katalog Karya Visual</h2>
+            <h2 id="catalogHeading">Semua Proyek</h2>
             <p class="section-intro" id="catalogDesc">
-              Seluruh 29 proyek terverifikasi dari lima sub-opsi dengan galeri tangkapan layar runtime, in-game gameplay, dan hasil eksperimen asli.
+              29 proyek dari lima kategori: Game, AI, Web, Mobile, dan Otomasi.
             </p>
           </div>
           <span class="catalog-count" id="catalogCount" aria-live="polite">29 proyek</span>
         </div>
 
-        <!-- BORDERLESS EDITORIAL EXHIBITION ROWS (OR ITCH.IO SHELF FOR GAME) -->
         <div class="exhibition-list" id="catalogGrid"></div>
 
         <div class="ledger-empty" id="catalogEmpty" hidden>
@@ -235,89 +199,66 @@
       </div>
     </section>
 
-    <!-- CLEAN ARCHITECTURAL HORIZON TRANSITION -->
-    <div class="kepler-transition-band" aria-hidden="true">
-      <div class="kepler-transition-art">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="kepler-horizon-svg">
-          <path d="M 160,115 Q 720,-8 1280,108" fill="none" stroke="rgba(15, 82, 186, 0.22)" stroke-width="1" stroke-dasharray="4 6"/>
-          <circle cx="720" cy="52" r="3.5" fill="#0F52BA"/>
-          <circle cx="720" cy="52" r="9" fill="none" stroke="rgba(15, 82, 186, 0.28)" stroke-width="1"/>
-          <path d="M0,74 C360,22 720,106 1080,56 C1260,32 1360,48 1440,66 L1440,120 L0,120 Z" fill="#102963" opacity="0.24"/>
-          <path d="M0,88 C280,48 620,114 980,68 C1180,44 1330,66 1440,80 L1440,120 L0,120 Z" fill="#071330"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- BAND 4 (DEEP CYGNUS ORBIT): ENGINEERING DISCIPLINES + CONTACT -->
-    <section class="orbit-dark-section section-disciplines" id="disiplin-teknis">
-      <span class="edge-watermark edge-watermark-dark" aria-hidden="true">DISIPLIN</span>
+    <!-- BAND 4: CLEAN EDITORIAL TECH STACK TABLE (ZERO STRIPE-ON-CARD / ZERO CARD SOUP) -->
+    <section class="section-band section-disciplines-clean" id="disiplin-teknis">
       <div class="container">
-        <div class="section-head orbit-section-head">
-          <h2>Teknologi yang <mark class="hl-orbit">Dipakai</mark></h2>
-          <p class="orbit-sub">
+        <div class="section-head">
+          <h2>Teknologi yang Dipakai</h2>
+          <p class="section-intro">
             Ringkasan bahasa dan framework yang digunakan di seluruh proyek di atas.
           </p>
         </div>
 
-        <div class="orbit-discipline-grid">
-          <article class="orbit-disc-card">
-            <span class="orbit-disc-num">01 · AI &amp; PCD</span>
+        <div class="discipline-matrix">
+          <div class="discipline-row">
             <h3>Machine Learning &amp; Citra</h3>
-            <p>
-              Pengolahan citra, Grad-CAM, MLOps kurs USD/IDR, dan model klasifikasi kompetisi.
+            <p class="section-desc">
+              Pengolahan citra (PCD), Grad-CAM, MLOps kurs USD/IDR, dan model klasifikasi kompetisi.
             </p>
-            <p class="orbit-disc-stack">Python · PyTorch · OpenCV · YOLO · FastAPI · MLflow · Optuna · Docker</p>
-          </article>
+            <p class="stack-inline">Python · PyTorch · OpenCV · YOLO · FastAPI · MLflow · Optuna · Docker</p>
+          </div>
 
-          <article class="orbit-disc-card is-highlight">
-            <span class="orbit-disc-num">02 · WEB</span>
+          <div class="discipline-row">
             <h3>Web &amp; Backend</h3>
-            <p>
+            <p class="section-desc">
               Portal Next.js, API Go, layanan Hono di Cloudflare Workers, dan aplikasi Laravel.
             </p>
-            <p class="orbit-disc-stack">Go · Next.js · React · TypeScript · Hono · Supabase · Laravel · Socket.IO</p>
-          </article>
+            <p class="stack-inline">Go · Next.js · React · TypeScript · Hono · Supabase · Laravel · Socket.IO</p>
+          </div>
 
-          <article class="orbit-disc-card">
-            <span class="orbit-disc-num">03 · MOBILE</span>
+          <div class="discipline-row">
             <h3>Aplikasi Android</h3>
-            <p>
+            <p class="section-desc">
               Tobitube, Submarine, asisten suara Aurora di Flutter, dan YAP dengan Kotlin Compose.
             </p>
-            <p class="orbit-disc-stack">Flutter · Dart · Riverpod · Kotlin · Jetpack Compose · Android SDK</p>
-          </article>
+            <p class="stack-inline">Flutter · Dart · Riverpod · Kotlin · Jetpack Compose · Android SDK</p>
+          </div>
 
-          <article class="orbit-disc-card">
-            <span class="orbit-disc-num">04 · GAME</span>
+          <div class="discipline-row">
             <h3>Game &amp; Grafika</h3>
-            <p>
+            <p class="section-desc">
               Game 2D/2.5D/3D di Godot 4, RPG 2D Java Swing, serta praktikum C++/OpenGL.
             </p>
-            <p class="orbit-disc-stack">Godot 4 · GDScript · Java Swing · C++ · OpenGL · GLM · Remotion</p>
-          </article>
+            <p class="stack-inline">Godot 4 · GDScript · Java Swing · C++ · OpenGL · GLM · Remotion</p>
+          </div>
 
-          <article class="orbit-disc-card">
-            <span class="orbit-disc-num">05 · OTOMASI</span>
+          <div class="discipline-row">
             <h3>Jaringan &amp; Otomasi</h3>
-            <p>
+            <p class="section-desc">
               Heatmap Wi-Fi 5 GHz, pemotong klip video lokal Clipper AI, dan generator IG Story.
             </p>
-            <p class="orbit-disc-stack">Python · yt-dlp · FFmpeg · Pillow · Wall Attenuation Modeling</p>
-          </article>
+            <p class="stack-inline">Python · yt-dlp · FFmpeg · Pillow · Wall Attenuation Modeling</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- DEEP CYGNUS ORBIT: GROUNDED BIO & CONTACT -->
+    <!-- BAND 5: CLEAN SOLID NAVY CONTACT -->
     <section class="orbit-dark-section section-contact" id="kontak">
       <div class="container">
-        <div class="orbit-rule-pill" aria-hidden="true">
-          <span>KONTAK · MALANG</span>
-        </div>
-
         <div class="contact-grid orbit-contact-grid">
           <div class="contact-bio">
-            <h2>Tentang &amp; <mark class="hl-orbit">Kontak</mark></h2>
+            <h2>Tentang &amp; Kontak</h2>
             <p>
               Saya Tobias Andra Valentino, mahasiswa Teknik Informatika FILKOM Universitas Brawijaya. Saya biasa mengerjakan backend, AI/ML, aplikasi Android, game Godot, dan skrip otomasi.
             </p>
@@ -440,7 +381,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="projects.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="projects.js?v=16"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
