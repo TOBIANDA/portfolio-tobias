@@ -836,6 +836,30 @@
     }
   });
 
+  /* Subtle interactive depth parallax for the Kepler-452b hero motion graphic */
+  const motionStage = document.getElementById("keplerMotionStage");
+  if (motionStage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const layers = motionStage.querySelectorAll("[data-depth]");
+    motionStage.addEventListener("pointermove", (e) => {
+      const rect = motionStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      layers.forEach((layer) => {
+        if (layer.classList.contains("kp-layer-orbit")) return;
+        const depth = Number(layer.dataset.depth || 1);
+        const tx = (nx * 14 * depth).toFixed(1);
+        const ty = (ny * 10 * depth).toFixed(1);
+        layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      });
+    });
+    motionStage.addEventListener("pointerleave", () => {
+      layers.forEach((layer) => {
+        if (layer.classList.contains("kp-layer-orbit")) return;
+        layer.style.transform = "";
+      });
+    });
+  }
+
   restoreFromUrlHash();
   renderCategoryBar();
   renderCatalog();
