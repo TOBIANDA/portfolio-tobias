@@ -50,6 +50,26 @@ body {
   font-family: var(--font);
   line-height: 1.6;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* FIXED VIEWPORT STUDIO LIGHT — DOES NOT SCROLL, ILLUMINATES EVERY FROSTED CARD */
+.ambient-bg-light {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 52% at 12% 4%, rgba(12, 138, 70, 0.46) 0%, rgba(7, 80, 40, 0.18) 44%, transparent 74%),
+    radial-gradient(ellipse 56% 48% at 50% 62%, rgba(12, 136, 68, 0.36) 0%, rgba(7, 76, 38, 0.14) 48%, transparent 76%),
+    radial-gradient(ellipse 46% 38% at 88% 92%, rgba(10, 122, 62, 0.24) 0%, transparent 72%);
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
 }
 
 ::selection {
@@ -235,10 +255,7 @@ body {
   position: relative;
   padding-top: clamp(128px, 14vw, 176px);
   padding-bottom: clamp(44px, 6vw, 72px);
-  background:
-    radial-gradient(ellipse 68% 64% at 10% 0%, rgba(12, 138, 70, 0.56) 0%, rgba(7, 82, 42, 0.26) 42%, transparent 74%),
-    radial-gradient(ellipse 56% 44% at 50% 100%, rgba(12, 132, 66, 0.42) 0%, rgba(6, 72, 36, 0.16) 46%, transparent 74%),
-    #050505;
+  background: transparent;
   overflow: hidden;
 }
 
@@ -414,9 +431,7 @@ body {
 
 .section-capabilities {
   padding-block: clamp(32px, 5vw, 64px);
-  background:
-    radial-gradient(ellipse 76% 88% at 50% 42%, rgba(12, 136, 68, 0.48) 0%, rgba(7, 78, 40, 0.22) 48%, transparent 78%),
-    #050505;
+  background: transparent;
 }
 
 .cap-grid {
@@ -478,10 +493,7 @@ body {
 .section-catalog {
   padding-top: clamp(56px, 7vw, 92px);
   padding-bottom: clamp(64px, 8vw, 100px);
-  background:
-    radial-gradient(ellipse 64% 440px at 50% 340px, rgba(12, 136, 68, 0.44) 0%, rgba(7, 78, 40, 0.18) 48%, transparent 76%),
-    radial-gradient(ellipse 60% 480px at 50% 72%, rgba(12, 136, 68, 0.34) 0%, rgba(7, 78, 40, 0.14) 48%, transparent 76%),
-    #050505;
+  background: transparent;
 }
 
 .catalog-intro-center {
@@ -1368,9 +1380,7 @@ body {
 
 .section-contact-obsidian {
   padding-block: clamp(72px, 9vw, 120px);
-  background:
-    radial-gradient(ellipse 72% 84% at 50% 100%, rgba(12, 138, 70, 0.5) 0%, rgba(7, 78, 40, 0.22) 48%, transparent 76%),
-    #050505;
+  background: transparent;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -1472,7 +1482,7 @@ body {
 .site-footer-obsidian {
   padding-block: 24px;
   border-top: 1px solid var(--border-subtle);
-  background: #040705;
+  background: rgba(4, 6, 5, 0.72);
 }
 
 .footer-inner {
