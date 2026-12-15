@@ -423,29 +423,30 @@
               </div>
               <h3 class="project-card-title">${escapeHtml(p.name)}</h3>
               <p class="project-card-desc">${escapeHtml(p.short)}</p>
-              <div class="project-card-bar">
-                <p class="project-card-stack">${escapeHtml(p.stack.slice(0, 5).join(" · "))}</p>
-                <div class="project-card-actions">
-                  <button type="button" class="text-action" data-open-id="${escapeAttr(p.id)}">
-                    Detail (${p.media.length} gambar)
-                  </button>
-                  ${
-                    p.repo
-                      ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="repo-link">
-                          GitHub
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                            <path d="M7 17L17 7"></path>
-                            <path d="M8 7h9v9"></path>
-                          </svg>
-                        </a>`
-                      : ""
-                  }
-                </div>
-              </div>
             </div>
 
             <div class="exhibit-media">
               ${renderProjectMedia(p)}
+            </div>
+
+            <div class="project-card-foot">
+              <p class="project-card-stack">${escapeHtml(p.stack.join(" · "))}</p>
+              <div class="project-card-actions">
+                <button type="button" class="text-action" data-open-id="${escapeAttr(p.id)}">
+                  Detail (${p.media.length} gambar)
+                </button>
+                ${
+                  p.repo
+                    ? `<a href="${escapeAttr(p.repo)}" target="_blank" rel="noopener noreferrer" class="repo-link">
+                        GitHub
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                          <path d="M7 17L17 7"></path>
+                          <path d="M8 7h9v9"></path>
+                        </svg>
+                      </a>`
+                    : ""
+                }
+              </div>
             </div>
           </article>
         `

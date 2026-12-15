@@ -2523,9 +2523,17 @@ input {
 .project-card-head {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(10, 22, 51, 0.09);
+  gap: 8px;
+}
+
+.project-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(10, 22, 51, 0.09);
 }
 
 .project-card-meta {
