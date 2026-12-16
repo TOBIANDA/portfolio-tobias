@@ -945,8 +945,8 @@
       // At top (Hero): orbiting hero light active (--non-hero-mix = 0)
       // Scrolled past Hero (Non-Hero): top-left & bottom-right corner lights active (--non-hero-mix = 1)
       const heroHeight = heroSection ? heroSection.offsetHeight : 540;
-      const startMix = heroHeight * 0.25;
-      const endMix = heroHeight * 0.88;
+      const startMix = heroHeight * 0.14;
+      const endMix = heroHeight * 0.62;
       const nonHeroMix = Math.min(1, Math.max(0, (scrollY - startMix) / Math.max(1, endMix - startMix)));
       document.documentElement.style.setProperty("--non-hero-mix", nonHeroMix.toFixed(3));
 

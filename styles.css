@@ -76,7 +76,7 @@ body {
   pointer-events: none;
   overflow: hidden;
   opacity: var(--non-hero-mix, 0);
-  transition: opacity 320ms ease-out;
+  transition: opacity 260ms ease-out;
   will-change: opacity;
 }
 
@@ -84,50 +84,50 @@ body {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(36px);
+  filter: blur(40px);
   will-change: transform, opacity;
 }
 
 .corner-light-bl {
-  bottom: -24vh;
-  left: -16vw;
-  width: min(74vw, 900px);
-  height: min(68vh, 720px);
+  bottom: -6vh;
+  left: -8vw;
+  width: min(64vw, 860px);
+  height: min(58vh, 620px);
   background: radial-gradient(
-    ellipse 66% 64% at 32% 72%,
-    rgba(10, 126, 63, 0.56) 0%,
-    rgba(7, 82, 41, 0.28) 44%,
+    ellipse 64% 62% at 28% 72%,
+    rgba(11, 142, 72, 0.76) 0%,
+    rgba(8, 100, 50, 0.4) 44%,
     transparent 74%
   );
-  animation: cornerFluctuateBL 8.5s ease-in-out infinite;
+  animation: cornerFluctuateBL 6.5s ease-in-out infinite;
 }
 
 .corner-light-br {
-  bottom: -22vh;
-  right: -16vw;
-  width: min(78vw, 940px);
-  height: min(72vh, 760px);
+  bottom: -6vh;
+  right: -8vw;
+  width: min(68vw, 900px);
+  height: min(62vh, 660px);
   background: radial-gradient(
-    ellipse 66% 64% at 68% 72%,
-    rgba(11, 134, 67, 0.6) 0%,
-    rgba(7, 86, 43, 0.28) 46%,
+    ellipse 64% 62% at 72% 72%,
+    rgba(12, 148, 76, 0.8) 0%,
+    rgba(8, 102, 52, 0.42) 46%,
     transparent 74%
   );
-  animation: cornerFluctuateBR 11s ease-in-out infinite;
+  animation: cornerFluctuateBR 8.2s ease-in-out infinite;
 }
 
 @keyframes cornerFluctuateBL {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(0.9);
+    transform: translate3d(0, 0, 0) scale(0.88);
     opacity: 0.45;
   }
-  38% {
-    transform: translate3d(4vw, -5vh, 0) scale(1.14);
-    opacity: 0.96;
+  35% {
+    transform: translate3d(5vw, -7vh, 0) scale(1.18);
+    opacity: 1;
   }
-  70% {
-    transform: translate3d(1.5vw, -2vh, 0) scale(0.98);
+  68% {
+    transform: translate3d(2vw, -3vh, 0) scale(0.96);
     opacity: 0.62;
   }
 }
@@ -135,15 +135,15 @@ body {
 @keyframes cornerFluctuateBR {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1.08);
-    opacity: 0.92;
+    transform: translate3d(0, -2vh, 0) scale(1.12);
+    opacity: 0.96;
   }
   42% {
-    transform: translate3d(-4.5vw, -4vh, 0) scale(0.88);
+    transform: translate3d(-5vw, 2vh, 0) scale(0.86);
     opacity: 0.42;
   }
-  75% {
-    transform: translate3d(-2vw, -6vh, 0) scale(1.16);
+  74% {
+    transform: translate3d(-3vw, -8vh, 0) scale(1.2);
     opacity: 1;
   }
 }
