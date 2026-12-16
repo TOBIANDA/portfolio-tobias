@@ -1098,19 +1098,7 @@
       }
     });
 
-    // 3. Magnetic hover pull on key CTA & social buttons
-    document.querySelectorAll(".magnetic-btn, .nav-cta-btn, .social-circle").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const rect = btn.getBoundingClientRect();
-        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
-        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 7;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
-    });
+    // 3. Spring-physics magnetic hover is handled by motion-physics.js
 
     // 4. Tactile click ripple on every interactive button/tab
     document.addEventListener("click", (e) => {
@@ -1141,6 +1129,7 @@
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let stars = [];
+    let sparks = [];
     let rafId = null;
 
     function buildStars() {
@@ -1163,6 +1152,10 @@
         return {
           x: r1 * w,
           y: r2 * h * 0.92,
+          ox: 0,
+          oy: 0,
+          ovx: 0,
+          ovy: 0,
           radius: isGlint ? 1.55 + r3 * 0.95 : isBright ? 1.15 + r3 * 0.75 : 0.65 + r3 * 0.65,
           isGlint,
           isBright,
@@ -1175,6 +1168,65 @@
         };
       });
     }
+
+    function spawnBurst(clientX, clientY, count = 20) {
+      const rect = canvas.getBoundingClientRect();
+      const bx = clientX - rect.left;
+      const by = clientY - rect.top;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const speed = 1.4 + Math.random() * 4.6;
+        const isGlint = i % 4 === 0;
+        sparks.push({
+          x: bx,
+          y: by,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.7,
+          size: isGlint ? 1.7 + Math.random() * 1.1 : 0.9 + Math.random() * 1.4,
+          life: 1,
+          decay: 0.016 + Math.random() * 0.014,
+          isGlint,
+          tint: i % 2 === 0 ? "244, 255, 249" : "154, 232, 192"
+        });
+      }
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    }
+
+    function stirStars(clientX, clientY, vx, vy) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const speed = Math.hypot(vx, vy);
+
+      // Push nearby stars with gentle spring impulse
+      for (const s of stars) {
+        const dx = s.x + s.ox - px;
+        const dy = s.y + s.oy - py;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1 && dist < 115) {
+          const force = (1 - dist / 115) * 0.95;
+          s.ovx += (dx / dist) * force + vx * 0.0005;
+          s.ovy += (dy / dist) * force + vy * 0.0005;
+        }
+      }
+
+      // Sprinkle delicate stardust along fast cursor trails
+      if (speed > 380 && sparks.length < 95 && Math.random() < 0.65) {
+        sparks.push({
+          x: px + (Math.random() - 0.5) * 14,
+          y: py + (Math.random() - 0.5) * 14,
+          vx: vx * 0.0018 + (Math.random() - 0.5) * 0.8,
+          vy: vy * 0.0018 + (Math.random() - 0.5) * 0.8 - 0.25,
+          size: 0.85 + Math.random() * 1.1,
+          life: 0.85,
+          decay: 0.028 + Math.random() * 0.018,
+          isGlint: Math.random() < 0.22,
+          tint: Math.random() < 0.5 ? "238, 252, 246" : "162, 236, 198"
+        });
+      }
+    }
+
+    window.__heroStarAPI = { burst: spawnBurst, stir: stirStars };
 
     function drawDiamondGlint(x, y, size, alpha, tint) {
       // Soft halo
@@ -1217,21 +1269,54 @@
         if (s.x > w + 6) s.x = -6;
         if (s.y < -6) s.y = h * 0.92;
 
+        // Spring return for stirred stars
+        s.ovx += -s.ox * 0.055;
+        s.ovy += -s.oy * 0.055;
+        s.ovx *= 0.86;
+        s.ovy *= 0.86;
+        s.ox += s.ovx;
+        s.oy += s.ovy;
+
+        const sx = s.x + s.ox;
+        const sy = s.y + s.oy;
         const twinkle = 0.45 + 0.55 * Math.sin(now * s.speed + s.phase);
         const alpha = s.baseAlpha * twinkle;
 
         if (s.isGlint) {
-          drawDiamondGlint(s.x, s.y, s.radius, alpha, s.tint);
+          drawDiamondGlint(sx, sy, s.radius, alpha, s.tint);
         } else {
           if (s.isBright) {
             ctx.fillStyle = `rgba(${s.tint}, ${(alpha * 0.24).toFixed(3)})`;
             ctx.beginPath();
-            ctx.arc(s.x, s.y, s.radius * 2.5, 0, Math.PI * 2);
+            ctx.arc(sx, sy, s.radius * 2.5, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.arc(sx, sy, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Render interactive click-burst & cursor-stardust sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.vx *= 0.955;
+        sp.vy = sp.vy * 0.955 + 0.035;
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= sp.decay;
+        if (sp.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        const a = sp.life * sp.life;
+        if (sp.isGlint) {
+          drawDiamondGlint(sp.x, sp.y, sp.size, a * 0.95, sp.tint);
+        } else {
+          ctx.fillStyle = `rgba(${sp.tint}, ${(a * 0.9).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * (0.6 + 0.4 * sp.life), 0, Math.PI * 2);
           ctx.fill();
         }
       }

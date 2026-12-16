@@ -3103,3 +3103,81 @@ html.motion-ready .reveal-card.is-visible {
     gap: 10px;
   }
 }
+
+
+/* ==========================================================================
+   INTERACTIVE SPRING-PHYSICS LETTERS & SCROLL-VELOCITY SKEW (v36)
+   ========================================================================== */
+
+.word-mask:has(.is-kinetic-ready) {
+  overflow: visible;
+}
+
+.word-inner.is-kinetic-ready {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  background: none;
+  -webkit-text-fill-color: initial;
+  animation: none;
+}
+
+.phys-char {
+  display: inline-block;
+  position: relative;
+}
+
+.phys-glyph {
+  display: inline-block;
+  transform-origin: center 78%;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Preserve luminous left-to-right light shimmer on Hero kinetic glyphs */
+.hero-headline .phys-glyph {
+  background: linear-gradient(
+    102deg,
+    #d8dad9 0%,
+    #ffffff 36%,
+    #d4f4e4 49%,
+    #ffffff 62%,
+    #c6ccc9 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: heroTextLightSweep 4.8s ease-in-out infinite;
+}
+
+.hero-headline .phys-glyph.is-sage {
+  background: linear-gradient(
+    102deg,
+    #68b68e 0%,
+    #a8e4c5 38%,
+    #ffffff 50%,
+    #94dbba 62%,
+    #5ca883 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scroll-velocity inertial skew on project catalog grids */
+.exhibition-list,
+.itch-grid {
+  transform: skewY(var(--scroll-skew, 0deg));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* Subtle interactive affordance in Hero empty space */
+.hero-obsidian {
+  cursor: default;
+}
