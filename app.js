@@ -989,21 +989,35 @@
   function initInteractiveEffects() {
     if (prefersReducedMotion) return;
 
-    // 1. Hero geometric motion-graphic mouse parallax
+    // 1. Hero studio light subtle mouse parallax
     const heroSection = document.getElementById("heroSection");
-    const heroGraphic = document.getElementById("heroMotionGraphic");
-    if (heroSection && heroGraphic) {
+    const heroLight = document.getElementById("heroOrbitStage");
+    if (heroSection && heroLight) {
       heroSection.addEventListener("pointermove", (e) => {
         if (e.pointerType !== "mouse") return;
         const rect = heroSection.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        heroGraphic.style.setProperty("--hero-mx", `${(nx * -22).toFixed(1)}px`);
-        heroGraphic.style.setProperty("--hero-my", `${(ny * -16).toFixed(1)}px`);
+        heroLight.style.setProperty("--hero-mx", `${(nx * 28).toFixed(1)}px`);
+        heroLight.style.setProperty("--hero-my", `${(ny * 20).toFixed(1)}px`);
       });
       heroSection.addEventListener("pointerleave", () => {
-        heroGraphic.style.setProperty("--hero-mx", "0px");
-        heroGraphic.style.setProperty("--hero-my", "0px");
+        heroLight.style.setProperty("--hero-mx", "0px");
+        heroLight.style.setProperty("--hero-my", "0px");
+      });
+    }
+
+    // 1b. Liquid Glass navbar horizontal refraction sheen
+    const navPill = document.querySelector(".nav-pill-shell");
+    if (navPill) {
+      navPill.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = navPill.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        navPill.style.setProperty("--nav-mx", `${x.toFixed(1)}%`);
+      });
+      navPill.addEventListener("pointerleave", () => {
+        navPill.style.setProperty("--nav-mx", "50%");
       });
     }
 
