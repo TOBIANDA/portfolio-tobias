@@ -1008,6 +1008,7 @@
     }
 
     initHeroStarfield();
+    initNonHeroAurora();
 
     // 1b. Liquid Glass navbar horizontal refraction sheen
     const navPill = document.querySelector(".nav-pill-shell");
@@ -1168,6 +1169,169 @@
       },
       { passive: true }
     );
+  }
+
+  function initNonHeroAurora() {
+    const canvas = document.getElementById("nonHeroAurora");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let rafId = null;
+
+    function resize() {
+      const scale = 0.5;
+      w = Math.max(320, Math.round(window.innerWidth * scale));
+      h = Math.max(240, Math.round(window.innerHeight * scale));
+      canvas.width = w;
+      canvas.height = h;
+    }
+
+    // Draw organic undulating aurora / caustic water-light ribbons anchored at bottom-left & bottom-right corners
+    function drawRibbon(t, cfg) {
+      const steps = 42;
+      ctx.beginPath();
+      const startX = cfg.x0 * w;
+      const endX = cfg.x1 * w;
+
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const x = startX + (endX - startX) * u;
+        // Corner envelope: strongest near the anchored corner, softly tapering inward
+        const env = Math.pow(Math.sin(u * Math.PI), 0.75);
+        const wave1 = Math.sin(u * cfg.freq1 + t * cfg.speed1 + cfg.phase) * cfg.amp1 * h;
+        const wave2 = Math.cos(u * cfg.freq2 - t * cfg.speed2 + cfg.phase * 1.7) * cfg.amp2 * h;
+        const crestY = h * cfg.baseY - (cfg.lift * h * env) + (wave1 + wave2) * env;
+        if (i === 0) ctx.moveTo(x, crestY);
+        else ctx.lineTo(x, crestY);
+      }
+
+      // Close ribbon cleanly below the bottom edge
+      ctx.lineTo(endX, h + 30);
+      ctx.lineTo(startX, h + 30);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(
+        (startX + endX) * 0.5,
+        h * (cfg.baseY - cfg.lift - 0.14),
+        (startX + endX) * 0.5,
+        h
+      );
+      grad.addColorStop(0, "rgba(6, 74, 38, 0)");
+      grad.addColorStop(0.28, cfg.crestColor);
+      grad.addColorStop(0.68, cfg.midColor);
+      grad.addColorStop(1, cfg.baseColor);
+
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    const ribbons = [
+      // Bottom-left deep forest curtain
+      {
+        x0: -0.1,
+        x1: 0.62,
+        baseY: 0.98,
+        lift: 0.34,
+        freq1: 4.8,
+        freq2: 9.2,
+        speed1: 0.00075,
+        speed2: 0.0011,
+        amp1: 0.065,
+        amp2: 0.032,
+        phase: 0.4,
+        crestColor: "rgba(38, 152, 92, 0.34)",
+        midColor: "rgba(10, 122, 62, 0.44)",
+        baseColor: "rgba(5, 62, 32, 0.28)"
+      },
+      // Bottom-left caustic water-light fold
+      {
+        x0: -0.06,
+        x1: 0.5,
+        baseY: 1.0,
+        lift: 0.25,
+        freq1: 6.4,
+        freq2: 11.5,
+        speed1: -0.00095,
+        speed2: 0.00135,
+        amp1: 0.052,
+        amp2: 0.028,
+        phase: 2.1,
+        crestColor: "rgba(116, 206, 158, 0.26)",
+        midColor: "rgba(14, 138, 72, 0.34)",
+        baseColor: "rgba(6, 72, 37, 0.18)"
+      },
+      // Bottom-right deep emerald aurora curtain
+      {
+        x0: 0.38,
+        x1: 1.1,
+        baseY: 0.98,
+        lift: 0.38,
+        freq1: 5.1,
+        freq2: 8.8,
+        speed1: -0.00072,
+        speed2: 0.00105,
+        amp1: 0.072,
+        amp2: 0.035,
+        phase: 3.7,
+        crestColor: "rgba(42, 158, 96, 0.36)",
+        midColor: "rgba(11, 128, 66, 0.48)",
+        baseColor: "rgba(5, 66, 34, 0.3)"
+      },
+      // Bottom-right caustic ripple highlight
+      {
+        x0: 0.5,
+        x1: 1.08,
+        baseY: 1.0,
+        lift: 0.27,
+        freq1: 7.0,
+        freq2: 12.2,
+        speed1: 0.00105,
+        speed2: -0.0014,
+        amp1: 0.056,
+        amp2: 0.03,
+        phase: 5.2,
+        crestColor: "rgba(130, 214, 170, 0.28)",
+        midColor: "rgba(15, 144, 76, 0.36)",
+        baseColor: "rgba(6, 74, 38, 0.18)"
+      }
+    ];
+
+    function render(now) {
+      rafId = null;
+      const mix = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--non-hero-mix")) || 0;
+      if (mix <= 0.01) return;
+
+      // Blend time with subtle scroll-coupled wave phase
+      const t = now + (window.scrollY || 0) * 1.4;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "screen";
+      for (const r of ribbons) {
+        drawRibbon(t, r);
+      }
+      ctx.globalCompositeOperation = "source-over";
+
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(render);
+      }
+    }
+
+    function ensureRunning() {
+      const mix = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--non-hero-mix")) || 0;
+      if (mix > 0.01 && !rafId) {
+        rafId = requestAnimationFrame(render);
+      }
+    }
+
+    resize();
+    ensureRunning();
+    window.addEventListener("resize", () => {
+      resize();
+      ensureRunning();
+    });
+    window.addEventListener("scroll", ensureRunning, { passive: true });
   }
 
   setupRevealObserver();
