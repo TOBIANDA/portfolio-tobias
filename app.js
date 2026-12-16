@@ -872,6 +872,12 @@
     try {
       await navigator.clipboard.writeText(email);
       showToast("Alamat surel berhasil disalin.");
+      dom.copyEmailBtn.innerHTML =
+        `<svg class="copy-check-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path class="copy-check-path" d="M3 8.5L6.4 11.8L13 4.8" /></svg><span>Tersalin</span>`;
+      clearTimeout(dom.copyEmailBtn._resetTimer);
+      dom.copyEmailBtn._resetTimer = setTimeout(() => {
+        dom.copyEmailBtn.textContent = "Salin";
+      }, 2200);
     } catch {
       showToast(`Surel: ${email}`);
     }
@@ -900,8 +906,32 @@
     );
   }
 
+  function attachCardBorderTraces(root = document) {
+    const cards = root.querySelectorAll(".cap-card, .farhan-project-card, .itch-card");
+    const svgNS = "http://www.w3.org/2000/svg";
+    cards.forEach((card) => {
+      if (card.querySelector(":scope > .card-border-svg")) return;
+      const radius = card.classList.contains("farhan-project-card") ? "18" : "16";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "card-border-svg");
+      svg.setAttribute("aria-hidden", "true");
+      const rect = document.createElementNS(svgNS, "rect");
+      rect.setAttribute("class", "card-border-trace");
+      rect.setAttribute("x", "0.5");
+      rect.setAttribute("y", "0.5");
+      rect.setAttribute("width", "calc(100% - 1px)");
+      rect.setAttribute("height", "calc(100% - 1px)");
+      rect.setAttribute("rx", radius);
+      rect.setAttribute("ry", radius);
+      rect.setAttribute("pathLength", "100");
+      svg.appendChild(rect);
+      card.appendChild(svg);
+    });
+  }
+
   function observeRevealElements(root = document) {
-    const targets = root.querySelectorAll(".reveal-up, .reveal-card");
+    attachCardBorderTraces(root);
+    const targets = root.querySelectorAll(".reveal-up, .reveal-card, .reveal-draw");
     if (!targets.length) return;
     if (prefersReducedMotion || !revealObserver) {
       targets.forEach((el) => el.classList.add("is-visible"));
