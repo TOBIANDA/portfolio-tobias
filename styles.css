@@ -464,8 +464,8 @@ footer {
     rgba(4, 52, 27, 0.2) 66%,
     transparent 84%
   );
-  filter: blur(46px);
-  animation: nebulaHaloFlow 11s ease-in-out infinite alternate;
+  filter: blur(44px);
+  animation: nebulaHaloFlow 7.5s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
@@ -477,13 +477,13 @@ footer {
   height: clamp(220px, 24vw, 330px);
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 54% 48% at 38% 52%,
-    rgba(24, 164, 94, 0.56) 0%,
-    rgba(9, 118, 60, 0.34) 48%,
-    transparent 78%
+    ellipse 50% 46% at 38% 52%,
+    rgba(28, 170, 98, 0.64) 0%,
+    rgba(10, 124, 64, 0.38) 46%,
+    transparent 76%
   );
-  filter: blur(36px);
-  animation: nebulaSweepFlow 8.5s ease-in-out infinite alternate;
+  filter: blur(34px);
+  animation: nebulaSweepFlow 6.2s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
@@ -495,13 +495,13 @@ footer {
   height: clamp(176px, 19vw, 268px);
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 58% 48% at 52% 50%,
-    rgba(48, 182, 114, 0.62) 0%,
-    rgba(13, 138, 72, 0.44) 46%,
-    transparent 78%
+    ellipse 56% 48% at 52% 50%,
+    rgba(52, 186, 118, 0.68) 0%,
+    rgba(13, 140, 74, 0.46) 46%,
+    transparent 76%
   );
-  filter: blur(28px);
-  animation: nebulaBandDrift 9.5s ease-in-out infinite alternate;
+  filter: blur(26px);
+  animation: nebulaBandDrift 6.8s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
@@ -509,102 +509,102 @@ footer {
   position: absolute;
   left: 50%;
   top: 51%;
-  width: min(840px, 88vw);
-  height: clamp(86px, 9.6vw, 134px);
+  width: min(860px, 90vw);
+  height: clamp(88px, 9.8vw, 138px);
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 62% 50% at 50% 50%,
-    rgba(232, 252, 242, 0.78) 0%,
-    rgba(138, 222, 180, 0.46) 38%,
-    rgba(18, 142, 78, 0.16) 68%,
+    ellipse 58% 48% at 50% 50%,
+    rgba(236, 253, 244, 0.84) 0%,
+    rgba(142, 226, 184, 0.5) 38%,
+    rgba(18, 144, 80, 0.18) 68%,
     transparent 84%
   );
   filter: blur(18px);
-  animation: nebulaCorePulse 7.8s ease-in-out infinite alternate;
+  animation: nebulaCorePulse 5.4s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 @keyframes nebulaHaloFlow {
   0% {
-    opacity: 0.78;
+    opacity: 0.72;
     transform: translate3d(
-        calc(-54% + var(--hero-mx, 0px) * 0.5),
-        calc(-18% + var(--hero-my, 0px) * 0.4),
+        calc(-60% + var(--hero-mx, 0px) * 0.5),
+        calc(-15% + var(--hero-my, 0px) * 0.4),
         0
       )
-      rotate(-11.6deg) scale(0.96, 0.94);
+      rotate(-12.4deg) scale(0.94, 0.92);
   }
   100% {
     opacity: 1;
     transform: translate3d(
-        calc(-46% + var(--hero-mx, 0px) * 0.5),
-        calc(-24% + var(--hero-my, 0px) * 0.4),
+        calc(-40% + var(--hero-mx, 0px) * 0.5),
+        calc(-26% + var(--hero-my, 0px) * 0.4),
         0
       )
-      rotate(-8.4deg) scale(1.06, 1.08);
+      rotate(-7.6deg) scale(1.09, 1.1);
   }
 }
 
 @keyframes nebulaSweepFlow {
   0% {
-    opacity: 0.55;
+    opacity: 0.48;
     transform: translate3d(
-        calc(-42% + var(--hero-mx, 0px) * 0.7),
-        calc(-22% + var(--hero-my, 0px) * 0.55),
+        calc(-34% + var(--hero-mx, 0px) * 0.7),
+        calc(-26% + var(--hero-my, 0px) * 0.55),
         0
       )
-      rotate(-7.8deg) scale(0.94);
+      rotate(-6.8deg) scale(0.92);
   }
   100% {
-    opacity: 0.96;
+    opacity: 1;
     transform: translate3d(
-        calc(-58% + var(--hero-mx, 0px) * 0.7),
-        calc(-14% + var(--hero-my, 0px) * 0.55),
+        calc(-66% + var(--hero-mx, 0px) * 0.7),
+        calc(-10% + var(--hero-my, 0px) * 0.55),
         0
       )
-      rotate(-12.2deg) scale(1.1);
+      rotate(-13.2deg) scale(1.14);
   }
 }
 
 @keyframes nebulaBandDrift {
   0% {
-    opacity: 0.72;
+    opacity: 0.65;
     transform: translate3d(
-        calc(-55% + var(--hero-mx, 0px) * 0.85),
-        calc(-15% + var(--hero-my, 0px) * 0.65),
+        calc(-62% + var(--hero-mx, 0px) * 0.85),
+        calc(-12% + var(--hero-my, 0px) * 0.65),
         0
       )
-      rotate(-11.8deg) scale(0.95);
+      rotate(-12.5deg) scale(0.93);
   }
   100% {
     opacity: 1;
     transform: translate3d(
-        calc(-45% + var(--hero-mx, 0px) * 0.85),
-        calc(-22% + var(--hero-my, 0px) * 0.65),
+        calc(-38% + var(--hero-mx, 0px) * 0.85),
+        calc(-25% + var(--hero-my, 0px) * 0.65),
         0
       )
-      rotate(-8.4deg) scale(1.08);
+      rotate(-7.8deg) scale(1.1);
   }
 }
 
 @keyframes nebulaCorePulse {
   0% {
-    opacity: 0.7;
+    opacity: 0.64;
     transform: translate3d(
-        calc(-56% + var(--hero-mx, 0px) * 1.1),
-        calc(-9% + var(--hero-my, 0px) * 0.85),
+        calc(-63% + var(--hero-mx, 0px) * 1.1),
+        calc(-6% + var(--hero-my, 0px) * 0.85),
         0
       )
-      rotate(-11.4deg) scale(0.92, 0.94);
+      rotate(-12.2deg) scale(0.9, 0.92);
   }
   100% {
     opacity: 1;
     transform: translate3d(
-        calc(-44% + var(--hero-mx, 0px) * 1.1),
-        calc(-16% + var(--hero-my, 0px) * 0.85),
+        calc(-37% + var(--hero-mx, 0px) * 1.1),
+        calc(-19% + var(--hero-my, 0px) * 0.85),
         0
       )
-      rotate(-8.6deg) scale(1.1, 1.06);
+      rotate(-8deg) scale(1.14, 1.08);
   }
 }
 
@@ -666,6 +666,22 @@ footer {
   font-weight: 700;
   color: var(--ink);
   letter-spacing: 0.01em;
+  animation: heroGreetingSettle 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroGreetingSettle {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.14em;
+    filter: blur(6px);
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.01em;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .hero-headline {
@@ -673,14 +689,86 @@ footer {
   font-size: clamp(2.15rem, 4.5vw, 3.65rem);
   font-weight: 800;
   font-style: italic;
-  line-height: 1.14;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: var(--ink);
-  background: linear-gradient(106deg, #ffffff 38%, #d6f3e4 68%, #5ca883 100%);
+  max-width: 24ch;
+}
+
+.hero-line {
+  display: block;
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.11em 0.12em 0.02em;
+  margin-bottom: -0.12em;
+}
+
+.word-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 118%, 0) rotate(2.4deg);
+  background: linear-gradient(
+    102deg,
+    #d8dad9 0%,
+    #ffffff 36%,
+    #d4f4e4 49%,
+    #ffffff 62%,
+    #c6ccc9 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  max-width: 24ch;
+  animation:
+    heroWordReveal 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--w-delay, 0ms) forwards,
+    heroTextLightSweep 4.8s ease-in-out calc(var(--w-delay, 0ms) + 850ms) infinite;
+  will-change: transform, opacity, background-position;
+}
+
+.word-inner.is-sage {
+  background: linear-gradient(
+    102deg,
+    #68b68e 0%,
+    #a8e4c5 38%,
+    #ffffff 50%,
+    #94dbba 62%,
+    #5ca883 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes heroWordReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 118%, 0) rotate(2.4deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroTextLightSweep {
+  0% {
+    background-position: 120% 50%;
+  }
+  55% {
+    background-position: -30% 50%;
+  }
+  100% {
+    background-position: -30% 50%;
+  }
 }
 
 .hero-subline {
@@ -2643,11 +2731,14 @@ html.motion-ready .reveal-card.is-visible {
   .hero-nebula-sweep,
   .hero-nebula-band,
   .hero-nebula-core,
+  .word-inner,
+  .hero-greeting,
   .corner-light,
   .hero-anim {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 
   html.motion-ready .reveal-up,
