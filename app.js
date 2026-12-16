@@ -989,23 +989,25 @@
   function initInteractiveEffects() {
     if (prefersReducedMotion) return;
 
-    // 1. Hero studio light subtle mouse parallax
+    // 1. Hero Framer-style emerald nebula subtle mouse parallax + pinpoint starfield
     const heroSection = document.getElementById("heroSection");
-    const heroLight = document.getElementById("heroOrbitStage");
-    if (heroSection && heroLight) {
+    const heroNebula = document.getElementById("heroNebulaStage");
+    if (heroSection && heroNebula) {
       heroSection.addEventListener("pointermove", (e) => {
         if (e.pointerType !== "mouse") return;
         const rect = heroSection.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        heroLight.style.setProperty("--hero-mx", `${(nx * 28).toFixed(1)}px`);
-        heroLight.style.setProperty("--hero-my", `${(ny * 20).toFixed(1)}px`);
+        heroNebula.style.setProperty("--hero-mx", `${(nx * 26).toFixed(1)}px`);
+        heroNebula.style.setProperty("--hero-my", `${(ny * 18).toFixed(1)}px`);
       });
       heroSection.addEventListener("pointerleave", () => {
-        heroLight.style.setProperty("--hero-mx", "0px");
-        heroLight.style.setProperty("--hero-my", "0px");
+        heroNebula.style.setProperty("--hero-mx", "0px");
+        heroNebula.style.setProperty("--hero-my", "0px");
       });
     }
+
+    initHeroStarfield();
 
     // 1b. Liquid Glass navbar horizontal refraction sheen
     const navPill = document.querySelector(".nav-pill-shell");
@@ -1086,6 +1088,86 @@
       target.appendChild(ripple);
       setTimeout(() => ripple.remove(), 540);
     });
+  }
+
+  function initHeroStarfield() {
+    const canvas = document.getElementById("heroStarfield");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [];
+    let rafId = null;
+
+    function buildStars() {
+      const rect = canvas.getBoundingClientRect();
+      w = Math.max(1, rect.width);
+      h = Math.max(1, rect.height);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(96, Math.max(48, Math.round((w * h) / 14000)));
+      stars = Array.from({ length: count }, (_, i) => {
+        const seed = (i * 9301 + 49297) % 233280;
+        const r1 = seed / 233280;
+        const r2 = ((seed * 17 + 131) % 233280) / 233280;
+        const r3 = ((seed * 31 + 7919) % 233280) / 233280;
+        return {
+          x: r1 * w,
+          y: r2 * h,
+          radius: 0.65 + r3 * 0.95,
+          baseAlpha: 0.16 + r3 * 0.42,
+          phase: r1 * Math.PI * 2,
+          speed: 0.00045 + r2 * 0.00075,
+          driftX: (r3 - 0.5) * 0.045,
+          driftY: -0.015 - r1 * 0.03,
+          tint: i % 3 === 0 ? "178, 240, 210" : "238, 250, 244"
+        };
+      });
+    }
+
+    function draw(now) {
+      rafId = null;
+      if (window.scrollY > h * 1.15) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        s.x += s.driftX;
+        s.y += s.driftY;
+        if (s.x < -2) s.x = w + 2;
+        if (s.x > w + 2) s.x = -2;
+        if (s.y < -2) s.y = h + 2;
+        const twinkle = 0.65 + 0.35 * Math.sin(now * s.speed + s.phase);
+        const alpha = s.baseAlpha * twinkle;
+        ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+
+    buildStars();
+    draw(performance.now());
+
+    window.addEventListener("resize", () => {
+      buildStars();
+      if (!rafId) draw(performance.now());
+    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!prefersReducedMotion && !rafId && window.scrollY <= h * 1.15) {
+          rafId = requestAnimationFrame(draw);
+        }
+      },
+      { passive: true }
+    );
   }
 
   setupRevealObserver();
