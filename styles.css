@@ -3127,6 +3127,20 @@ html.motion-ready .reveal-card.is-visible {
   position: relative;
 }
 
+.phys-char.is-floating {
+  animation: physCharFloat var(--float-dur, 4.6s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes physCharFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, var(--float-y, -4px), 0) rotate(var(--float-rot, 0.7deg));
+  }
+}
+
 .phys-glyph {
   display: inline-block;
   transform-origin: center 78%;
@@ -3135,38 +3149,52 @@ html.motion-ready .reveal-card.is-visible {
   will-change: transform;
 }
 
-/* Preserve luminous left-to-right light shimmer on Hero kinetic glyphs */
+/* Unified full-headline specular light beam sweeping left-to-right across ALL letters together */
 .hero-headline .phys-glyph {
-  background: linear-gradient(
-    102deg,
-    #d8dad9 0%,
-    #ffffff 36%,
-    #d4f4e4 49%,
-    #ffffff 62%,
-    #c6ccc9 100%
+  background-image: linear-gradient(
+    104deg,
+    #cfd4d1 0%,
+    #e2e6e4 43%,
+    #ffffff 48.5%,
+    #d2f5e3 50.5%,
+    #ffffff 52.5%,
+    #e2e6e4 58%,
+    #cfd4d1 100%
   );
-  background-size: 260% 100%;
-  background-position: 100% 50%;
+  background-size: calc(var(--shine-span, 900px) * 2.6) 100%;
+  background-repeat: no-repeat;
+  background-color: #d6dad8;
+  background-position: calc(var(--shine-span, 900px) * -1.65 - var(--shine-x, 0px)) 50%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: heroTextLightSweep 4.8s ease-in-out infinite;
+  animation: heroUnifiedLightSweep 5.6s cubic-bezier(0.37, 0, 0.25, 1) infinite;
 }
 
 .hero-headline .phys-glyph.is-sage {
-  background: linear-gradient(
-    102deg,
-    #68b68e 0%,
-    #a8e4c5 38%,
-    #ffffff 50%,
-    #94dbba 62%,
-    #5ca883 100%
+  background-image: linear-gradient(
+    104deg,
+    #5ea882 0%,
+    #7cc49f 43%,
+    #e2fff0 49%,
+    #ffffff 50.5%,
+    #d0f7e3 52.5%,
+    #7cc49f 58%,
+    #5ea882 100%
   );
-  background-size: 260% 100%;
-  background-position: 100% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-color: #6ab58e;
+}
+
+@keyframes heroUnifiedLightSweep {
+  0% {
+    background-position: calc(var(--shine-span, 900px) * -1.65 - var(--shine-x, 0px)) 50%;
+  }
+  68% {
+    background-position: calc(var(--shine-span, 900px) * 0.05 - var(--shine-x, 0px)) 50%;
+  }
+  100% {
+    background-position: calc(var(--shine-span, 900px) * 0.05 - var(--shine-x, 0px)) 50%;
+  }
 }
 
 /* Scroll-velocity inertial skew on project catalog grids */

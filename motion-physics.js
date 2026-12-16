@@ -110,6 +110,7 @@
       });
 
       const launchEntrance = () => {
+        measure();
         requestAnimationFrame(() => {
           document.documentElement.classList.add("hero-entered");
           const nebulaStage = document.getElementById("heroNebulaStage");
@@ -120,7 +121,10 @@
           const releaseMs = 160 + glyphs.length * 24 + 800;
           window.setTimeout(() => {
             isEnteringHero = false;
-            glyphs.forEach((g) => g.el.classList.remove("is-entering"));
+            glyphs.forEach((g) => {
+              g.el.classList.remove("is-entering");
+              g.slot.classList.add("is-floating");
+            });
             measure();
             wake();
           }, releaseMs);
@@ -187,6 +191,22 @@
 
     if (!glyphs.length) return null;
 
+    // Assign subtle zero-gravity floating drift parameters per letter
+    glyphs.forEach((g, idx) => {
+      const wave = Math.sin(idx * 1.15);
+      const amp = isHero ? -(3.6 + (idx % 3) * 0.9) : -(2.1 + (idx % 3) * 0.45);
+      const rot = isHero ? (wave * 1.05).toFixed(2) : (wave * 0.55).toFixed(2);
+      const dur = (4.2 + (idx % 5) * 0.36).toFixed(2);
+      const delay = (-idx * 0.24).toFixed(2);
+      g.slot.style.setProperty("--float-y", `${amp.toFixed(1)}px`);
+      g.slot.style.setProperty("--float-rot", `${rot}deg`);
+      g.slot.style.setProperty("--float-dur", `${dur}s`);
+      g.slot.style.setProperty("--float-delay", `${delay}s`);
+      if (!isHero) {
+        g.slot.classList.add("is-floating");
+      }
+    });
+
     let inView = true;
     let rafId = null;
     let lastTime = 0;
@@ -194,10 +214,18 @@
     let nextIdleAt = performance.now() + 4200 + Math.random() * 3200;
 
     function measure() {
+      const hostRect = container.getBoundingClientRect();
+      const span = Math.max(320, Math.round(hostRect.width));
+      if (isHero) {
+        container.style.setProperty("--shine-span", `${span}px`);
+      }
       for (const g of glyphs) {
         const r = g.slot.getBoundingClientRect();
         g.cx = r.left + r.width * 0.5;
         g.cy = r.top + r.height * 0.5;
+        if (isHero) {
+          g.el.style.setProperty("--shine-x", `${(r.left - hostRect.left).toFixed(1)}px`);
+        }
       }
     }
 
