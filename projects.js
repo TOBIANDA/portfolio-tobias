@@ -157,7 +157,14 @@ const PROJECTS = [
       { type: "image", src: "assets/web/pcd-parking.webp", caption: "Grid komparasi deteksi slot parkir kosong (Optuna RF dan XGBoost)" },
       { type: "image", src: "assets/web/pcd-samples.webp", caption: "Sampel dataset kamera atas beserta anotasi area parkir" },
       { type: "image", src: "assets/web/pcd-rf-xgb.webp", caption: "Perbandingan prediksi test set Random Forest dan XGBoost v1" },
-      { type: "image", src: "assets/web/pcd-v2-grid.webp", caption: "Evaluasi grid iterasi v2 segmentasi lantai terhadap motor" }
+      { type: "image", src: "assets/web/pcd-v2-grid.webp", caption: "Evaluasi grid iterasi v2 segmentasi lantai terhadap motor" },
+      { type: "image", src: "assets/web/parking-ext-8.webp", caption: "Arsitektur sistem dua tahap: segmentasi mask lantai-motor hingga proyeksi BEV" },
+      { type: "image", src: "assets/web/parking-ext-6.webp", caption: "Verifikasi kalibrasi poligon ROI pada seluruh sesi rekaman kamera atas" },
+      { type: "image", src: "assets/web/parking-ext-2.webp", caption: "Grid evaluasi 18 frame BEV untuk estimasi ruang kosong lintas kondisi cahaya" },
+      { type: "image", src: "assets/web/parking-ext-1.webp", caption: "Ringkasan pipeline fitur 26-dimensi Random Forest v2 vs XGBoost v2" },
+      { type: "image", src: "assets/web/parking-ext-4.webp", caption: "Matriks skenario eksperimen dan tuning Optuna Random Forest vs XGBoost" },
+      { type: "image", src: "assets/web/parking-ext-9.webp", caption: "Benchmark kuantitatif PCD klasik, Machine Learning, dan Deep Learning (mIoU & BEV MAE)" },
+      { type: "image", src: "assets/web/parking-ext-10.webp", caption: "Analisis sensitivitas batas mask tepi terhadap galat hitungan kapasitas tapak motor" }
     ]
   },
   {
@@ -177,7 +184,15 @@ const PROJECTS = [
       { type: "image", src: "assets/web/mlops-diag.webp", caption: "Panel diagnostik residual dan evaluasi model kurs USD/IDR" },
       { type: "image", src: "assets/web/mlops-eda.webp", caption: "Panel EDA historis volatilitas nilai tukar USD/IDR" },
       { type: "image", src: "assets/web/mlops-arch.webp", caption: "Diagram arsitektur data dan alur Continual Learning MLOps" },
-      { type: "image", src: "assets/web/mlops-hist.webp", caption: "Visualisasi deret waktu historis pergerakan kurs USD/IDR" }
+      { type: "image", src: "assets/web/mlops-hist.webp", caption: "Visualisasi deret waktu historis pergerakan kurs USD/IDR" },
+      { type: "image", src: "assets/web/mlops-ext-2.webp", caption: "Eksekusi pipeline data ingestion Bank Indonesia dan unit test otomatis" },
+      { type: "image", src: "assets/web/mlops-ext-3.webp", caption: "Log ETL harian: validasi skema, ekstraksi fitur lag, dan penyimpanan SQLite" },
+      { type: "image", src: "assets/web/mlops-ext-4.webp", caption: "Bukti tabel historis kurs beli, jual, dan kurs tengah hasil ingestion" },
+      { type: "image", src: "assets/web/mlops-ext-9.webp", caption: "Versioning dataset Continual Learning menggunakan DVC dan Git tag" },
+      { type: "image", src: "assets/web/mlops-ext-5.webp", caption: "Orkestrasi kontainer Docker Compose (FastAPI inference & MLflow server)" },
+      { type: "image", src: "assets/web/mlops-ext-6.webp", caption: "Dokumentasi interaktif Swagger UI untuk endpoint /health dan /predict/h1" },
+      { type: "image", src: "assets/web/mlops-ext-7.webp", caption: "Uji inferensi antar-kontainer JSON dengan interval kepercayaan 95%" },
+      { type: "image", src: "assets/web/mlops-ext-8.webp", caption: "MLflow Model Registry melacak versi USD_IDR_Exchange_Rate_Regressor" }
     ]
   },
   {
@@ -216,7 +231,13 @@ const PROJECTS = [
       { type: "image", src: "assets/web/pcd-seg.webp", caption: "Grid evaluasi hasil segmentasi citra digital" },
       { type: "image", src: "assets/web/pcd-orb.webp", caption: "Visualisasi pencocokan titik kunci fitur ORB" },
       { type: "image", src: "assets/web/pcd-cbir.webp", caption: "Hasil pencarian kemiripan citra berbasis konten (CBIR Tomat)" },
-      { type: "image", src: "assets/web/pcd-overview.webp", caption: "Ringkasan sampel dataset eksperimen PCD" }
+      { type: "image", src: "assets/web/pcd-overview.webp", caption: "Ringkasan sampel dataset eksperimen PCD" },
+      { type: "image", src: "assets/web/pcd-yolo-ext-1.webp", caption: "Grafik komparasi jumlah deteksi YOLO pada threshold 0.25 vs 0.60" },
+      { type: "image", src: "assets/web/pcd-yolo-ext-2.webp", caption: "Uji deteksi YOLO citra indoor 1: perbandingan recall tinggi vs presisi tinggi" },
+      { type: "image", src: "assets/web/pcd-yolo-ext-3.webp", caption: "Uji deteksi YOLO citra outdoor 2 dengan latar dedaunan dan cahaya terang" },
+      { type: "image", src: "assets/web/pcd-yolo-ext-4.webp", caption: "Uji deteksi YOLO citra 3: deteksi subjek utama dan objek sekitar" },
+      { type: "image", src: "assets/web/pcd-yolo-ext-5.webp", caption: "Uji deteksi YOLO citra 4: stabilitas bounding box lintas ambang kepercayaan" },
+      { type: "image", src: "assets/web/pcd-yolo-ext-6.webp", caption: "Uji deteksi YOLO citra 5: multi-subjek dan objek latar belakang" }
     ]
   },
   {
@@ -257,7 +278,12 @@ const PROJECTS = [
       { type: "image", src: "assets/web/jst-som.webp", caption: "Peta topologi Self-Organizing Map (SOM) terbaik" },
       { type: "image", src: "assets/web/jst-scatter.webp", caption: "Sebaran klaster segmen pelanggan hasil pemetaan SOM" },
       { type: "image", src: "assets/web/jst-curves.webp", caption: "Kurva parameter sweep kuantisasi dan kesalahan topologi" },
-      { type: "image", src: "assets/web/jst-poster.webp", caption: "Poster rangkuman studi kasus SOM Mall Customers" }
+      { type: "image", src: "assets/web/jst-poster.webp", caption: "Poster rangkuman studi kasus SOM Mall Customers" },
+      { type: "image", src: "assets/web/jst-ext-1.webp", caption: "EDA perbedaan skala fitur dan dampak normalisasi terhadap jarak Euclidean" },
+      { type: "image", src: "assets/web/jst-ext-2.webp", caption: "Kurva konvergensi Quantization Error (QE) selama 200 epoch pelatihan SOM" },
+      { type: "image", src: "assets/web/jst-ext-5.webp", caption: "Studi ablasi: perbandingan QE, Silhouette 3D, dan variasi data dengan/tanpa normalisasi" },
+      { type: "image", src: "assets/web/jst-ext-6.webp", caption: "Profil rata-rata fitur dan distribusi gender pada enam segmen pelanggan SOM" },
+      { type: "image", src: "assets/web/jst-ext-8.webp", caption: "Hasil regresi linear model ADALINE pada data latih dan ekstrapolasi uji" }
     ]
   },
   {
@@ -463,7 +489,12 @@ const PROJECTS = [
       { type: "phone", src: "assets/web/chord-live-v4.webp", caption: "Tampilan panggung mobile-first Chord Stage Navigator" },
       { type: "image", src: "assets/web/chord-live-v1.webp", caption: "Tampilan desktop bagian atas daftar lagu dan kontrol" },
       { type: "image", src: "assets/web/chord-live-v2.webp", caption: "Tampilan tengah daftar 24 lagu dasar nada C" },
-      { type: "image", src: "assets/web/chord-live-v3.webp", caption: "Tampilan bawah navigasi akor panggung" }
+      { type: "image", src: "assets/web/chord-live-v3.webp", caption: "Tampilan bawah navigasi akor panggung" },
+      { type: "image", src: "assets/web/chord-ext-1.webp", caption: "Modal pemilihan cepat 24 lagu dasar nada C dengan filter bahasa" },
+      { type: "image", src: "assets/web/chord-ext-4.webp", caption: "Daftar lagu Bahasa Indonesia siap tampil pada modal navigasi" },
+      { type: "phone", src: "assets/web/chord-mob-1.webp", caption: "Mode ponsel: catatan panggung, tempo BPM, dan tombol lompat bagian lagu" },
+      { type: "phone", src: "assets/web/chord-mob-2.webp", caption: "Mode ponsel: tampilan lirik dan akor kontras tinggi bagian Verse 1" },
+      { type: "phone", src: "assets/web/chord-mob-3.webp", caption: "Mode ponsel: transisi Chorus dengan warna blok akor yang mudah dibaca di panggung" }
     ]
   },
   {
@@ -660,7 +691,16 @@ const PROJECTS = [
     media: [
       { type: "image", src: "assets/web/jarnik-heatmap.webp", caption: "Peta heatmap kualitas sinyal Wi-Fi 5 GHz Lantai 4 Gedung F FILKOM UB" },
       { type: "image", src: "assets/web/jarnik-status.webp", caption: "Peta status jangkauan dan zona redaman sinyal Lantai 4" },
-      { type: "image", src: "assets/web/jarnik-spec.webp", caption: "Analisis spektrogram kanal sinyal nirkabel" }
+      { type: "image", src: "assets/web/jarnik-spec.webp", caption: "Analisis spektrogram kanal sinyal nirkabel" },
+      { type: "image", src: "assets/web/jarnik-ext-1.webp", caption: "Analisis autokorelasi Cyclic Prefix dan metrik simbol OFDM sinyal 1" },
+      { type: "image", src: "assets/web/jarnik-ext-2.webp", caption: "Deteksi Primary Synchronization Signal (PSS) PCI 278 kanal LTE 20 MHz" },
+      { type: "image", src: "assets/web/jarnik-ext-3.webp", caption: "Selubung daya domain waktu TDD: identifikasi slot uplink, downlink, dan guard" },
+      { type: "image", src: "assets/web/jarnik-ext-4.webp", caption: "Spektrogram 12 ms pada frekuensi tengah 2329.8 MHz (resolusi 78 kHz)" },
+      { type: "image", src: "assets/web/jarnik-ext-5.webp", caption: "Spektrum rata-rata blok rata OFDM selebar 18.20 MHz (100 RB)" },
+      { type: "image", src: "assets/web/jarnik-ext-6.webp", caption: "Verifikasi autokorelasi Cyclic Prefix pada rekaman sinyal misteri 2" },
+      { type: "image", src: "assets/web/jarnik-ext-7.webp", caption: "Spektrogram 12 ms pada frekuensi 2050 MHz untuk identifikasi kanal" },
+      { type: "image", src: "assets/web/jarnik-ext-8.webp", caption: "Korelasi PSS lintas 2 PCI (PCI 54 dan PCI 202) pada sinyal 3" },
+      { type: "image", src: "assets/web/jarnik-ext-9.webp", caption: "Identifikasi sinyal carrier GSM 200 kHz, pola FCCH BCCH, dan frame TDMA" }
     ]
   },
   {
@@ -698,7 +738,11 @@ const PROJECTS = [
     media: [
       { type: "image", src: "assets/web/otomasi-clean-2.webp", caption: "Studio Pratinjau: Editor Story langsung dengan render 9:16 real-time" },
       { type: "image", src: "assets/web/otomasi-clean-1.webp", caption: "Jadwal & Dashboard: Daftar ulang tahun otomatis dan batch generator .ZIP" },
-      { type: "phone", src: "assets/web/otomasi-story.webp", caption: "Hasil akhir render otomatis Instagram Story resolusi 2160x3840" }
+      { type: "phone", src: "assets/web/otomasi-story.webp", caption: "Hasil akhir render otomatis Instagram Story resolusi 2160x3840" },
+      { type: "phone", src: "assets/web/otomasi-ext-1.webp", caption: "Output batch templat ungu gelap: pemotongan foto bulat dan tipografi ayat otomatis" },
+      { type: "phone", src: "assets/web/otomasi-ext-2.webp", caption: "Output batch templat biru cerah: kartu ucapan otomatis anggota pertama" },
+      { type: "phone", src: "assets/web/otomasi-ext-3.webp", caption: "Output batch templat biru cerah: penyesuaian panjang nama dan tata letak otomatis" },
+      { type: "phone", src: "assets/web/otomasi-ext-4.webp", caption: "Output batch templat biru cerah: render multi-baris untuk nama panjang" }
     ]
   }
 ];
