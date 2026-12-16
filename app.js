@@ -69,6 +69,13 @@
     return escapeHtml(str).replace(/'/g, "&#39;");
   }
 
+  function getThumbSrc(src) {
+    if (typeof src === "string" && (src.startsWith("assets/web/") || src.startsWith("assets/games/"))) {
+      return "assets/thumbs/" + src.slice("assets/".length);
+    }
+    return src;
+  }
+
   function getSlideIdx(project) {
     const n = project.media.length;
     const cur = state.slideIndex[project.id] || 0;
@@ -188,7 +195,7 @@
                   const inner =
                     m.type === "svg"
                       ? `<span class="thumb-svg-badge">SVG</span>`
-                      : `<img src="${escapeAttr(m.src)}" alt="" loading="lazy" decoding="async" />`;
+                      : `<img src="${escapeAttr(getThumbSrc(m.src))}" alt="" loading="lazy" decoding="async" />`;
                   return `
                     <button
                       type="button"
@@ -313,7 +320,7 @@
                       aria-label="Cuplikan ${i + 1}: ${escapeAttr(m.caption)}"
                       aria-pressed="${i === idx}"
                     >
-                      <img src="${escapeAttr(m.src)}" alt="" loading="lazy" decoding="async" />
+                      <img src="${escapeAttr(getThumbSrc(m.src))}" alt="" loading="lazy" decoding="async" />
                     </button>
                   `
                 )
@@ -1395,11 +1402,12 @@
     let w = 0;
     let h = 0;
     let rafId = null;
+    let lastDraw = 0;
 
     function resize() {
-      const scale = 0.5;
-      w = Math.max(320, Math.round(window.innerWidth * scale));
-      h = Math.max(240, Math.round(window.innerHeight * scale));
+      const scale = 0.35;
+      w = Math.max(240, Math.round(window.innerWidth * scale));
+      h = Math.max(180, Math.round(window.innerHeight * scale));
       canvas.width = w;
       canvas.height = h;
     }
@@ -1516,17 +1524,21 @@
 
     function render(now) {
       rafId = null;
-      const mix = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--non-hero-mix")) || 0;
+      if (document.hidden) return;
+      const mix = parseFloat(document.documentElement.style.getPropertyValue("--non-hero-mix")) || 0;
       if (mix <= 0.01) return;
 
-      // Blend time with subtle scroll-coupled wave phase
-      const t = now + (window.scrollY || 0) * 1.4;
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = "screen";
-      for (const r of ribbons) {
-        drawRibbon(t, r);
+      if (now - lastDraw >= 32) {
+        lastDraw = now;
+        // Blend time with subtle scroll-coupled wave phase
+        const t = now + (window.scrollY || 0) * 1.4;
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "screen";
+        for (const r of ribbons) {
+          drawRibbon(t, r);
+        }
+        ctx.globalCompositeOperation = "source-over";
       }
-      ctx.globalCompositeOperation = "source-over";
 
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(render);
@@ -1534,8 +1546,8 @@
     }
 
     function ensureRunning() {
-      const mix = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--non-hero-mix")) || 0;
-      if (mix > 0.01 && !rafId) {
+      const mix = parseFloat(document.documentElement.style.getPropertyValue("--non-hero-mix")) || 0;
+      if (mix > 0.01 && !rafId && !document.hidden) {
         rafId = requestAnimationFrame(render);
       }
     }
