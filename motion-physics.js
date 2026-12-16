@@ -127,18 +127,50 @@
         });
       };
 
-      // Wait briefly for webfont readiness (max 280ms fallback) so user NEVER misses the entrance
+      // Wait briefly for webfont readiness, run cinematic 00->100 studio intro curtain, then split & reveal Hero
+      const runIntroCurtain = () => {
+        const curtain = document.getElementById("introCurtain");
+        const counterEl = document.getElementById("introCounter");
+        const beamEl = document.getElementById("introBeamFill");
+        if (!curtain || !counterEl || !beamEl) {
+          launchEntrance();
+          return;
+        }
+
+        const duration = 680;
+        const startT = performance.now();
+
+        function tickIntro(now) {
+          const raw = Math.min(1, (now - startT) / duration);
+          // Punchy studio easing: fast start, smooth settle to 100
+          const eased = 1 - Math.pow(1 - raw, 3);
+          const pct = Math.min(100, Math.round(eased * 100));
+          counterEl.textContent = pct < 10 ? `0${pct}` : String(pct);
+          beamEl.style.transform = `scaleX(${eased.toFixed(4)})`;
+
+          if (raw < 1) {
+            requestAnimationFrame(tickIntro);
+          } else {
+            curtain.classList.add("is-splitting");
+            window.setTimeout(() => launchEntrance(), 110);
+            window.setTimeout(() => curtain.classList.add("is-done"), 880);
+          }
+        }
+
+        requestAnimationFrame(tickIntro);
+      };
+
       if (document.fonts && document.fonts.ready) {
         let fired = false;
         const go = () => {
           if (fired) return;
           fired = true;
-          launchEntrance();
+          runIntroCurtain();
         };
         document.fonts.ready.then(go);
-        window.setTimeout(go, 280);
+        window.setTimeout(go, 240);
       } else {
-        launchEntrance();
+        runIntroCurtain();
       }
     } else {
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);

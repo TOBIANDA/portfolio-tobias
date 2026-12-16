@@ -12,9 +12,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=38" />
 </head>
 <body>
+  <!-- CINEMATIC STUDIO INTRO CURTAIN (SPLITS OPEN TO REVEAL HERO) -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="intro-half intro-half-top"></div>
+    <div class="intro-half intro-half-bottom"></div>
+    <div class="intro-center-hud">
+      <div class="intro-brand-row">
+        <span class="intro-wordmark">TOBI<span>ANDA</span></span>
+        <span class="intro-counter" id="introCounter">00</span>
+      </div>
+      <div class="intro-beam-track">
+        <div class="intro-beam-fill" id="introBeamFill"></div>
+      </div>
+      <span class="intro-sub">WEB · AI · MOBILE · GAME</span>
+    </div>
+  </div>
+
   <!-- TOP SCROLL PROGRESS HAIRLINE -->
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
 
@@ -76,6 +92,7 @@
       <div class="hero-nebula-sweep"></div>
       <div class="hero-nebula-band"></div>
       <div class="hero-nebula-core"></div>
+      <div class="hero-shockwave"></div>
       <canvas class="hero-starfield" id="heroStarfield"></canvas>
     </div>
 
@@ -412,8 +429,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="projects.js?v=37"></script>
-  <script src="app.js?v=37"></script>
-  <script src="motion-physics.js?v=37"></script>
+  <script src="projects.js?v=38"></script>
+  <script src="app.js?v=38"></script>
+  <script src="motion-physics.js?v=38"></script>
 </body>
 </html>
