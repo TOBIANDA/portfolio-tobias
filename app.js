@@ -941,14 +941,19 @@
         topbar.classList.toggle("is-scrolled", scrollY > 36);
       }
 
-      // Dual-mode lighting crossfade:
-      // At top (Hero): orbiting hero light active (--non-hero-mix = 0)
-      // Scrolled past Hero (Non-Hero): top-left & bottom-right corner lights active (--non-hero-mix = 1)
+      // Silky overlapping smoothstep crossfade between Hero galaxy & Non-Hero bottom aurora
+      const smoothstep = (x) => x * x * (3 - 2 * x);
       const heroHeight = heroSection ? heroSection.offsetHeight : 540;
-      const startMix = heroHeight * 0.14;
-      const endMix = heroHeight * 0.62;
-      const nonHeroMix = Math.min(1, Math.max(0, (scrollY - startMix) / Math.max(1, endMix - startMix)));
-      document.documentElement.style.setProperty("--non-hero-mix", nonHeroMix.toFixed(3));
+
+      // Non-Hero aurora rises smoothly across a wide scroll span (0.12 -> 1.05 * heroHeight)
+      const nhRaw = Math.min(1, Math.max(0, (scrollY - heroHeight * 0.12) / Math.max(1, heroHeight * 0.93)));
+      const nonHeroMix = smoothstep(nhRaw);
+      document.documentElement.style.setProperty("--non-hero-mix", nonHeroMix.toFixed(4));
+
+      // Hero galaxy fades gently across an overlapping span (0.28 -> 1.38 * heroHeight) so there's zero dark dip
+      const hRaw = Math.min(1, Math.max(0, (scrollY - heroHeight * 0.28) / Math.max(1, heroHeight * 1.1)));
+      const heroMix = 1 - smoothstep(hRaw);
+      document.documentElement.style.setProperty("--hero-mix", heroMix.toFixed(4));
 
       // Subtle hero scroll parallax
       if (!prefersReducedMotion && heroStack && scrollY < heroHeight * 1.2) {
@@ -1099,7 +1104,7 @@
 
     let w = 0;
     let h = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let stars = [];
     let rafId = null;
 
@@ -1111,43 +1116,111 @@
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(96, Math.max(48, Math.round((w * h) / 14000)));
+      const count = Math.min(175, Math.max(85, Math.round((w * h) / 7600)));
       stars = Array.from({ length: count }, (_, i) => {
         const seed = (i * 9301 + 49297) % 233280;
         const r1 = seed / 233280;
         const r2 = ((seed * 17 + 131) % 233280) / 233280;
         const r3 = ((seed * 31 + 7919) % 233280) / 233280;
+        const r4 = ((seed * 43 + 3571) % 233280) / 233280;
+        const isGlint = i % 8 === 0;
+        const isBright = !isGlint && i % 4 === 0;
         return {
           x: r1 * w,
-          y: r2 * h,
-          radius: 0.65 + r3 * 0.95,
-          baseAlpha: 0.16 + r3 * 0.42,
-          phase: r1 * Math.PI * 2,
-          speed: 0.00045 + r2 * 0.00075,
-          driftX: (r3 - 0.5) * 0.045,
-          driftY: -0.015 - r1 * 0.03,
-          tint: i % 3 === 0 ? "178, 240, 210" : "238, 250, 244"
+          y: r2 * h * 0.92,
+          radius: isGlint ? 1.55 + r3 * 0.95 : isBright ? 1.15 + r3 * 0.75 : 0.65 + r3 * 0.65,
+          isGlint,
+          isBright,
+          baseAlpha: isGlint ? 0.62 + r4 * 0.34 : isBright ? 0.42 + r4 * 0.36 : 0.22 + r4 * 0.34,
+          phase: r1 * Math.PI * 2 + r4 * 4,
+          speed: isGlint ? 0.0014 + r2 * 0.0014 : 0.0007 + r2 * 0.0011,
+          driftX: (r3 - 0.5) * 0.07,
+          driftY: -0.025 - r1 * 0.045,
+          tint: i % 3 === 0 ? "182, 244, 214" : "244, 252, 248"
         };
       });
     }
 
+    function drawDiamondGlint(x, y, size, alpha, tint) {
+      // Soft halo
+      const halo = ctx.createRadialGradient(x, y, 0, x, y, size * 4.2);
+      halo.addColorStop(0, `rgba(${tint}, ${(alpha * 0.52).toFixed(3)})`);
+      halo.addColorStop(0.4, `rgba(128, 224, 178, ${(alpha * 0.16).toFixed(3)})`);
+      halo.addColorStop(1, "rgba(128, 224, 178, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(x, y, size * 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp 4-point starlight rays
+      const arm = size * 3.1;
+      ctx.strokeStyle = `rgba(${tint}, ${(alpha * 0.85).toFixed(3)})`;
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(x - arm, y);
+      ctx.lineTo(x + arm, y);
+      ctx.moveTo(x, y - arm);
+      ctx.lineTo(x, y + arm);
+      ctx.stroke();
+
+      // Bright pinpoint center
+      ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.15).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, size * 0.65, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     function draw(now) {
       rafId = null;
-      if (window.scrollY > h * 1.15) return;
+      if (window.scrollY > h * 1.35) return;
       ctx.clearRect(0, 0, w, h);
+
       for (const s of stars) {
         s.x += s.driftX;
         s.y += s.driftY;
-        if (s.x < -2) s.x = w + 2;
-        if (s.x > w + 2) s.x = -2;
-        if (s.y < -2) s.y = h + 2;
-        const twinkle = 0.65 + 0.35 * Math.sin(now * s.speed + s.phase);
+        if (s.x < -6) s.x = w + 6;
+        if (s.x > w + 6) s.x = -6;
+        if (s.y < -6) s.y = h * 0.92;
+
+        const twinkle = 0.45 + 0.55 * Math.sin(now * s.speed + s.phase);
         const alpha = s.baseAlpha * twinkle;
-        ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fill();
+
+        if (s.isGlint) {
+          drawDiamondGlint(s.x, s.y, s.radius, alpha, s.tint);
+        } else {
+          if (s.isBright) {
+            ctx.fillStyle = `rgba(${s.tint}, ${(alpha * 0.24).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.radius * 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+
+      // Delicate shooting star glint every ~6 seconds across upper dark sky
+      const cycle = now % 6200;
+      if (cycle < 950 && !prefersReducedMotion) {
+        const p = cycle / 950;
+        const ease = p * (2 - p);
+        const sx = w * (0.18 + ease * 0.28);
+        const sy = h * (0.12 + ease * 0.14);
+        const len = 56;
+        const fade = Math.sin(p * Math.PI);
+        const grad = ctx.createLinearGradient(sx, sy, sx - len, sy - len * 0.48);
+        grad.addColorStop(0, `rgba(240, 255, 248, ${(fade * 0.72).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(140, 224, 182, 0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx - len, sy - len * 0.48);
+        ctx.stroke();
+      }
+
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(draw);
       }
@@ -1163,7 +1236,7 @@
     window.addEventListener(
       "scroll",
       () => {
-        if (!prefersReducedMotion && !rafId && window.scrollY <= h * 1.15) {
+        if (!prefersReducedMotion && !rafId && window.scrollY <= h * 1.35) {
           rafId = requestAnimationFrame(draw);
         }
       },

@@ -76,7 +76,6 @@ body {
   pointer-events: none;
   overflow: hidden;
   opacity: var(--non-hero-mix, 0);
-  transition: opacity 280ms ease-out;
   will-change: opacity;
 }
 
@@ -379,220 +378,246 @@ footer {
   z-index: 1;
 }
 
-/* FRAMER NEBULA STAGE — BLEEDS SEAMLESSLY BEHIND TOP OF CAPABILITY CARDS */
+/* FRAMER NEBULA STAGE — WIDE GALAXY + SILKY OVERLAPPING TRANSITION INTO NON-HERO */
 .hero-nebula-stage {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  bottom: -260px;
+  bottom: -380px;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  opacity: calc(1 - var(--non-hero-mix, 0) * 0.94);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-  transition: opacity 280ms ease-out;
+  opacity: var(--hero-mix, 1);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
   will-change: opacity;
 }
 
 /* FLANKING VERTICAL EDGE GLOW STRIPS (LEFT & RIGHT MARGINS LIKE FRAMER) */
 .hero-edge-glow {
   position: absolute;
-  top: 12%;
-  bottom: 8%;
-  width: clamp(80px, 14vw, 220px);
+  top: 8%;
+  bottom: 12%;
+  width: clamp(100px, 16vw, 260px);
   pointer-events: none;
-  filter: blur(26px);
+  filter: blur(28px);
   will-change: opacity, transform;
 }
 
 .hero-edge-glow.edge-left {
   left: -4%;
   background: radial-gradient(
-    ellipse 85% 58% at 0% 56%,
-    rgba(11, 136, 70, 0.72) 0%,
-    rgba(6, 78, 41, 0.34) 48%,
+    ellipse 88% 58% at 0% 52%,
+    rgba(11, 138, 72, 0.76) 0%,
+    rgba(6, 80, 42, 0.36) 48%,
     transparent 78%
   );
-  animation: edgeBreatheLeft 13s ease-in-out infinite alternate;
+  animation: edgeBreatheLeft 9.5s ease-in-out infinite alternate;
 }
 
 .hero-edge-glow.edge-right {
   right: -4%;
   background: radial-gradient(
-    ellipse 85% 58% at 100% 56%,
-    rgba(11, 136, 70, 0.72) 0%,
-    rgba(6, 78, 41, 0.34) 48%,
+    ellipse 88% 58% at 100% 52%,
+    rgba(11, 138, 72, 0.76) 0%,
+    rgba(6, 80, 42, 0.36) 48%,
     transparent 78%
   );
-  animation: edgeBreatheRight 15s ease-in-out infinite alternate;
+  animation: edgeBreatheRight 11s ease-in-out infinite alternate;
 }
 
 @keyframes edgeBreatheLeft {
   0% {
-    opacity: 0.72;
-    transform: translate3d(0, 12px, 0) scaleY(0.95);
+    opacity: 0.65;
+    transform: translate3d(-6px, 18px, 0) scaleY(0.92);
   }
   100% {
     opacity: 1;
-    transform: translate3d(8px, -10px, 0) scaleY(1.06);
+    transform: translate3d(14px, -16px, 0) scaleY(1.1);
   }
 }
 
 @keyframes edgeBreatheRight {
   0% {
-    opacity: 0.96;
-    transform: translate3d(0, -8px, 0) scaleY(1.04);
+    opacity: 1;
+    transform: translate3d(6px, -14px, 0) scaleY(1.08);
   }
   100% {
-    opacity: 0.7;
-    transform: translate3d(-8px, 12px, 0) scaleY(0.94);
+    opacity: 0.62;
+    transform: translate3d(-14px, 18px, 0) scaleY(0.92);
   }
 }
 
-/* TILTED GALACTIC EMERALD NEBULA (-10deg COUNTER-CLOCKWISE, 3 LAYERED VOLUMES) */
+/* WIDE TILTED GALACTIC EMERALD NEBULA (-10deg, 4 DYNAMIC VOLUMETRIC LAYERS) */
 .hero-nebula-halo {
   position: absolute;
   left: 50%;
-  top: 52%;
-  width: min(1320px, 128vw);
-  height: clamp(240px, 28vw, 390px);
+  top: 46%;
+  width: min(1820px, 168vw);
+  height: clamp(320px, 34vw, 470px);
   border-radius: 50%;
-  transform: translate3d(
-      calc(-50% + var(--hero-mx, 0px) * 0.55),
-      calc(-22% + var(--hero-my, 0px) * 0.4),
-      0
-    )
-    rotate(-10deg);
   background: radial-gradient(
-    ellipse 58% 52% at 50% 50%,
-    rgba(12, 146, 74, 0.74) 0%,
-    rgba(7, 94, 48, 0.44) 42%,
-    rgba(4, 50, 26, 0.16) 66%,
-    transparent 82%
+    ellipse 58% 50% at 50% 50%,
+    rgba(12, 148, 76, 0.78) 0%,
+    rgba(7, 98, 50, 0.48) 42%,
+    rgba(4, 52, 27, 0.2) 66%,
+    transparent 84%
   );
-  filter: blur(44px);
-  animation: nebulaHaloDrift 16s ease-in-out infinite alternate;
+  filter: blur(46px);
+  animation: nebulaHaloFlow 11s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.hero-nebula-sweep {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(1580px, 148vw);
+  height: clamp(220px, 24vw, 330px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 54% 48% at 38% 52%,
+    rgba(24, 164, 94, 0.56) 0%,
+    rgba(9, 118, 60, 0.34) 48%,
+    transparent 78%
+  );
+  filter: blur(36px);
+  animation: nebulaSweepFlow 8.5s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .hero-nebula-band {
   position: absolute;
   left: 50%;
-  top: 54%;
-  width: min(980px, 98vw);
-  height: clamp(148px, 16vw, 224px);
+  top: 49%;
+  width: min(1360px, 128vw);
+  height: clamp(176px, 19vw, 268px);
   border-radius: 50%;
-  transform: translate3d(
-      calc(-50% + var(--hero-mx, 0px) * 0.85),
-      calc(-18% + var(--hero-my, 0px) * 0.65),
-      0
-    )
-    rotate(-10.5deg);
   background: radial-gradient(
-    ellipse 56% 50% at 48% 50%,
-    rgba(42, 176, 108, 0.58) 0%,
-    rgba(13, 134, 70, 0.42) 44%,
-    transparent 76%
+    ellipse 58% 48% at 52% 50%,
+    rgba(48, 182, 114, 0.62) 0%,
+    rgba(13, 138, 72, 0.44) 46%,
+    transparent 78%
   );
   filter: blur(28px);
-  animation: nebulaBandDrift 12s ease-in-out infinite alternate;
+  animation: nebulaBandDrift 9.5s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .hero-nebula-core {
   position: absolute;
   left: 50%;
-  top: 56%;
-  width: min(560px, 68vw);
-  height: clamp(72px, 8.2vw, 112px);
+  top: 51%;
+  width: min(840px, 88vw);
+  height: clamp(86px, 9.6vw, 134px);
   border-radius: 50%;
-  transform: translate3d(
-      calc(-52% + var(--hero-mx, 0px) * 1.1),
-      calc(-12% + var(--hero-my, 0px) * 0.85),
-      0
-    )
-    rotate(-10deg);
   background: radial-gradient(
-    ellipse 60% 52% at 50% 50%,
-    rgba(226, 250, 238, 0.74) 0%,
-    rgba(134, 218, 176, 0.42) 38%,
-    rgba(18, 138, 76, 0.14) 68%,
+    ellipse 62% 50% at 50% 50%,
+    rgba(232, 252, 242, 0.78) 0%,
+    rgba(138, 222, 180, 0.46) 38%,
+    rgba(18, 142, 78, 0.16) 68%,
     transparent 84%
   );
   filter: blur(18px);
-  animation: nebulaCorePulse 10s ease-in-out infinite alternate;
+  animation: nebulaCorePulse 7.8s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
-@keyframes nebulaHaloDrift {
+@keyframes nebulaHaloFlow {
   0% {
-    opacity: 0.82;
-    filter: blur(44px);
-  }
-  50% {
-    opacity: 1;
-    filter: blur(48px);
+    opacity: 0.78;
+    transform: translate3d(
+        calc(-54% + var(--hero-mx, 0px) * 0.5),
+        calc(-18% + var(--hero-my, 0px) * 0.4),
+        0
+      )
+      rotate(-11.6deg) scale(0.96, 0.94);
   }
   100% {
-    opacity: 0.88;
-    filter: blur(42px);
+    opacity: 1;
+    transform: translate3d(
+        calc(-46% + var(--hero-mx, 0px) * 0.5),
+        calc(-24% + var(--hero-my, 0px) * 0.4),
+        0
+      )
+      rotate(-8.4deg) scale(1.06, 1.08);
+  }
+}
+
+@keyframes nebulaSweepFlow {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(
+        calc(-42% + var(--hero-mx, 0px) * 0.7),
+        calc(-22% + var(--hero-my, 0px) * 0.55),
+        0
+      )
+      rotate(-7.8deg) scale(0.94);
+  }
+  100% {
+    opacity: 0.96;
+    transform: translate3d(
+        calc(-58% + var(--hero-mx, 0px) * 0.7),
+        calc(-14% + var(--hero-my, 0px) * 0.55),
+        0
+      )
+      rotate(-12.2deg) scale(1.1);
   }
 }
 
 @keyframes nebulaBandDrift {
   0% {
-    opacity: 0.76;
+    opacity: 0.72;
     transform: translate3d(
-        calc(-51.5% + var(--hero-mx, 0px) * 0.85),
-        calc(-17% + var(--hero-my, 0px) * 0.65),
+        calc(-55% + var(--hero-mx, 0px) * 0.85),
+        calc(-15% + var(--hero-my, 0px) * 0.65),
         0
       )
-      rotate(-11.2deg) scale(0.97);
+      rotate(-11.8deg) scale(0.95);
   }
   100% {
     opacity: 1;
     transform: translate3d(
-        calc(-48.5% + var(--hero-mx, 0px) * 0.85),
-        calc(-20% + var(--hero-my, 0px) * 0.65),
+        calc(-45% + var(--hero-mx, 0px) * 0.85),
+        calc(-22% + var(--hero-my, 0px) * 0.65),
         0
       )
-      rotate(-9.5deg) scale(1.05);
+      rotate(-8.4deg) scale(1.08);
   }
 }
 
 @keyframes nebulaCorePulse {
   0% {
-    opacity: 0.78;
+    opacity: 0.7;
     transform: translate3d(
-        calc(-53% + var(--hero-mx, 0px) * 1.1),
-        calc(-11% + var(--hero-my, 0px) * 0.85),
+        calc(-56% + var(--hero-mx, 0px) * 1.1),
+        calc(-9% + var(--hero-my, 0px) * 0.85),
         0
       )
-      rotate(-10.5deg) scale(0.95);
+      rotate(-11.4deg) scale(0.92, 0.94);
   }
   100% {
     opacity: 1;
     transform: translate3d(
-        calc(-50% + var(--hero-mx, 0px) * 1.1),
-        calc(-14% + var(--hero-my, 0px) * 0.85),
+        calc(-44% + var(--hero-mx, 0px) * 1.1),
+        calc(-16% + var(--hero-my, 0px) * 0.85),
         0
       )
-      rotate(-9.4deg) scale(1.07);
+      rotate(-8.6deg) scale(1.1, 1.06);
   }
 }
 
-/* SUBTLE PINPOINT MICRO-STARFIELD CANVAS */
+/* LUMINOUS STARFIELD & 4-POINT GLINT CANVAS */
 .hero-starfield {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.62;
-  mask-image: radial-gradient(ellipse 92% 72% at 50% 62%, #000 35%, rgba(0, 0, 0, 0.4) 72%, transparent 96%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 72% at 50% 62%, #000 35%, rgba(0, 0, 0, 0.4) 72%, transparent 96%);
+  opacity: 0.96;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
 }
 
 /* HERO ENTRANCE CHOREOGRAPHY */
@@ -2615,6 +2640,7 @@ html.motion-ready .reveal-card.is-visible {
 @media (prefers-reduced-motion: reduce) {
   .hero-edge-glow,
   .hero-nebula-halo,
+  .hero-nebula-sweep,
   .hero-nebula-band,
   .hero-nebula-core,
   .corner-light,
