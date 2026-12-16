@@ -85,7 +85,12 @@ const PROJECTS = [
       { type: "image", src: "assets/web/submarine-web-1.webp", caption: "Beranda Submarine Music Player: Pilihan Hari Ini, filter mood, panel Sedang Diputar, dan tautan Unduh APK" },
       { type: "image", src: "assets/web/submarine-web-3.webp", caption: "Modal Buat Playlist Otomatis berbasis AI dari deskripsi suasana atau daftar judul lagu" },
       { type: "image", src: "assets/web/submarine-web-2.webp", caption: "Halaman Jelajah Sedang Populer dengan kontrol pemutar audio persisten di bagian bawah" },
-      { type: "phone", src: "assets/web/submarine-mobile-1.webp", caption: "Tampilan mobile responsif Submarine Music Player pada layar ponsel" }
+      { type: "image", src: "assets/web/submarine-web-4.webp", caption: "Seksi bawah beranda: Radio Untukmu, kurasi playlist, dan daftar rekomendasi" },
+      { type: "image", src: "assets/web/submarine-web-5.webp", caption: "Filter suasana hati (Mood Chip) pertama untuk penyaringan lagu instan" },
+      { type: "image", src: "assets/web/submarine-web-6.webp", caption: "Filter suasana hati kedua dengan pembaruan daftar lagu otomatis" },
+      { type: "phone", src: "assets/web/submarine-mobile-1.webp", caption: "Tampilan mobile responsif beranda Submarine Music Player" },
+      { type: "phone", src: "assets/web/submarine-mobile-2.webp", caption: "Halaman Jelajah Submarine pada layar ponsel 390px" },
+      { type: "phone", src: "assets/web/submarine-mobile-3.webp", caption: "Modal Buat Playlist AI otomatis dalam tampilan mobile" }
     ]
   },
   {
@@ -105,7 +110,14 @@ const PROJECTS = [
       { type: "phone", src: "assets/web/yap-chat-studio.webp", caption: "Layar utama YAP Mobile AI Studio (Chat, Preview, Code)" },
       { type: "phone", src: "assets/web/yap-chat-history.webp", caption: "Riwayat sesi percakapan dan daftar proyek build APK" },
       { type: "phone", src: "assets/web/yap-api-settings.webp", caption: "Pengaturan API AI Provider dan model Gemini" },
-      { type: "phone", src: "assets/web/yap-profile.webp", caption: "Halaman profil pengguna pada aplikasi Android YAP" }
+      { type: "phone", src: "assets/web/yap-profile.webp", caption: "Halaman profil pengguna pada aplikasi Android YAP" },
+      { type: "phone", src: "assets/web/yap-phone-live-1.webp", caption: "Layar sambutan awal Welcome to YAP sebelum masuk ke Studio" },
+      { type: "phone", src: "assets/web/yap-clean-5.webp", caption: "Halaman selesai onboarding (All Set) siap membuat aplikasi pertama" },
+      { type: "phone", src: "assets/web/yap-history.webp", caption: "Daftar riwayat percakapan proyek sebelumnya di drawer samping" },
+      { type: "phone", src: "assets/web/yap-clean-4.webp", caption: "Pratinjau konfigurasi API Settings dan autentikasi penyedia AI" },
+      { type: "phone", src: "assets/web/yap-clean-2.webp", caption: "Layar pengaturan ubah nama tampilan akun (Change Name)" },
+      { type: "phone", src: "assets/web/yap-clean-3.webp", caption: "Layar pengaturan ubah alamat surel akun (Change Email)" },
+      { type: "phone", src: "assets/web/yap-clean-1.webp", caption: "Layar pengaturan keamanan ubah kata sandi (Change Password)" }
     ]
   },
   {
@@ -362,7 +374,8 @@ const PROJECTS = [
       { type: "image", src: "assets/web/kompaskuliah-compare.webp", caption: "Halaman perbandingan kurikulum antar program studi" },
       { type: "image", src: "assets/web/kompaskuliah-advisor.webp", caption: "Antarmuka penasihat dan kuis minat jurusan" },
       { type: "image", src: "assets/web/kompaskuliah-course.webp", caption: "Dialog detail mata kuliah, SKS, dan prasyarat" },
-      { type: "image", src: "assets/web/kompaskuliah-campus.webp", caption: "Pemilih kampus dan fakultas terstruktur" }
+      { type: "image", src: "assets/web/kompaskuliah-campus.webp", caption: "Pemilih kampus dan fakultas terstruktur" },
+      { type: "phone", src: "assets/web/kompaskuliah-curriculum.webp", caption: "Tampilan mobile daftar lengkap mata kuliah per semester" }
     ]
   },
   {
@@ -382,7 +395,11 @@ const PROJECTS = [
       { type: "image", src: "assets/web/geazy-live-v1.webp", caption: "Beranda Next.js Geazy 1000 HPK termuat penuh pasca-animasi" },
       { type: "image", src: "assets/web/geazy-live-v2.webp", caption: "Seksi fitur pemantauan gizi dan pengenalan Geazy" },
       { type: "image", src: "assets/web/geazy-live-v3.webp", caption: "Seksi alur kerja dan ajakan pemantauan harian" },
-      { type: "phone", src: "assets/web/geazy-live-v4.webp", caption: "Tampilan responsif mobile Geazy 1000 HPK" }
+      { type: "phone", src: "assets/web/geazy-live-v4.webp", caption: "Tampilan responsif mobile Geazy 1000 HPK" },
+      { type: "image", src: "assets/web/geazy-live-home.webp", caption: "Hero Tumbuh Sehat Dimulai dari Suapan Pertama pada beranda Geazy" },
+      { type: "image", src: "assets/web/geazy-meet.webp", caption: "Dasbor Halo Bunda: pemantauan grafik pertumbuhan dan asupan MPASI harian" },
+      { type: "phone", src: "assets/web/geazy-live-mobile.webp", caption: "Tampilan vertikal responsif beranda Geazy di perangkat ponsel" },
+      { type: "image", src: "assets/web/geazy-hero.webp", caption: "Ilustrasi karakter ibu dan anak untuk panduan gizi 1000 HPK" }
     ]
   },
   {
@@ -403,7 +420,10 @@ const PROJECTS = [
       { type: "image", src: "assets/web/pmk-main-v2.webp", caption: "Seksi kegiatan Persekutuan Doa dan Camp Daniel" },
       { type: "image", src: "assets/web/pmk-main-v3.webp", caption: "Seksi lanjutan informasi dan footer portal PMK Daniel" },
       { type: "image", src: "assets/web/pmk-vote-v1.webp", caption: "Aplikasi Voting real-time terpisah (voting-app)" },
-      { type: "image", src: "assets/web/pmk-natal-v1.webp", caption: "Aplikasi Check-in QR Natal PMK Daniel" }
+      { type: "image", src: "assets/web/pmk-natal-v1.webp", caption: "Aplikasi Check-in QR Natal PMK Daniel" },
+      { type: "image", src: "assets/web/pmkdaniel-live-voting.webp", caption: "Halaman Pemilihan Calon Ketua PMK Daniel 2026 dengan autentikasi peserta" },
+      { type: "image", src: "assets/web/pmkdaniel-live-natal.webp", caption: "Landing page acara Merry Christmas PMK Daniel dengan hitung mundur" },
+      { type: "image", src: "assets/web/pmkdaniel-banner.webp", caption: "Dokumentasi foto bersama pengurus dan komunitas PMK Daniel FILKOM UB" }
     ]
   },
   {
@@ -491,7 +511,13 @@ const PROJECTS = [
       { type: "image", src: "assets/games/capibara-play-sandbox.webp", caption: "In-Game Gameplay: Mode Sandbox 3D Serong dengan 7 pion Kapibara dan struktur bambu" },
       { type: "image", src: "assets/games/capibara-play-action.webp", caption: "In-Game Gameplay: W1 1-1 Gerbang Lembah Bambu dengan busur lintasan dan jurus Zen Bump" },
       { type: "image", src: "assets/web/capibara-in-2.webp", caption: "In-Game Gameplay: Perspektif 2.5D stage Gerbang Lembah Bambu melawan buaya" },
-      { type: "image", src: "assets/web/capibara-in-5.webp", caption: "Galeri 7 karakter Kapibara beserta massa dan jurus khususnya" }
+      { type: "image", src: "assets/web/capibara-in-5.webp", caption: "Galeri 7 karakter Kapibara beserta massa dan jurus khususnya" },
+      { type: "image", src: "assets/web/capibara-in-1.webp", caption: "Layar Menu Utama Angry Capibara dengan tombol Main dan Peta Dunia" },
+      { type: "image", src: "assets/web/capibara-in-3.webp", caption: "Peta World 1: Lembah Onsen Bambu (10 stage + stage bos)" },
+      { type: "image", src: "assets/web/capibara-in-4.webp", caption: "Peta World 2: Kebun Yuzu & Wasabi Turret dengan progres bintang" },
+      { type: "image", src: "assets/web/capibara-live-2.webp", caption: "In-Game HUD: Skor langsung, penghitung pion tersisa, dan lintasan tembak" },
+      { type: "image", src: "assets/web/capibara-bg.webp", caption: "Key Art dunia Angry Capibara dan kelompok musuh buaya" },
+      { type: "image", src: "assets/web/capibara-logo.webp", caption: "Identitas logo resmi gim Angry Capibara" }
     ]
   },
   {
@@ -517,7 +543,13 @@ const PROJECTS = [
       { type: "image", src: "assets/games/echoes-gameplay-2.webp", caption: "In-Game Boss Gameplay: Duel ritme 4-tombol A/S/D/F melawan Tribal Leader untuk The First Voice" },
       { type: "image", src: "assets/games/echoes-gameplay-1.webp", caption: "In-Game Gameplay: Sesi barter aktif Elder Trader dengan Deal Bar dan Beat Track" },
       { type: "image", src: "assets/web/echoes-play-1.webp", caption: "In-Game Negotiation: Pemilihan tawaran Easy Haggle atau Bold Haggle" },
-      { type: "image", src: "assets/web/echoes-ig-3.webp", caption: "In-Game Cutscene: Narasi pembuka dunia pasca-bencana YEAR-3XXX" }
+      { type: "image", src: "assets/web/echoes-play-2.webp", caption: "In-Game Trade Offer: Daftar barang barter dan indikator keberhasilan negosiasi" },
+      { type: "image", src: "assets/web/echoes-live-1.webp", caption: "Layar Menu Utama Projek Ekhos dengan tombol Play, Settings, dan Quit" },
+      { type: "image", src: "assets/web/echoes-ig-1.webp", caption: "In-Game Opening: Transisi narasi pembuka dunia pasca-bencana" },
+      { type: "image", src: "assets/web/echoes-ig-2.webp", caption: "In-Game Lore: Kutipan sejarah perang nuklir era YEAR-3XXX" },
+      { type: "image", src: "assets/web/echoes-ig-3.webp", caption: "In-Game Cutscene: Narasi hilangnya bahasa verbal umat manusia" },
+      { type: "image", src: "assets/web/echoes-scene.webp", caption: "Ilustrasi latar reruntuhan kota gurun siang hari" },
+      { type: "image", src: "assets/web/echoes-scene2.webp", caption: "Ilustrasi latar reruntuhan kota senja pasca-apokaliptik" }
     ]
   },
   {
@@ -543,7 +575,13 @@ const PROJECTS = [
       { type: "image", src: "assets/games/overload-play-lv5.webp", caption: "In-Game Gameplay: Level 5 Final Circuit dengan emitter SHOOT dan elektron mengorbit" },
       { type: "image", src: "assets/games/overload-play-lv2.webp", caption: "In-Game Gameplay: Level 2 More is Worse dengan 3 elektron aktif dan batas beban 2e" },
       { type: "image", src: "assets/web/overload-ig-2.webp", caption: "In-Game Gameplay: Level 4 Forced Compression dengan spotlight sirkuit dan HUD timer" },
-      { type: "image", src: "assets/games/overload-play-lv1.webp", caption: "In-Game Gameplay: Level 1 Ignition pengenalan lintasan kabel dan indikator panas" }
+      { type: "image", src: "assets/games/overload-play-lv1.webp", caption: "In-Game Gameplay: Level 1 Ignition pengenalan lintasan kabel dan indikator panas" },
+      { type: "image", src: "assets/web/overload-live-1.webp", caption: "Layar Menu Utama OVERLOAD (New Game, Level Select, Endless Mode, Options)" },
+      { type: "image", src: "assets/web/overload-ig-1.webp", caption: "In-Game Level 4: Detik awal pola orbit elektron melingkar di arena gelap" },
+      { type: "image", src: "assets/web/overload-ig-3.webp", caption: "In-Game Level 4: Navigasi celah sempit antar muatan elektron aktif" },
+      { type: "image", src: "assets/web/overload-ig-4.webp", caption: "In-Game Level 4: Fase kompresi muatan sebelum mencapai node tujuan" },
+      { type: "image", src: "assets/web/overload-art.webp", caption: "Desain peta arena sirkuit laboratorium OVERLOAD dengan jalur kabel bercabang" },
+      { type: "image", src: "assets/web/overload-chassis.webp", caption: "Tata letak arena chassis dasar sebelum aktivasi efek spotlight gelap" }
     ]
   },
   {
@@ -569,7 +607,10 @@ const PROJECTS = [
       { type: "image", src: "assets/games/pokemanan-battle-1.webp", caption: "In-Game Battle Gameplay: Duel turn-based Arcanine vs Blastoise dengan bar HP, energi, dan tombol Fight" },
       { type: "image", src: "assets/web/pokemanan-in-overworld.webp", caption: "In-Game Overworld Gameplay: Eksplorasi peta 2D Pokemanan dengan NPC lawan" },
       { type: "image", src: "assets/web/pokemanan-in-choose.webp", caption: "In-Game Roster: Layar pemilihan monster starter sebelum memasuki arena" },
-      { type: "image", src: "assets/web/pokemanan-in-victory.webp", caption: "In-Game Result: Layar kemenangan pasca-pertarungan (VictoryScreen)" }
+      { type: "image", src: "assets/web/pokemanan-in-victory.webp", caption: "In-Game Result: Layar kemenangan pasca-pertarungan (VictoryScreen)" },
+      { type: "image", src: "assets/web/pokemanan-live-1.webp", caption: "Layar Menu Utama Pokemanan (New, Load, About, Quit) di Java Swing" },
+      { type: "image", src: "assets/web/pokemanan-in-defeat.webp", caption: "In-Game Result: Layar kekalahan (DefeatScreen) dengan opsi Continue" },
+      { type: "image", src: "assets/web/pokemanan-stage.webp", caption: "Layar transisi Character Select sebelum memilih monster tempur" }
     ]
   },
   {
@@ -594,7 +635,11 @@ const PROJECTS = [
     media: [
       { type: "image", src: "assets/web/benedict-ig-1.webp", caption: "In-Game Gameplay: Detektif Benedict menyusuri jalanan kota berkabut (Godot 4)" },
       { type: "image", src: "assets/web/benedict-ig-2.webp", caption: "In-Game Gameplay: Penyelidikan lorong rumah sakit dengan misi HUD aktif" },
-      { type: "image", src: "assets/web/benedict-live-1.webp", caption: "Papan investigasi detektif dengan benang merah dan petunjuk kasus" }
+      { type: "image", src: "assets/web/benedict-ig-3.webp", caption: "In-Game Gameplay: Pemeriksaan ruang perawatan rumah sakit untuk mencari petunjuk" },
+      { type: "image", src: "assets/web/benedict-ig-4.webp", caption: "In-Game Gameplay: Eksplorasi lanjutan koridor rumah sakit dengan misi aktif" },
+      { type: "image", src: "assets/web/benedict-live-1.webp", caption: "Papan investigasi detektif dengan benang merah dan petunjuk kasus" },
+      { type: "image", src: "assets/web/benedict-in-1.webp", caption: "Layar Menu Utama Benedict Case (Play, Options, Credits, Quit)" },
+      { type: "image", src: "assets/web/benedict-in-4.webp", caption: "Suasana meja kerja detektif dan arsip bukti sebelum memulai investigasi" }
     ]
   },
 

@@ -907,11 +907,15 @@
   }
 
   function attachCardBorderTraces(root = document) {
-    const cards = root.querySelectorAll(".cap-card, .farhan-project-card, .itch-card");
+    const cards = root.querySelectorAll(".cap-card, .about-card, .farhan-project-card, .itch-card");
     const svgNS = "http://www.w3.org/2000/svg";
     cards.forEach((card) => {
       if (card.querySelector(":scope > .card-border-svg")) return;
-      const radius = card.classList.contains("farhan-project-card") ? "18" : "16";
+      const radius = card.classList.contains("about-card")
+        ? "20"
+        : card.classList.contains("farhan-project-card")
+          ? "18"
+          : "16";
       const svg = document.createElementNS(svgNS, "svg");
       svg.setAttribute("class", "card-border-svg");
       svg.setAttribute("aria-hidden", "true");
@@ -955,6 +959,7 @@
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a[href^='#']:not(.nav-cta-btn)"));
     const sectionMap = [
       { id: "atas", el: heroSection },
+      { id: "tentang", el: document.getElementById("tentang") },
       { id: "katalog-proyek", el: document.getElementById("katalog-proyek") },
       { id: "kontak", el: document.getElementById("kontak") }
     ];
