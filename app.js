@@ -1133,9 +1133,8 @@
     let rafId = null;
 
     function buildStars() {
-      const rect = canvas.getBoundingClientRect();
-      w = Math.max(1, rect.width);
-      h = Math.max(1, rect.height);
+      w = Math.max(1, canvas.offsetWidth || window.innerWidth);
+      h = Math.max(1, canvas.offsetHeight || window.innerHeight);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1226,7 +1225,30 @@
       }
     }
 
-    window.__heroStarAPI = { burst: spawnBurst, stir: stirStars };
+    function ignite() {
+      const cx = w * 0.5;
+      const cy = h * 0.44;
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+        const speed = 2.6 + Math.random() * 5.8;
+        const isGlint = i % 3 === 0;
+        sparks.push({
+          x: cx + Math.cos(angle) * 28,
+          y: cy + Math.sin(angle) * 14,
+          vx: Math.cos(angle) * speed * 1.35,
+          vy: Math.sin(angle) * speed * 0.72,
+          size: isGlint ? 1.85 + Math.random() * 1.15 : 1.0 + Math.random() * 1.3,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.01,
+          isGlint,
+          tint: i % 2 === 0 ? "244, 255, 249" : "154, 232, 192"
+        });
+      }
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    }
+
+    window.__heroStarAPI = { burst: spawnBurst, stir: stirStars, ignite };
 
     function drawDiamondGlint(x, y, size, alpha, tint) {
       // Soft halo

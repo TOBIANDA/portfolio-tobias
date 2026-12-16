@@ -88,16 +88,58 @@
       textNode.parentNode.replaceChild(frag, textNode);
     }
 
+    let isEnteringHero = false;
+
     if (isHero) {
+      isEnteringHero = true;
       const wordInners = container.querySelectorAll(".word-inner");
       wordInners.forEach((wi) => {
         const isSage = wi.classList.contains("is-sage");
-        // Freeze reveal animation state so inner glyphs own transforms cleanly
         wi.classList.add("is-kinetic-ready");
         Array.from(wi.childNodes).forEach((node) => {
           if (node.nodeType === Node.TEXT_NODE) splitTextNode(node, isSage);
         });
       });
+
+      // Immediate cinematic letter-by-letter spring drop entrance gated cleanly by html.hero-entered
+      document.documentElement.classList.add("hero-boot");
+      glyphs.forEach((g, idx) => {
+        g.el.classList.add("is-entering");
+        g.el.style.setProperty("--c-delay", `${160 + idx * 24}ms`);
+        g.el.style.setProperty("--c-rot", `${idx % 2 === 0 ? -16 : 16}deg`);
+      });
+
+      const launchEntrance = () => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.add("hero-entered");
+          const nebulaStage = document.getElementById("heroNebulaStage");
+          if (nebulaStage) nebulaStage.classList.add("is-ignited");
+          if (window.__heroStarAPI && typeof window.__heroStarAPI.ignite === "function") {
+            window.__heroStarAPI.ignite();
+          }
+          const releaseMs = 160 + glyphs.length * 24 + 800;
+          window.setTimeout(() => {
+            isEnteringHero = false;
+            glyphs.forEach((g) => g.el.classList.remove("is-entering"));
+            measure();
+            wake();
+          }, releaseMs);
+        });
+      };
+
+      // Wait briefly for webfont readiness (max 280ms fallback) so user NEVER misses the entrance
+      if (document.fonts && document.fonts.ready) {
+        let fired = false;
+        const go = () => {
+          if (fired) return;
+          fired = true;
+          launchEntrance();
+        };
+        document.fonts.ready.then(go);
+        window.setTimeout(go, 280);
+      } else {
+        launchEntrance();
+      }
     } else {
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
       const textNodes = [];
@@ -251,6 +293,7 @@
 
     function step(now) {
       rafId = null;
+      if (isEnteringHero) return;
       const dt = Math.min(0.032, Math.max(0.004, (now - (lastTime || now)) / 1000));
       lastTime = now;
 
@@ -394,11 +437,8 @@
 
   function initKineticTypography() {
     const heroH1 = document.querySelector(".hero-headline");
-    // Wait until hero masked split-word reveal completes (~1080ms) before handing letters to spring physics
     if (heroH1) {
-      window.setTimeout(() => {
-        buildKineticGroup(heroH1, { isHero: true, restWeight: 800, maxWeightGain: 100 });
-      }, 1080);
+      buildKineticGroup(heroH1, { isHero: true, restWeight: 800, maxWeightGain: 100 });
     }
 
     // Also make key section headings playfully interactive!
