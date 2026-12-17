@@ -5,12 +5,12 @@
    ========================================================================== */
 
 const CATEGORIES = [
-  { id: "all", label: "Semua", desc: "29 proyek dari lima kategori: Game, AI, Web, Mobile, dan Otomasi." },
-  { id: "Game", label: "Game", desc: "5 game yang dibangun di Godot 4 dan Java Swing, lengkap dengan tangkapan gameplay." },
-  { id: "AI", label: "AI", desc: "Proyek pengolahan citra (PCD), Deep Learning, MLOps, dan kompetisi data." },
-  { id: "Web", label: "Web", desc: "Aplikasi web Next.js, Go, Hono, dan Laravel." },
-  { id: "Mobile", label: "Mobile", desc: "Aplikasi Android Flutter dan Kotlin Jetpack Compose." },
-  { id: "Otomasi", label: "Otomasi", desc: "Pemetaan Wi-Fi 5 GHz, pemotong video lokal Clipper AI, dan generator IG Story." }
+  { id: "all", label: "Semua", desc: "29 proyek dari lima kategori: Game, AI, Web, Mobile, dan Otomasi" },
+  { id: "Game", label: "Game", desc: "5 game yang dibangun di Godot 4 dan Java Swing dengan tangkapan gameplay" },
+  { id: "AI", label: "AI", desc: "Proyek pengolahan citra (PCD), Deep Learning, MLOps, dan kompetisi data" },
+  { id: "Web", label: "Web", desc: "Aplikasi web Next.js, Go, Hono, dan Laravel" },
+  { id: "Mobile", label: "Mobile", desc: "Aplikasi Android Flutter dan Kotlin Jetpack Compose" },
+  { id: "Otomasi", label: "Otomasi", desc: "Pemetaan Wi-Fi 5 GHz, pemotong video lokal Clipper AI, dan generator IG Story" }
 ];
 
 const SCHEMATICS = {
