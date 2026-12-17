@@ -498,15 +498,15 @@
   function initKineticTypography() {
     const heroH1 = document.querySelector(".hero-headline");
     if (heroH1) {
-      buildKineticGroup(heroH1, { isHero: true, restWeight: 800, maxWeightGain: 100 });
+      buildKineticGroup(heroH1, { isHero: true, restWeight: 700, maxWeightGain: 80 });
     }
 
     // Also make key section headings playfully interactive!
     const aboutH2 = document.querySelector(".about-heading");
-    if (aboutH2) buildKineticGroup(aboutH2, { isHero: false, restWeight: 800, maxWeightGain: 90 });
+    if (aboutH2) buildKineticGroup(aboutH2, { isHero: false, restWeight: 600, maxWeightGain: 75 });
 
     const contactH2 = document.querySelector(".contact-big-title");
-    if (contactH2) buildKineticGroup(contactH2, { isHero: false, restWeight: 800, maxWeightGain: 90 });
+    if (contactH2) buildKineticGroup(contactH2, { isHero: false, restWeight: 600, maxWeightGain: 75 });
   }
 
   /* ------------------------------------------------------------------------
